@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KOUKLARA Cycle: period tracker</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F6F5F1}a{color:#77272B}h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px; display:flex; flex-wrap:wrap; gap:36px; align-items:flex-start">
+<div style="flex:0 0 420px; max-width:100%; border-radius:36px; border:10px solid #3A0606; overflow:hidden; background:#F6F5F1; box-shadow:0 24px 48px rgba(58,6,6,0.18); position:relative; display:flex; flex-direction:column; min-height:820px">
+<div style="background:#4E0000; color:#F6F5F1; padding:14px 18px; display:flex; justify-content:space-between; align-items:center"><span style="font-family:'Fraunces',Georgia,serif; font-weight:600; letter-spacing:0.14em; font-size:17px">KOUKLARA <span style="font-family:'DM Sans',sans-serif; letter-spacing:0.04em; font-size:11px; background:#9E973D; color:#3A0606; border-radius:999px; padding:2px 8px">Cycle</span></span><span style="font-size:11px; color:#DFE6F1">🔒 Only on this device</span></div>
+<div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:12px; overflow:auto">
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#3A0606; color:#FFFFFF; border-radius:12px; padding:8px 12px; font-size:13px">{{note}}</div></sc-if>
+
+<sc-if value="{{needSetup}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:16px; display:flex; flex-direction:column; gap:8px">
+<strong style="font-family:'Fraunces',Georgia,serif; font-size:22px">Let’s get you set up</strong>
+<span style="font-size:13px; color:#4F4A4C">Everything stays on this device. No account.</span>
+<label for="su1" style="font-size:12px; font-weight:700; color:#4F4A4C">WHEN DID YOUR LAST PERIOD START?</label><input id="su1" type="date" max="{{todayIso}}" onInput="{{suLast}}" style="font-family:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #D3D7DD; border-radius:12px">
+<label for="su2" style="font-size:12px; font-weight:700; color:#4F4A4C">USUAL CYCLE LENGTH (DAYS)</label><input id="su2" type="number" min="15" max="90" value="28" onInput="{{suCyc}}" style="font-family:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #D3D7DD; border-radius:12px">
+<label for="su3" style="font-size:12px; font-weight:700; color:#4F4A4C">USUAL PERIOD LENGTH (DAYS)</label><input id="su3" type="number" min="1" max="14" value="5" onInput="{{suPer}}" style="font-family:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #D3D7DD; border-radius:12px">
+<div style="display:flex; gap:8px; flex-wrap:wrap"><button type="button" onClick="{{suGo}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">Start tracking</button><button type="button" onClick="{{suSkip}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">Skip</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}"><sc-if value="{{notSetup}}" hint-placeholder-val="{{ true }}">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px; display:flex; gap:12px; align-items:center">
+<svg viewBox="0 0 160 160" width="130" height="130" role="img" aria-label="Cycle day {{dayTxt}}" style="flex:0 0 130px"><circle cx="80" cy="80" r="62" stroke="#DFE6F1" stroke-width="14" fill="none"></circle><path d="{{perArc}}" stroke="#77272B" stroke-width="14" fill="none"></path><path d="{{fertArc}}" stroke="#ECEBD3" stroke-width="14" fill="none"></path><path d="{{ovArc}}" stroke="#9E973D" stroke-width="14" fill="none"></path><circle cx="{{mkX}}" cy="{{mkY}}" r="11" fill="#FFFFFF" stroke="#3A0606" stroke-width="3" opacity="{{mkOp}}"></circle><text x="80" y="78" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" fill="#3A0606">{{dayTxt}}</text><text x="80" y="98" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#4F4A4C">cycle day</text></svg>
+<div style="flex:1; min-width:0" aria-live="polite"><div style="font-size:12px; color:#4F4A4C">{{kick}}</div><div style="font-family:'Fraunces',Georgia,serif; font-size:24px; line-height:1.15">{{big}}</div><div style="font-size:13px; color:#4F4A4C; margin-top:4px">{{sub}}</div></div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap"><button type="button" onClick="{{startToday}}" style="min-height:46px; padding:0 16px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer">{{startLabel}}</button><button type="button" onClick="{{logToday}}" style="min-height:46px; padding:0 16px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer">＋ Log today</button></div>
+<p style="margin:0; font-size:13px">{{phase}}</p>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px; display:flex; flex-direction:column; gap:8px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:17px">Coming up (estimates)</strong><div style="display:flex; gap:8px"><div style="flex:1; border:1px solid #D3D7DD; border-radius:14px; padding:8px 10px"><span style="font-size:12px; color:#4F4A4C">Next period</span><br><strong style="font-family:'Fraunces',Georgia,serif; font-size:18px">{{nextTxt}}</strong></div><div style="flex:1; border:1px solid #D3D7DD; border-radius:14px; padding:8px 10px"><span style="font-size:12px; color:#4F4A4C">Fertile window</span><br><strong style="font-size:14px">{{fertTxt}}</strong></div></div><span style="font-size:11px; color:#4F4A4C">Ovulation is estimated about 14 days before the next period. Estimates aren’t birth control.</span></div></sc-if>
+</sc-if></sc-if>
+
+<sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:8px">
+<div style="display:flex; justify-content:space-between; align-items:center"><button type="button" onClick="{{calPrev}}" aria-label="Previous month" style="min-height:38px; min-width:38px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; cursor:pointer">‹</button><strong style="font-family:'Fraunces',Georgia,serif; font-size:19px">{{calTitle}}</strong><button type="button" onClick="{{calNext}}" aria-label="Next month" style="min-height:38px; min-width:38px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; cursor:pointer">›</button></div>
+<div aria-hidden="true" style="display:grid; grid-template-columns:repeat(7,1fr); gap:3px; font-size:11px; color:#4F4A4C; text-align:center"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:3px"><sc-for list="{{cells}}" as="c" hint-placeholder-count="42"><button type="button" onClick="{{c.open}}" aria-label="{{c.aria}}" style="aspect-ratio:1/1; border-radius:10px; border:{{c.bd}}; background:{{c.bg}}; color:{{c.fg}}; opacity:{{c.op}}; font-family:inherit; font-size:13px; cursor:pointer; position:relative; padding:0">{{c.n}}<sc-if value="{{c.dot}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:50%; bottom:4px; width:5px; height:5px; margin-left:-2px; border-radius:9px; background:#7F95B8"></span></sc-if></button></sc-for></div>
+<div style="display:flex; flex-wrap:wrap; gap:8px; font-size:11px; color:#4F4A4C"><span>■ <span style="color:#77272B">Period</span></span><span>┅ Predicted</span><span><span style="background:#ECEBD3; padding:0 4px">Fertile (est.)</span></span><span>○ Ovulation (est.)</span></div>
+<span style="font-size:12px; color:#4F4A4C">Tap any day to log or edit it.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isIns}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; gap:8px; flex-wrap:wrap"><div style="flex:1 1 110px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:14px; padding:8px 10px"><span style="font-size:11px; color:#4F4A4C">Average cycle</span><br><strong style="font-family:'Fraunces',Georgia,serif; font-size:22px">{{avgC}} days</strong><br><span style="font-size:11px; color:#4F4A4C">{{cFrom}}</span></div><div style="flex:1 1 110px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:14px; padding:8px 10px"><span style="font-size:11px; color:#4F4A4C">Average period</span><br><strong style="font-family:'Fraunces',Georgia,serif; font-size:22px">{{avgP}} days</strong><br><span style="font-size:11px; color:#4F4A4C">{{pFrom}}</span></div><div style="flex:1 1 110px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:14px; padding:8px 10px"><span style="font-size:11px; color:#4F4A4C">Variation</span><br><strong style="font-family:'Fraunces',Georgia,serif; font-size:22px">{{spreadTxt}}</strong></div></div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:12px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:16px">Your last cycles</strong>
+<sc-if value="{{hasBars}}" hint-placeholder-val="{{ false }}"><div style="display:flex; align-items:flex-end; gap:6px; height:110px; padding-top:16px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><div style="flex:1; height:{{b.h}}; background:{{b.bg}}; border-radius:6px 6px 3px 3px; position:relative"><span style="position:absolute; top:-16px; left:0; right:0; text-align:center; font-size:11px">{{b.c}}</span></div></sc-for></div><span style="font-size:11px; color:#4F4A4C">Days between period starts. Red bars are outside 21–{{hi}} days.</span></sc-if>
+<sc-if value="{{noBars}}" hint-placeholder-val="{{ true }}"><p style="margin:6px 0 0; font-size:13px; color:#4F4A4C">Log at least 2 periods to see your cycle lengths.</p></sc-if></div>
+<sc-for list="{{flags}}" as="f" hint-placeholder-count="1"><div style="background:{{f.bg}}; border-radius:14px; padding:10px 12px; font-size:13px">{{f.t}}</div></sc-for>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:12px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:16px">Symptoms you’ve logged</strong><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px"><sc-for list="{{syms}}" as="x" hint-placeholder-count="2"><span style="border:1.5px solid #D3D7DD; border-radius:999px; padding:3px 10px; font-size:12px">{{x.t}}</span></sc-for><sc-if value="{{noSyms}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px; color:#4F4A4C">Nothing yet.</span></sc-if></div></div>
+<span style="font-size:11px; color:#4F4A4C">Typical: cycles of 21–35 days for adults and 21–45 for young teens; periods of 2–7 days. Sources: <a href="https://www.womenshealth.gov/a-z-topics/menstruation-and-menstrual-cycle">HHS Office on Women’s Health</a> · <a href="https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html">CDC</a></span>
+</sc-if>
+
+<sc-if value="{{isSet}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:6px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:16px">Your defaults</strong>
+<label for="st1" style="font-size:12px; font-weight:700; color:#4F4A4C">USUAL CYCLE LENGTH (DAYS)</label><input id="st1" type="number" min="15" max="90" value="{{setCyc}}" onChange="{{chCyc}}" style="font-family:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #D3D7DD; border-radius:12px">
+<label for="st2" style="font-size:12px; font-weight:700; color:#4F4A4C">USUAL PERIOD LENGTH (DAYS)</label><input id="st2" type="number" min="1" max="14" value="{{setPer}}" onChange="{{chPer}}" style="font-family:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #D3D7DD; border-radius:12px">
+<button type="button" onClick="{{togTeen}}" aria-pressed="{{teenOn}}" style="min-height:40px; text-align:left; padding:0 12px; border-radius:12px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:13px; cursor:pointer">{{teenLabel}}</button></div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:8px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:16px">🔒 Your privacy</strong><span style="font-size:13px; color:#4F4A4C">Your log is saved only in this browser on this device. There are no accounts and nothing is sent anywhere. Clearing browser data or a private window removes it, so keep a backup.</span>
+<div style="display:flex; gap:6px; flex-wrap:wrap"><button type="button" onClick="{{makeBackup}}" style="min-height:40px; padding:0 12px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:13px; cursor:pointer">Copy a backup</button><button type="button" onClick="{{del}}" style="min-height:40px; padding:0 12px; border-radius:999px; border:0; background:#4E0000; color:#FFFFFF; font-family:inherit; font-size:13px; cursor:pointer">{{delLabel}}</button></div>
+<sc-if value="{{hasBackup}}" hint-placeholder-val="{{ false }}"><textarea readonly="" rows="3" aria-label="Backup text" style="font-family:inherit; font-size:12px; border:1.5px solid #D3D7DD; border-radius:10px; padding:6px">{{backup}}</textarea></sc-if>
+<textarea rows="2" value="{{paste}}" onInput="{{chPaste}}" placeholder="Paste a backup here to restore it" aria-label="Paste a backup" style="font-family:inherit; font-size:14px; border:1.5px solid #D3D7DD; border-radius:10px; padding:6px"></textarea><button type="button" onClick="{{restore}}" style="align-self:flex-start; min-height:38px; padding:0 12px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:13px; cursor:pointer">Restore</button>
+<sc-if value="{{noStore}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; color:#77272B">This browser won’t let the page save data (maybe a private window). Copy a backup before you close it.</span></sc-if></div>
+<span style="font-size:11px; color:#4F4A4C"><b>Estimates only.</b> Predictions aren’t birth control and can’t tell you whether you’re pregnant. Education, not medical advice.</span>
+</sc-if>
+</div>
+<nav aria-label="Tracker sections" style="display:flex; border-top:1px solid #D3D7DD; background:#FFFFFF"><sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button type="button" onClick="{{n.pick}}" style="flex:1; min-height:58px; border:0; background:transparent; font-family:inherit; font-size:11px; color:{{n.fg}}; font-weight:{{n.fw}}; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px"><span style="font-size:19px">{{n.ico}}</span>{{n.label}}</button></sc-for></nav>
+<sc-if value="{{logOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Log {{logTitle}}" style="position:absolute; inset:0; background:rgba(58,6,6,0.45); display:flex; align-items:flex-end; z-index:5">
+<div style="background:#F6F5F1; width:100%; border-radius:24px 24px 0 0; padding:16px; display:flex; flex-direction:column; gap:8px; max-height:90%; overflow:auto">
+<div style="display:flex; justify-content:space-between; align-items:center"><strong style="font-family:'Fraunces',Georgia,serif; font-size:20px">{{logTitle}}</strong><button type="button" onClick="{{logClose}}" aria-label="Close" style="min-height:36px; min-width:36px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; cursor:pointer">✕</button></div>
+<span style="font-size:11px; font-weight:700; color:#4F4A4C">FLOW</span><div style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{flows}}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height:36px; padding:0 12px; border-radius:999px; border:1.5px solid #3A0606; background:{{f.bg}}; color:{{f.fg}}; font-family:inherit; font-size:13px; cursor:pointer">{{f.label}}</button></sc-for></div>
+<span style="font-size:11px; font-weight:700; color:#4F4A4C">HOW DO YOU FEEL?</span><div style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{syml}}" as="f" hint-placeholder-count="12"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height:34px; padding:0 10px; border-radius:999px; border:1.5px solid #D3D7DD; background:{{f.bg}}; color:{{f.fg}}; font-family:inherit; font-size:12px; cursor:pointer">{{f.label}}</button></sc-for></div>
+<span style="font-size:11px; font-weight:700; color:#4F4A4C">MOOD</span><div style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{moods}}" as="f" hint-placeholder-count="6"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height:34px; padding:0 10px; border-radius:999px; border:1.5px solid #D3D7DD; background:{{f.bg}}; color:{{f.fg}}; font-family:inherit; font-size:12px; cursor:pointer">{{f.label}}</button></sc-for></div>
+<textarea rows="2" value="{{drNote}}" onInput="{{chNote}}" placeholder="Note (stays on this device)" aria-label="Note" style="font-family:inherit; font-size:14px; border:1.5px solid #D3D7DD; border-radius:10px; padding:6px"></textarea>
+<div style="display:flex; gap:8px"><button type="button" onClick="{{logSave}}" style="min-height:44px; padding:0 18px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">Save</button><button type="button" onClick="{{logClear}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">Clear day</button></div>
+</div></div>
+</sc-if>
+</div>
+
+<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<p style="margin:0; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Tool · Website and app</p>
+<h1 style="margin:0; font-size:44px; line-height:1.05">KOUKLARA Cycle</h1>
+<p style="margin:0; font-size:17px">Know when your period is coming, log your flow and how you feel, and spot patterns worth bringing to your clinician. It works right here on the website (try it in the phone on the left), and you can put it on your phone or computer like an app.</p>
+<div style="display:flex; flex-direction:column; gap:10px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px 18px"><strong>🌸 Today</strong>: your cycle day on a ring, your phase in plain words, and when your next period and fertile window are estimated.</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px 18px"><strong>📅 Calendar</strong>: tap any day to log flow (spotting to heavy), 12 symptoms, mood and a note. Predicted periods show dashed.</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px 18px"><strong>📈 Insights</strong>: your average cycle and period, your last cycles as bars, and gentle flags based on HHS and CDC ranges (cycles outside 21–35 days, or 21–45 for teens, periods over 7 days, heavy flow with clots, a late period).</div>
+<div style="background:#ECEBD3; border-radius:20px; padding:14px 18px"><strong>🔒 Private by design</strong>: no account and no servers. The log stays in the browser on the person’s own device, with backup and restore, and one-tap delete.</div>
+</div>
+<h2 style="margin:8px 0 0; font-size:24px">Get the app</h2>
+<p style="margin:0; font-size:16px">Open the standalone app, then on <strong>iPhone</strong>: Share → Add to Home Screen. On <strong>Android</strong>: ⋮ → Install app. In the <strong>Claude desktop app</strong>, use “Install as a desktop app” in its Settings.</p>
+<a href="https://claude.ai/artifact/CuPfcWtMCXmDkbJDMikEo3" style="align-self:flex-start; min-height:48px; display:inline-flex; align-items:center; padding:0 22px; border-radius:999px; background:#77272B; color:#FFFFFF; text-decoration:none; font-weight:700">Open KOUKLARA Cycle →</a>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Estimates only: not birth control and not a pregnancy test. Sources: <a href="https://www.womenshealth.gov/a-z-topics/menstruation-and-menstrual-cycle">Office on Women’s Health (HHS)</a> · <a href="https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html">CDC: Heavy menstrual bleeding</a>. Learn how the cycle works in <a href="K3.dc.html">Module 3</a>.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    let d = null; try { const r = window.localStorage.getItem('kouklara-cycle-v1'); if (r) d = JSON.parse(r); } catch (e) { this.noStore = true; }
+    if (!d || !d.days) d = { days: {}, set: { cyc: 28, per: 5, teen: false, done: false } };
+    if (!d.set) d.set = { cyc: 28, per: 5, teen: false, done: true };
+    this.setState({ D: d, view: 'today' });
+  }
+  save(D) { try { window.localStorage.setItem('kouklara-cycle-v1', JSON.stringify(D)); } catch (e) { this.noStore = true; } this.setState({ D }); }
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const D = s.D || { days: {}, set: { cyc: 28, per: 5, teen: false, done: false } };
+    const DAY = 864e5;
+    const iso = (d) => { const m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; };
+    const parse = (k) => { const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+    const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const diff = (a, b) => Math.round((parse(iso(a)) - parse(iso(b))) / DAY);
+    const TODAY = parse(iso(new Date()));
+    const fmt = (d) => d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    const isPer = (e) => !!e && (e.flow === 'light' || e.flow === 'medium' || e.flow === 'heavy');
+    // model
+    const ks = Object.keys(D.days).filter((k) => isPer(D.days[k])).sort(); const P = [];
+    ks.forEach((k) => { const d = parse(k); const l = P[P.length - 1]; if (l && diff(d, l.end) <= 2) l.end = d; else P.push({ start: d, end: d }); });
+    const cl = []; for (let i = 1; i < P.length; i++) { const c = diff(P[i].start, P[i - 1].start); if (c >= 10 && c <= 120) cl.push(c); }
+    const rc = cl.slice(-6); const avgC = rc.length ? Math.round(rc.reduce((a, b) => a + b, 0) / rc.length) : +D.set.cyc || 28;
+    const pl = P.map((x) => diff(x.end, x.start) + 1); const avgP = pl.length ? Math.round(pl.slice(-6).reduce((a, b) => a + b, 0) / Math.min(6, pl.length)) : +D.set.per || 5;
+    const lastStart = P.length ? P[P.length - 1].start : null; const lastEnd = P.length ? P[P.length - 1].end : null;
+    const next = lastStart ? add(lastStart, avgC) : null; const late = next && diff(TODAY, next) > 0 ? diff(TODAY, next) : 0;
+    const ov = next ? add(next, -14) : null; const spread = rc.length >= 2 ? Math.max(...rc) - Math.min(...rc) : null;
+    const day = lastStart ? diff(TODAY, lastStart) + 1 : null; const eT = D.days[iso(TODAY)]; const onPer = isPer(eT) || (lastEnd && diff(TODAY, lastEnd) === 0);
+    // ring
+    const C = avgC, r = 62, cx = 80, cy = 80;
+    const arc = (a0, a1) => { const s0 = (a0 / C) * 2 * Math.PI - Math.PI / 2, e0 = (a1 / C) * 2 * Math.PI - Math.PI / 2; const la = (a1 - a0) / C > 0.5 ? 1 : 0; return 'M' + (cx + r * Math.cos(s0)).toFixed(1) + ' ' + (cy + r * Math.sin(s0)).toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + la + ' 1 ' + (cx + r * Math.cos(e0)).toFixed(1) + ' ' + (cy + r * Math.sin(e0)).toFixed(1); };
+    const ovd = C - 14; const ma = day ? ((Math.min(day, C) - 0.5) / C) * 2 * Math.PI - Math.PI / 2 : 0;
+    // headline
+    let kick = 'Today · ' + fmt(TODAY), big, sub;
+    if (!lastStart) { kick = 'Welcome'; big = 'Log your period to start'; sub = 'Tap “My period started today,” or open the calendar to add past days.'; }
+    else if (onPer) { big = 'Period day ' + (diff(TODAY, lastStart) + 1); sub = 'Log your flow so you can spot your patterns.'; }
+    else if (late > 0) { big = late === 1 ? '1 day later than estimated' : late + ' days later than estimated'; sub = 'Cycles vary, and stress, illness, travel, exercise and some medicines can shift them. If you could be pregnant, a test or clinician can tell you.'; }
+    else { const dn = diff(next, TODAY); big = dn === 0 ? 'Period expected today' : 'Period in ' + dn + (dn === 1 ? ' day' : ' days'); sub = 'Estimated ' + fmt(next) + ' · based on ' + (cl.length ? 'your average ' : 'your usual ') + avgC + '-day cycle'; }
+    let phase = ''; if (day) { if (onPer) phase = '🩸 Menstrual phase: the lining is shedding. Heat, rest and gentle movement can ease cramps.'; else if (day < C - 19) phase = '🌱 Follicular phase: an egg is ripening and the lining is rebuilding.'; else if (day <= C - 13) phase = '🥚 Fertile window (estimate): ovulation is likely around day ' + (C - 14) + '.'; else phase = '🛡️ Luteal phase: progesterone keeps the lining ready. PMS can show up near the end.'; }
+    // calendar
+    const cm = s.cm ? parse(s.cm) : new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    const start = add(cm, -cm.getDay()); const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const d = add(start, i); const k = iso(d); const e = D.days[k]; const out = d.getMonth() !== cm.getMonth(); let bg = '#FFFFFF', fg = '#3A0606', bd = '2px solid transparent', tag = '';
+      const per = isPer(e); if (per) { bg = '#77272B'; fg = '#FFFFFF'; tag = ', period'; } else if (e && e.flow === 'spot') { bg = '#F3E1E1'; tag = ', spotting'; }
+      if (!per && lastStart && diff(d, TODAY) >= 0) for (let n = 1; n <= 3; n++) { let ns = add(lastStart, avgC * n); if (late && n === 1) ns = TODAY; const off = diff(d, ns); if (off >= 0 && off < avgP) { bd = '2px dashed #77272B'; tag += ', predicted period'; } if (!(late && n === 1)) { const fo = diff(d, add(ns, -14)); if (fo >= -5 && fo <= 1) { if (fo === 0) { bd = '2px solid #9E973D'; tag += ', ovulation estimate'; } else if (bg === '#FFFFFF') { bg = '#ECEBD3'; tag += ', fertile window estimate'; } } } }
+      if (diff(d, TODAY) === 0) bd = bd === '2px solid transparent' ? '2px solid #7F95B8' : bd;
+      cells.push({ n: d.getDate(), bg, fg, bd, op: out ? 0.35 : 1, dot: !!(e && ((e.sym && e.sym.length) || e.note || e.mood)), aria: fmt(d) + tag, open: () => this.openLog(k, D) });
+    }
+    // insights
+    const hi = D.set.teen ? 45 : 35; const last8 = cl.slice(-8); const mx = Math.max(...last8, hi);
+    const bars = last8.map((c) => ({ c, h: Math.round(c / mx * 100) + '%', bg: c < 21 || c > hi ? '#77272B' : '#7F95B8' }));
+    const flags = [];
+    if (cl.slice(-6).some((c) => c < 21 || c > hi)) flags.push(['#F3E1E1', '⚑ Some cycles were shorter than 21 or longer than ' + hi + ' days. If it keeps happening, mention it to your clinician.']);
+    if (pl.slice(-3).some((x) => x > 7)) flags.push(['#F3E1E1', '⚑ A recent period lasted more than 7 days, which counts as heavy bleeding. Talk with a clinician.']);
+    if (Object.keys(D.days).some((k) => D.days[k].flow === 'heavy' && (D.days[k].sym || []).indexOf('Clots') >= 0)) flags.push(['#F3E1E1', '⚑ You logged heavy flow with clots. Needing a new pad or tampon in under 2 hours, or large clots, is worth checking.']);
+    if (late >= 7) flags.push(['#F3E1E1', '⚑ Your period is ' + late + ' days later than estimated. If you could be pregnant, take a test.']);
+    if (!flags.length) flags.push(['#ECEBD3', cl.length >= 2 ? '✓ Your logged cycles are within the typical range.' : '✓ After 2 or more periods, your patterns and gentle flags show here.']);
+    const cnt = {}; Object.keys(D.days).forEach((k) => (D.days[k].sym || []).forEach((x) => { cnt[x] = (cnt[x] || 0) + 1; }));
+    // log sheet
+    const L = s.log; const dr = s.dr || { flow: 'none', sym: [], mood: '', note: '' };
+    const FLOW = [['none', 'None'], ['spot', 'Spotting'], ['light', 'Light'], ['medium', 'Medium'], ['heavy', 'Heavy']];
+    const SYM = ['Cramps', 'Back pain', 'Headache', 'Bloating', 'Tender breasts', 'Acne', 'Tired', 'Cravings', 'Nausea', 'Clots', 'Discharge', 'Trouble sleeping'];
+    const MOOD = ['😊 Good', '😐 Okay', '😢 Low', '😤 Irritable', '😰 Anxious', '⚡ Energetic'];
+    const chip = (on) => ({ bg: on ? '#3A0606' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A0606' });
+    const v = s.view || 'today';
+    const newD = () => JSON.parse(JSON.stringify(D));
+    return {
+      isToday: v === 'today', isCal: v === 'cal', isIns: v === 'ins', isSet: v === 'set', needSetup: !D.set.done && !Object.keys(D.days).length, notSetup: !!(D.set.done || Object.keys(D.days).length),
+      nav: [['today', '🌸', 'Today'], ['cal', '📅', 'Calendar'], ['ins', '📈', 'Insights'], ['set', '⚙️', 'Settings']].map((n) => ({ ico: n[1], label: n[2], fg: v === n[0] ? '#77272B' : '#4F4A4C', fw: v === n[0] ? 700 : 400, pick: () => set({ view: n[0] }) })),
+      kick, big, sub, phase, dayTxt: day ? String(day) : '–', perArc: arc(0, Math.min(avgP, C) - 0.01), fertArc: arc(Math.max(0, ovd - 5), Math.min(C, ovd + 1)), ovArc: arc(ovd - 0.5, ovd + 0.5), mkX: (cx + r * Math.cos(ma)).toFixed(1), mkY: (cy + r * Math.sin(ma)).toFixed(1), mkOp: day ? 1 : 0,
+      hasNext: !!next, nextTxt: next ? fmt(late ? TODAY : next) : '', fertTxt: ov ? fmt(add(ov, -5)) + ' – ' + fmt(add(ov, 1)) : '',
+      startLabel: isPer(eT) ? '✓ Period logged today' : '🩸 My period started today',
+      startToday: () => { const k = iso(TODAY); if (isPer(D.days[k])) { this.openLog(k, D); return; } const n = newD(); n.days[k] = Object.assign({ sym: [], mood: '', note: '' }, n.days[k] || {}, { flow: 'medium' }); n.set.done = true; this.save(n); },
+      logToday: () => this.openLog(iso(TODAY), D),
+      calTitle: cm.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), cells, calPrev: () => set({ cm: iso(new Date(cm.getFullYear(), cm.getMonth() - 1, 1)) }), calNext: () => set({ cm: iso(new Date(cm.getFullYear(), cm.getMonth() + 1, 1)) }),
+      avgC, avgP, spreadTxt: spread === null ? '–' : spread + ' days', cFrom: cl.length ? 'from ' + Math.min(6, cl.length) + ' cycles' : 'your setting', pFrom: pl.length ? 'from ' + Math.min(6, pl.length) + ' periods' : 'your setting',
+      bars, hasBars: bars.length > 0, noBars: bars.length === 0, hi, flags: flags.map((f) => ({ bg: f[0], t: f[1] })), syms: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map((k) => ({ t: k + ' · ' + cnt[k] })), noSyms: !Object.keys(cnt).length,
+      // setup
+      su: s.su || { last: '', cyc: 28, per: 5, teen: false }, suLast: (e) => set({ su: Object.assign({}, s.su || { cyc: 28, per: 5 }, { last: e.target.value }) }), suCyc: (e) => set({ su: Object.assign({}, s.su || { per: 5 }, { cyc: e.target.value }) }), suPer: (e) => set({ su: Object.assign({}, s.su || { cyc: 28 }, { per: e.target.value }) }),
+      suGo: () => { const su = s.su || {}; const n = newD(); n.set.cyc = Math.max(15, Math.min(90, +su.cyc || 28)); n.set.per = Math.max(1, Math.min(14, +su.per || 5)); n.set.done = true; if (su.last) { const st = parse(su.last); for (let i = 0; i < n.set.per; i++) { const d = add(st, i); if (diff(d, TODAY) <= 0) n.days[iso(d)] = { flow: 'medium', sym: [], mood: '', note: '' }; } } this.save(n); },
+      suSkip: () => { const n = newD(); n.set.done = true; this.save(n); }, todayIso: iso(TODAY),
+      // settings
+      setCyc: String(D.set.cyc), setPer: String(D.set.per), teenOn: !!D.set.teen, teenLabel: D.set.teen ? '✓ Using teen ranges (21–45 days)' : 'Use teen ranges (periods started in the last few years)',
+      chCyc: (e) => { const n = newD(); n.set.cyc = Math.max(15, Math.min(90, +e.target.value || 28)); this.save(n); }, chPer: (e) => { const n = newD(); n.set.per = Math.max(1, Math.min(14, +e.target.value || 5)); this.save(n); }, togTeen: () => { const n = newD(); n.set.teen = !n.set.teen; this.save(n); },
+      noStore: !!this.noStore, backup: s.backup || '', hasBackup: !!s.backup, makeBackup: () => { const t = JSON.stringify(D); set({ backup: t }); try { navigator.clipboard.writeText(t).then(() => set({ note: 'Backup copied. Paste it into a note or email to yourself.' }), () => set({ note: 'Copy the backup text below.' })); } catch (e) { set({ note: 'Copy the backup text below.' }); } },
+      paste: s.paste || '', chPaste: (e) => set({ paste: e.target.value }), restore: () => { try { const x = JSON.parse(s.paste || ''); if (!x.days) throw 0; if (!x.set) x.set = { cyc: 28, per: 5, teen: false, done: true }; this.save(x); set({ paste: '', note: 'Restored.' }); } catch (e) { set({ note: 'That text isn’t a KOUKLARA backup.' }); } },
+      delLabel: s.delArm ? 'Tap again to delete for good' : 'Delete everything', del: () => { if (!s.delArm) { set({ delArm: true }); setTimeout(() => this.setState({ delArm: false }), 4000); return; } try { window.localStorage.removeItem('kouklara-cycle-v1'); } catch (e) {} this.setState({ D: { days: {}, set: { cyc: 28, per: 5, teen: false, done: false } }, delArm: false, view: 'today', note: 'Everything deleted.' }); },
+      note: s.note || '', hasNote: !!s.note,
+      // sheet
+      logOpen: !!L, logTitle: L ? fmt(parse(L)) : '',
+      flows: FLOW.map((f) => Object.assign({ label: f[1], on: dr.flow === f[0], pick: () => set({ dr: Object.assign({}, dr, { flow: f[0] }) }) }, chip(dr.flow === f[0]))),
+      syml: SYM.map((x) => Object.assign({ label: x, on: dr.sym.indexOf(x) >= 0, pick: () => { const a = dr.sym.slice(); const i = a.indexOf(x); if (i >= 0) a.splice(i, 1); else a.push(x); set({ dr: Object.assign({}, dr, { sym: a }) }); } }, chip(dr.sym.indexOf(x) >= 0))),
+      moods: MOOD.map((x) => Object.assign({ label: x, on: dr.mood === x, pick: () => set({ dr: Object.assign({}, dr, { mood: dr.mood === x ? '' : x }) }) }, chip(dr.mood === x))),
+      drNote: dr.note, chNote: (e) => set({ dr: Object.assign({}, dr, { note: e.target.value }) }),
+      logSave: () => { const n = newD(); const empty = dr.flow === 'none' && !dr.sym.length && !dr.mood && !dr.note; if (empty) delete n.days[L]; else n.days[L] = { flow: dr.flow === 'none' ? '' : dr.flow, sym: dr.sym, mood: dr.mood, note: dr.note }; n.set.done = true; this.save(n); set({ log: null }); },
+      logClear: () => { const n = newD(); delete n.days[L]; this.save(n); set({ log: null }); }, logClose: () => set({ log: null })
+    };
+  }
+  openLog(k, D) { const e = D.days[k] || {}; this.setState({ log: k, dr: { flow: e.flow || 'none', sym: (e.sym || []).slice(), mood: e.mood || '', note: e.note || '' } }); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 5: Your breasts</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 05 · Interactive 3D</p>
+<h1 style="margin:0 0 8px; font-size:44px">Your breasts</h1>
+<p style="margin:0 0 24px; font-size:17px; color:#3F3A3C; max-width:780px">See what is inside, why breasts come in so many shapes and sizes, how they change through life, and how to know your own normal.</p>
+<p role="note" style="margin:0 0 20px; font-size:14px; background:#DFE6F1; color:#3A0606; border-radius:14px; padding:10px 14px; max-width:820px">Content note: this module shows realistic 3D anatomy of the breast. Breasts after surgery, mastectomy, reconstruction or gender-affirming care are just as worthy of care; the self-awareness tips still apply. <a href="Legal.dc.html">Disclaimers</a></p>
+<div role="tablist" aria-label="Lessons" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" onClick="{{t.pick}}" style="min-height:46px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{t.bg}}; color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{show3D}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<dc-import name="Viewer3D" scene="{{scene}}" tone="{{toneId}}" stage="healthy" selected="{{selId}}" on-pick="{{onPick}}" height="{{vh}}" hint-size="100%,560px"></dc-import>
+<sc-if value="{{isInside}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Skin tone" style="display:flex; gap:10px; align-items:center; justify-content:center">
+<span style="font-size:14px; color:#3F3A3C">Skin tone</span>
+<sc-for list="{{tones}}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{s.pick}}" aria-label="{{s.label}}" style="width:38px; height:38px; border-radius:999px; cursor:pointer; background:{{s.color}}; border:{{s.ring}}"></button></sc-for>
+</div>
+</sc-if>
+</div>
+<div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">{{level}}</p>
+<h2 style="margin:0; font-size:30px">{{info.name}}</h2>
+<p style="margin:0; font-size:17px"><strong>What it is:</strong> {{info.what}}</p>
+<p style="margin:0; font-size:17px"><strong>Why it matters:</strong> {{info.why}}</p>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="{{info.url}}">{{info.src}}</a></p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="8"><button type="button" onClick="{{c.pick}}" style="min-height:38px; padding:4px 12px; border-radius:999px; border:1px solid #D3D7DD; font-family:inherit; font-size:13px; cursor:pointer; background:{{c.bg}}; color:{{c.fg}}">{{c.name}}</button></sc-for>
+</div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Simplified: real breasts have 15 to 20 lobes; 12 are shown.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isChange}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0 0 6px; font-size:28px">Breasts change through life, and that is normal</h2>
+<p style="margin:0 0 18px; font-size:16px; color:#3F3A3C">Most breast changes are caused by hormones. Pick a stage.</p>
+<div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px">
+<sc-for list="{{stages}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.pick}}" style="flex:1 1 200px; min-height:76px; border-radius:18px; border:1px solid #D3D7DD; cursor:pointer; font-family:'Fraunces',Georgia,serif; font-size:19px; font-weight:600; background:{{g.bg}}; color:{{g.fg}}">{{g.label}}</button></sc-for>
+</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px; max-width:900px">
+<h3 style="margin:0; font-size:26px">{{stg.label}}</h3>
+<p style="margin:0; font-size:17px">{{stg.text}}</p>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="{{stg.url}}">{{stg.src}}</a></p>
+</div>
+<div style="margin-top:18px; background:#3A0606; color:#F6F5F1; border-radius:22px; padding:22px; font-size:16px; max-width:900px"><strong>Why sizes and shapes differ:</strong> the amount and spread of fatty tissue mostly sets a breast’s size and shape. Connective tissue bands (Cooper’s ligaments) help support it. <a href="https://www.training.seer.cancer.gov/anatomy/reproductive/female/glands.html" style="color:#DFE6F1">NCI SEER Training</a></div>
+</sc-if>
+
+<sc-if value="{{isAware}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:28px">Know your normal</h2>
+<p style="margin:0; font-size:17px">Breast self-awareness means knowing how your breasts normally look and feel, so you notice changes. It is not a strict monthly exam: research has not shown a clear benefit to formal self-exams, and many experts now focus on awareness instead.</p>
+<p style="margin:0; font-size:17px">Normal breast tissue can feel lumpy. If you notice a lump in one breast, check the other. If both feel the same, it may be normal, but a clinician can check.</p>
+<div style="background:#DFE6F1; border-radius:16px; padding:16px 18px; font-size:16px"><strong>Screening:</strong> the USPSTF recommends a mammogram every other year from age 40 through 74 for women at average risk.</div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Sources: <a href="https://hopkinsmedicine.org/healthlibrary/conditions/breast_health/how_to_perform_a_breast_self-examination_bse_85,P00135/">Johns Hopkins Medicine</a> · <a href="https://webarchive.library.unt.edu/web/20120916034540/http://www.cancer.gov/cancertopics/screening/understanding-breast-changes.pdf">NCI: Understanding Breast Changes</a> · <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening1">USPSTF 2024</a></p>
+</div>
+<div style="flex:1 1 400px; min-width:0; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:22px">Check with your doctor if you notice</h3>
+<p style="margin:0; font-size:14px; color:#3F3A3C">Tap what you have learned to look for. Most breast changes are not cancer.</p>
+<sc-for list="{{checks}}" as="k" hint-placeholder-count="6">
+<button type="button" onClick="{{k.toggle}}" style="text-align:left; display:flex; gap:12px; align-items:center; background:{{k.bg}}; color:{{k.fg}}; border:1px solid #D3D7DD; border-radius:14px; padding:10px 14px; cursor:pointer; font-family:inherit; font-size:15px; min-height:48px">
+<span style="flex:0 0 22px; height:22px; border-radius:6px; border:2px solid {{k.fg}}; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px">{{k.mark}}</span>{{k.label}}
+</button>
+</sc-for>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="https://cancer.gov/types/breast/symptoms">National Cancer Institute</a></p>
+</div>
+</div>
+</sc-if>
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:20px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:6px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> Always ask a qualified clinician about your own health. In an emergency, call 911. In emotional crisis, call or text 988.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH, NCI, CDC, FDA or any other source cited. 3D models are teaching models drawn to published average measurements; every body is different.</p>
+<p style="margin:0"><a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const tab = s.tab || 'inside';
+    const tabs = [['inside', 'Inside the breast (3D)'], ['cells', 'Zoom: lobule cells (3D)'], ['change', 'How breasts change'], ['aware', 'Know your normal']].map(([id, label]) => ({ label, pick: () => set({ tab: id, sel: null }), bg: tab === id ? '#77272B' : '#FFFFFF', fg: tab === id ? '#FFFFFF' : '#77272B' }));
+    const SEER = 'https://www.training.seer.cancer.gov/breast/anatomy.html';
+    const GL = 'https://www.training.seer.cancer.gov/anatomy/reproductive/female/glands.html';
+    const IN = {
+      nipple: ['Nipple', 'The raised center where the milk ducts open to the outside.', 'Milk leaves here after a baby is born. Nipples contain smooth muscle that makes them firm in response to stimulation.', 'NCI SEER Training: Mammary glands', GL],
+      areola: ['Areola', 'The circle of darker, pigmented skin around the nipple.', 'Its color and size vary naturally from person to person.', 'NCI SEER Training: Mammary glands', GL],
+      ducts: ['Milk ducts', 'Thin tubes that carry milk from the lobules to the nipple.', 'Most breast cancers form in the ducts, which is why they matter for screening.', 'NCI: Understanding Breast Changes', 'https://www.cancer.gov/types/breast/breast-changes/understanding-breast-changes.pdf'],
+      lobules: ['Lobules (milk glands)', 'Each of the 15 to 20 lobes has many smaller lobules that end in tiny bulbs that can make milk.', 'They make milk after a baby is born.', 'NCI SEER Training: Breast anatomy', SEER],
+      arteries: ['Arteries', 'Red vessels that bring oxygen-rich blood into the breast, mainly branches of the internal thoracic artery near the breastbone and the lateral thoracic artery near the armpit.', 'Blood flow feeds the glands and grows during pregnancy and breastfeeding.', 'NCI SEER Training: Breast anatomy', 'https://www.training.seer.cancer.gov/breast/anatomy.html'],
+      bveins: ['Veins', 'Blue vessels that carry blood out of the breast back toward the heart.', 'They follow the arteries and drain toward the armpit and breastbone.', 'NCI SEER Training: Breast anatomy', 'https://www.training.seer.cancer.gov/breast/anatomy.html'],
+      ligaments: ['Suspensory (Cooper’s) ligaments', 'Bands of connective tissue that run through the breast from the skin to the chest muscle.', 'They help support the breast and hold its shape.', 'NCI SEER Training: Mammary glands', 'https://www.training.seer.cancer.gov/anatomy/reproductive/female/glands.html'],
+      fat: ['Fatty tissue', 'Fat that surrounds the glands and ducts, including the “axillary tail” that reaches toward the armpit.', 'It gives the breast most of its size and shape.', 'NCI: What Is Breast Cancer?', 'https://www.cancer.gov/types/breast/what-is-breast-cancer'],
+      skin: ['Skin', 'Shown see-through so you can look inside.', 'Changes in skin texture or color are worth noticing.', 'National Cancer Institute', 'https://cancer.gov/types/breast/symptoms'],
+      muscle: ['Chest muscle (pectoralis major)', 'The breast sits over this large chest muscle.', 'The muscle and chest wall provide support.', 'NCI SEER Training: Mammary glands', GL],
+      nodes: ['Lymph nodes', 'Small glands along lymph vessels that run from the breast toward the armpit.', 'Lymph vessels carry fluid from the breast between these nodes.', 'NCI SEER Training: Breast anatomy', SEER],
+      vessels: ['Lymph vessels', 'Thin vessels carrying clear lymph fluid between lymph nodes.', 'They drain fluid from breast tissue.', 'NCI SEER Training: Breast anatomy', SEER]
+    };
+    const CL = {
+      luminal: ['Luminal cells (inner layer)', 'A single layer of cube-shaped cells lining the inside of every duct and lobule.', 'After childbirth, these cells in the lobules make milk. Most breast cancers begin in this inner lining.', 'IARC: Microscopic anatomy of the breast', 'https://screening.iarc.fr/atlasbreastdetail.php?Index=5'],
+      myo: ['Myoepithelial cells (outer layer)', 'A second layer of cells wrapped around the luminal cells, between them and the basement membrane.', 'They contract to squeeze milk out of the lobules and toward the nipple during breastfeeding.', 'StatPearls: Histology, Mammary Glands; GWU Histology', 'https://www.statpearls.com/point-of-care/32696'],
+      membrane: ['Basement membrane', 'A thin sheet beneath both cell layers that separates the glands from the surrounding tissue.', 'Abnormal cells that stay inside it are called DCIS (non-invasive). Cancer that breaks through it is invasive. See Module 7.', 'NCI Dictionary: DCIS', 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/44394'],
+      ductules: ['Lobule (acini and ductules)', 'A grape-like cluster of tiny sacs (acini) on small branching ductules. With its terminal duct it forms a terminal duct lobular unit (TDLU).', 'The TDLU is the basic working unit of the breast and the place where milk is made.', 'StatPearls: Histology, Mammary Glands', 'https://www.statpearls.com/point-of-care/32696'],
+      duct: ['Terminal duct', 'The small duct that drains each lobule, lined by the same two cell layers.', 'It carries milk toward larger ducts that open at the nipple.', 'StatPearls: Histology, Mammary Glands', 'https://www.statpearls.com/point-of-care/32696'],
+      stroma: ['Supporting tissue (stroma)', 'Loose connective tissue and fat around the lobule, shown see-through.', 'It supports and nourishes the glands.', 'NCI: Understanding Breast Changes', 'https://www.cancer.gov/types/breast/breast-changes/understanding-breast-changes.pdf']
+    };
+    const D = tab === 'cells' ? CL : IN;
+    const order = Object.keys(D);
+    const sel = s.sel && D[s.sel] ? s.sel : order[0]; const I = D[sel];
+    const chips = order.map((id) => ({ name: D[id][0], pick: () => set({ sel: id }), bg: id === sel ? '#3A0606' : '#FFFFFF', fg: id === sel ? '#FFFFFF' : '#3A0606' }));
+    const TC = { light: '#F1C9B6', medium: '#D9A07F', tan: '#A8714F', deep: '#6B4330' };
+    const toneId = s.tone || 'medium';
+    const tones = Object.keys(TC).map((k) => ({ label: k + ' skin tone', color: TC[k], pick: () => set({ tone: k }), ring: k === toneId ? '3px solid #3A0606' : '2px solid #FFFFFF' }));
+    const NCI09 = 'https://webarchive.library.unt.edu/web/20090508100954/http://www.cancer.gov/cancertopics/understanding-breast-changes/page4';
+    const ST = [
+      ['Around your period', 'Before or during your period, breasts may feel lumpy, tender or sore. This usually goes away by the end of your period.', 'NCI: Understanding Breast Changes', NCI09],
+      ['Younger years', 'Younger women often have more glandular, denser tissue. Nearly half of all women have dense breasts, which can make mammograms harder to read.', 'NCI; USPSTF', 'https://www.uspreventiveservicestaskforce.org/Page/Document/UpdateSummaryFinal/breast-cancer-screening'],
+      ['Pregnancy', 'Breasts may feel lumpy as the milk-producing glands increase in number and grow larger.', 'NCI: Understanding Breast Changes', NCI09],
+      ['Menopause', 'After periods stop, breast tissue tends to become less dense and more fatty.', 'NCI: Understanding Breast Changes', NCI09]
+    ];
+    const gi = s.gi || 0;
+    const stages = ST.map((g, i) => ({ label: g[0], pick: () => set({ gi: i }), bg: i === gi ? '#3A0606' : '#FFFFFF', fg: i === gi ? '#FFFFFF' : '#3A0606' }));
+    const ck = s.ck || {};
+    const CK = ['A lump in or near the breast or under the arm', 'A thick or firm area', 'A change in size or shape', 'Nipple discharge that is not breast milk', 'A nipple that changes shape, direction or flattens', 'Skin that is scaly, red, swollen, dimpled or itchy'];
+    const checks = CK.map((label, i) => ({ label, mark: ck[i] ? '✓' : '', toggle: () => set({ ck: Object.assign({}, ck, { [i]: !ck[i] }) }), bg: ck[i] ? '#3A0606' : '#FFFFFF', fg: ck[i] ? '#FFFFFF' : '#3A0606' }));
+    return {
+      tabs, show3D: tab === 'inside' || tab === 'cells', isInside: tab === 'inside', isChange: tab === 'change', isAware: tab === 'aware',
+      scene: tab === 'cells' ? 'lobule' : 'breast', level: tab === 'cells' ? 'Cell level · a lobule cut open (magnified)' : 'Tissue level · inside the breast',
+      toneId, tones, selId: sel, onPick: (id) => { if (D[id]) set({ sel: id }); }, info: { name: I[0], what: I[1], why: I[2], src: I[3], url: I[4] }, chips, vh: 520,
+      stages, stg: { label: ST[gi][0], text: ST[gi][1], src: ST[gi][2], url: ST[gi][3] }, checks
+    };
+  }
+}
+</script>
+</body>
+</html>

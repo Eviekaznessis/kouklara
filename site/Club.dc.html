@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curious Club: for girls 9 to 14</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+@keyframes pop{0%{transform:scale(0.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes dots{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@keyframes slideup{0%{transform:translateY(16px);opacity:0}15%{transform:translateY(0);opacity:1}85%{opacity:1}100%{opacity:0}}
+.pop{animation:pop .4s ease-out}.bob{animation:bob 3s ease-in-out infinite}.card:hover{transform:translateY(-6px) rotate(-1deg)}.card{transition:transform .2s}
+.k0{animation:pop .35s ease-out}.k1{animation:wiggle .35s ease-out}
+.d1{animation:dots 1.2s infinite}.d2{animation:dots 1.2s .2s infinite}.d3{animation:dots 1.2s .4s infinite}
+.toast{animation:slideup 2.2s ease-out forwards}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #7F95B8;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.pop,.bob,.k0,.k1,.toast,.card{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.5; min-height:900px; position:relative">
+<canvas ref="{{fxref}}" aria-hidden="true" style="position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:50"></canvas>
+<header style="background:#4E0000; color:#F6F5F1">
+<div style="max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA <span style="font-family:'DM Sans',sans-serif; font-size:14px; letter-spacing:0.04em; background:#9E973D; color:#3A0606; border-radius:999px; padding:3px 10px; margin-left:6px">Curious Club</span></a>
+<div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+<div style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.12); border-radius:999px; padding:6px 12px"><strong style="font-size:14px">⭐ {{stickerCount}} / {{stickerTotal}} stickers</strong></div>
+<button type="button" onClick="{{toggleMute}}" style="min-height:36px; padding:0 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.5); background:transparent; color:#F6F5F1; font-family:inherit; font-size:13px; cursor:pointer">{{muteLabel}}</button>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:14px">← All modules</a>
+</div>
+</div>
+</header>
+<main style="max-width:1200px; margin:0 auto; padding:22px 24px 70px; display:flex; flex-direction:column; gap:20px">
+
+<section style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; background:radial-gradient(circle at 90% 10%, #DFE6F1 0%, #FFFFFF 60%); border:1px solid #D3D7DD; border-radius:30px; padding:18px 22px">
+<svg class="bob" width="110" height="120" viewBox="0 0 110 120" role="img" aria-label="Cherry, the Curious Club guide" style="flex:0 0 110px">
+<path d="M55 8 C50 30 40 45 30 62" stroke="#6B6A2A" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M55 8 C62 32 72 48 80 60" stroke="#6B6A2A" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<path d="M55 10 C66 0 86 2 92 12 C80 18 64 18 55 10 Z" fill="#9E973D"></path>
+<circle cx="30" cy="84" r="26" fill="#77272B"></circle><circle cx="80" cy="80" r="26" fill="#8E3B3F"></circle>
+<circle cx="22" cy="74" r="6" fill="#FFFFFF" opacity="0.35"></circle><circle cx="72" cy="70" r="6" fill="#FFFFFF" opacity="0.35"></circle>
+<circle cx="23" cy="84" r="3.4" fill="#2A0405"></circle><circle cx="37" cy="84" r="3.4" fill="#2A0405"></circle><path d="M24 93 Q30 99 36 93" stroke="#2A0405" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+<circle cx="18" cy="92" r="3.5" fill="#E08A94" opacity="0.8"></circle><circle cx="42" cy="92" r="3.5" fill="#E08A94" opacity="0.8"></circle>
+<circle cx="74" cy="80" r="3.2" fill="#2A0405"></circle><circle cx="87" cy="80" r="3.2" fill="#2A0405"></circle><path d="M75 88 Q80.5 93 86 88" stroke="#2A0405" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+</svg>
+<div style="flex:1 1 300px; min-width:0; position:relative; background:#FFFFFF; border:2px solid #D3D7DD; border-radius:22px; padding:14px 18px">
+<p class="pop" style="margin:0; font-size:18px; font-weight:500">{{cherry}}</p>
+</div>
+<div style="flex:0 1 330px; display:flex; flex-direction:column; gap:6px">
+<strong style="font-size:14px">Sticker book</strong>
+<div style="display:flex; gap:8px; flex-wrap:wrap"><sc-for list="{{stickers}}" as="k" hint-placeholder-count="6"><div title="{{k.label}}" aria-label="{{k.aria}}" style="width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; background:{{k.bg}}; border:3px solid {{k.ring}}; opacity:{{k.op}}">{{k.icon}}</div></sc-for></div>
+</div>
+</section>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="position:fixed; right:24px; bottom:24px; z-index:60; background:#3A0606; color:#FFFFFF; border-radius:16px; padding:12px 18px; font-weight:700; font-size:16px">{{toast}}</div></sc-if>
+
+<sc-if value="{{isHub}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin:0; font-size:40px">Tap to play!</h1>
+<div style="display:flex; flex-wrap:wrap; gap:16px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="6"><button type="button" class="card" onClick="{{g.pick}}" style="flex:1 1 320px; min-height:190px; border:0; border-radius:28px; padding:22px; font-family:inherit; text-align:left; cursor:pointer; color:#FFFFFF; background:{{g.bg}}; display:flex; flex-direction:column; gap:8px; box-shadow:0 10px 24px rgba(58,6,6,0.18)">
+<span style="font-size:64px; line-height:1">{{g.icon}}</span><span style="font-size:13px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.85">{{g.tag}}</span><span style="font-family:'Fraunces',Georgia,serif; font-size:28px; font-weight:600">{{g.title}}</span><span style="font-size:16px; opacity:0.95">{{g.text}}</span><span style="margin-top:auto; align-self:flex-start; background:#FFFFFF; color:#3A0606; border-radius:999px; padding:6px 16px; font-weight:700; font-size:14px">{{g.doneTxt}} ▶</span></button></sc-for>
+</div>
+<section aria-labelledby="inside3d" style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:30px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div><h2 id="inside3d" style="margin:0; font-size:32px">🔍 Inside Me in 3D</h2><p style="margin:4px 0 0; font-size:16px">Drag to spin. Tap a part to learn. With the vagina cut open, you can see where it ends: at the cervix, the bottom of the uterus.</p></div>
+<div style="display:flex; flex-wrap:wrap; gap:18px; align-items:stretch">
+<div style="flex:1 1 520px; min-width:0; border-radius:22px; overflow:hidden; background:#F6F5F1"><dc-import name="Viewer3D" scene="organs" layout="textbook" layers="basic" cut="{{inCut}}" selected="{{inSel}}" on-pick="{{inPick}}" height="480" hint-size="100%,480px"></dc-import></div>
+<div style="flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<button type="button" onClick="{{toggleCut}}" aria-pressed="{{inCut}}" style="min-height:52px; padding:0 18px; border-radius:16px; border:2px solid #3A0606; background:{{inCutBg}}; color:{{inCutFg}}; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; text-align:left">{{inCutLabel}}</button>
+<div class="pop" role="status" style="background:#DFE6F1; border-radius:20px; padding:16px 18px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:24px">{{inTitle}}</strong><p style="margin:6px 0 0; font-size:16px">{{inText}}</p></div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Path of a period: uterus → through the cervix’s tiny opening → down the vagina → out of the body.</p>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Sources: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/">StatPearls (NIH): Uterus</a> · <a href="https://kidshealth.org/en/kids/puberty.html">KidsHealth (Nemours)</a></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="gokit" style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:30px; padding:22px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-end"><div><h2 id="gokit" style="margin:0; font-size:32px">👝 My Go-Kit</h2><p style="margin:4px 0 0; font-size:16px">Everything you could keep with you, so a period never surprises you. Pick where it goes, then tap items to pack them.</p></div>
+<div role="group" aria-label="Where is this kit?" style="display:flex; gap:8px; flex-wrap:wrap"><sc-for list="{{wheres}}" as="w" hint-placeholder-count="4"><button type="button" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #3A0606; background:{{w.bg}}; color:{{w.fg}}; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer">{{w.label}}</button></sc-for></div></div>
+<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:stretch">
+<div style="flex:0 1 320px; min-width:260px; display:flex; flex-direction:column; align-items:center; gap:8px">
+<div style="position:relative; width:280px; height:250px">
+<svg width="280" height="250" viewBox="0 0 280 250" aria-hidden="true" style="position:absolute; left:0; top:0"><path d="M100 40 Q140 0 180 40" stroke="#4E0000" stroke-width="12" fill="none" stroke-linecap="round"></path><rect x="20" y="40" width="240" height="200" rx="40" fill="#77272B"></rect><rect x="20" y="40" width="240" height="50" rx="30" fill="#4E0000"></rect><rect x="60" y="150" width="160" height="70" rx="20" fill="#8E3B3F"></rect><circle cx="140" cy="66" r="9" fill="#9E973D"></circle></svg>
+<div style="position:absolute; left:34px; right:34px; top:96px; bottom:24px; display:flex; flex-wrap:wrap; gap:4px; align-content:flex-start; justify-content:center"><sc-for list="{{kitIn}}" as="k" hint-placeholder-count="3"><span class="pop" title="{{k.name}}" style="font-size:26px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.9); border-radius:10px">{{k.icon}}</span></sc-for><sc-if value="{{kitEmpty}}" hint-placeholder-val="{{ true }}"><span style="color:#F6F5F1; font-size:15px; margin-top:30px">Empty! Tap items to pack.</span></sc-if></div>
+</div>
+<strong style="font-size:16px">{{kitWhereLabel}}: {{kitCount}} of {{kitTotal}} packed</strong>
+<div style="width:240px; height:12px; border-radius:999px; background:#ECEDEF; overflow:hidden"><div style="height:100%; width:{{kitFillPct}}; background:#9E973D; transition:width .4s"></div></div>
+<sc-if value="{{kitFull}}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-weight:700; color:#6B6A2A">All packed! You’re ready for anything. 🎉</span></sc-if>
+<button type="button" onClick="{{kitAll}}" style="min-height:44px; padding:0 18px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">Pack everything</button>
+</div>
+<div style="flex:1 1 440px; min-width:0; display:flex; flex-wrap:wrap; gap:10px; align-content:flex-start">
+<sc-for list="{{kitList}}" as="k" hint-placeholder-count="10"><button type="button" class="card" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex:1 1 200px; min-height:96px; text-align:left; border-radius:18px; border:2px solid {{k.ring}}; background:{{k.bg}}; padding:10px 12px; font-family:inherit; color:#3A0606; cursor:pointer; display:flex; gap:10px; align-items:flex-start"><span style="font-size:32px; line-height:1">{{k.icon}}</span><span style="display:flex; flex-direction:column; gap:2px"><strong style="font-size:15px">{{k.name}}</strong><span style="font-size:13px; color:#4F4A4C">{{k.why}}</span><span style="font-size:12px; font-weight:700; color:#77272B">{{k.mark}}</span></span></button></sc-for>
+</div>
+</div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Tip: no kit? The school nurse usually has supplies, and folded toilet paper works for a little while. Sources: <a href="https://kidshealth.org/en/kids/five-period.html">KidsHealth (Nemours)</a> · <a href="https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx">American Academy of Pediatrics</a></p>
+</section>
+<div style="display:flex; flex-wrap:wrap; gap:16px">
+<a href="K2.dc.html" style="flex:1 1 300px; text-decoration:none; color:#3A0606; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:16px 18px"><strong>Explore inside in 3D →</strong><br><span style="font-size:14px">Spin your uterus, ovaries and tubes.</span></a>
+<a href="K4.dc.html" style="flex:1 1 300px; text-decoration:none; color:#3A0606; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:16px 18px"><strong>See period products in 3D →</strong><br><span style="font-size:14px">Pads, tampons and cups, life-size.</span></a>
+</div>
+</sc-if>
+
+<sc-if value="{{notHub}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goHub}}" style="align-self:flex-start; min-height:44px; padding:0 18px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer">← All games</button></sc-if>
+
+<sc-if value="{{isBlocks}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:34px">🧱 Body Blocks</h2>
+<p style="margin:0; font-size:18px">Tap an organ to build it. Drag to spin. Tap any block to learn! <strong>{{nBuilt}} / {{nOrg}} built</strong></p>
+<div style="display:flex; flex-wrap:wrap; gap:18px; align-items:stretch">
+<div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:8px">
+<canvas ref="{{bkref}}" onPointerDown="{{bkDown}}" onPointerMove="{{bkMove}}" onPointerUp="{{bkUp}}" role="img" aria-label="A blocky body you can build organ by organ. {{nBuilt}} of {{nOrg}} organs built." style="width:100%; height:560px; border-radius:26px; border:2px solid #D3D7DD; touch-action:none; cursor:grab; display:block"></canvas>
+<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
+<button type="button" onClick="{{rotL}}" aria-label="Spin left" style="min-height:48px; min-width:56px; border-radius:14px; border:2px solid #3A0606; background:#FFFFFF; font-size:20px; cursor:pointer">⟲</button>
+<button type="button" onClick="{{rotR}}" aria-label="Spin right" style="min-height:48px; min-width:56px; border-radius:14px; border:2px solid #3A0606; background:#FFFFFF; font-size:20px; cursor:pointer">⟳</button>
+<button type="button" onClick="{{toggleOpen}}" style="min-height:48px; padding:0 16px; border-radius:14px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer">{{bOpenLabel}}</button>
+<button type="button" onClick="{{toggleZoom}}" style="min-height:48px; padding:0 16px; border-radius:14px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer">{{zoomLabel}}</button>
+<span style="font-size:14px; margin-left:6px">Skin:</span><sc-for list="{{tones}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" style="width:34px; height:34px; border-radius:999px; background:{{t.col}}; border:3px solid {{t.ring}}; box-shadow:0 0 0 1px #D3D7DD; cursor:pointer"></button></sc-for>
+</div>
+</div>
+<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:10px">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px"><sc-for list="{{orgBtns}}" as="o" hint-placeholder-count="10"><button type="button" class="card" onClick="{{o.pick}}" style="min-height:50px; padding:6px 10px; border-radius:14px; border:2px solid #D3D7DD; border-left:10px solid {{o.col}}; background:{{o.bg}}; font-family:inherit; font-size:15px; font-weight:700; color:#3A0606; text-align:left; cursor:pointer">{{o.txt}}</button></sc-for></div>
+<sc-if value="{{hasBInfo}}" hint-placeholder-val="{{ false }}"><div class="pop" role="status" style="background:#FFFFFF; border:2px solid #D3D7DD; border-left:12px solid {{bSwatch}}; border-radius:18px; padding:12px 14px"><strong style="font-family:'Fraunces',Georgia,serif; font-size:24px">{{bTitle}}</strong><p style="margin:4px 0 0; font-size:16px">{{bText}}</p></div></sc-if>
+<sc-if value="{{canFind}}" hint-placeholder-val="{{ false }}"><div style="background:#ECEBD3; border-radius:18px; padding:12px 14px; display:flex; flex-direction:column; gap:8px"><strong style="font-size:17px">🎯 Find it!</strong><sc-if value="{{hasFind}}" hint-placeholder-val="{{ false }}"><span style="font-size:20px; font-weight:700">Tap the {{findQ}} on the body!</span></sc-if><span role="status" style="font-size:16px">{{findMsg}}</span><button type="button" onClick="{{startFind}}" style="align-self:flex-start; min-height:44px; padding:0 18px; border-radius:999px; border:0; background:#6B6A2A; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">New challenge</button></div></sc-if>
+<div style="display:flex; gap:8px; flex-wrap:wrap"><button type="button" onClick="{{buildAll}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">Build everything</button><button type="button" onClick="{{bReset}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">↺ Start over</button></div>
+<div style="background:#DFE6F1; border-radius:18px; padding:12px 14px; font-size:16px">🤔 <strong>I wonder…</strong> which organ do you think works the hardest? Ask a grown-up what they think!</div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Blocky model: sizes are roughly right next to each other, not exact. Sources: <a href="https://kidshealth.org/en/kids/htbw/">KidsHealth: How the Body Works</a> · <a href="https://medlineplus.gov/ency/anatomyvideos/000059.htm">MedlinePlus (NIH)</a></p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isStack}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center"><h2 style="margin:0; font-size:34px">🏗️ Stack It</h2>
+<div role="group" aria-label="Mode" style="display:flex; gap:8px"><button type="button" onClick="{{bbToBuild}}" aria-pressed="{{bbBuild}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">🏗️ Build mission</button><button type="button" onClick="{{bbToFree}}" aria-pressed="{{bbFree}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">🎨 Free build</button></div></div>
+<p role="status" class="pop" style="margin:0; font-size:18px; font-weight:500; min-height:28px">{{bbMsg}}</p>
+<sc-if value="{{bbBuild}}" hint-placeholder-val="{{ true }}"><div style="display:flex; align-items:center; gap:10px"><span style="font-size:14px; font-weight:700">Layer {{bbStepN}} / {{bbStepT}}</span><div style="flex:1; height:12px; border-radius:999px; background:#ECEDEF; overflow:hidden"><div style="height:100%; width:{{bbProg}}; background:#9E973D; transition:width .3s"></div></div></div></sc-if>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:stretch">
+<canvas ref="{{bbref}}" onPointerDown="{{bbTap}}" role="application" aria-label="Stack It building board. Tap to place blocks." style="flex:1 1 560px; min-width:0; height:520px; border-radius:26px; border:2px solid #D3D7DD; touch-action:manipulation; cursor:pointer; display:block"></canvas>
+<div style="flex:0 1 230px; display:flex; flex-direction:column; gap:10px">
+<strong style="font-size:15px">Pick a block</strong>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{bbMats}}" as="m" hint-placeholder-count="5"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex:1 1 96px; min-height:64px; border-radius:16px; border:{{m.bw}} solid {{m.ring}}; background:#FFFFFF; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px"><span style="width:28px; height:28px; border-radius:6px; background:{{m.sw}}; box-shadow:inset -4px -4px 0 rgba(58,6,6,0.18), inset 3px 3px 0 rgba(255,255,255,0.4); border:1px solid #D3D7DD"></span>{{m.label}}</button></sc-for></div>
+<sc-if value="{{bbBuild}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{bbDrop}}" style="min-height:60px; border-radius:18px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:20px; font-weight:700; cursor:pointer; box-shadow:0 6px 0 #4E0000">⬇ Drop layer</button></sc-if>
+<div style="display:flex; gap:8px"><button type="button" onClick="{{bbRotL}}" aria-label="Turn left" style="flex:1; min-height:52px; border-radius:16px; border:2px solid #3A0606; background:#FFFFFF; font-size:22px; cursor:pointer">⟲</button><button type="button" onClick="{{bbRotR}}" aria-label="Turn right" style="flex:1; min-height:52px; border-radius:16px; border:2px solid #3A0606; background:#FFFFFF; font-size:22px; cursor:pointer">⟳</button></div>
+<button type="button" onClick="{{bbCut}}" style="min-height:48px; border-radius:16px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer">{{bbCutLabel}}</button>
+<button type="button" onClick="{{bbReset}}" style="min-height:44px; border-radius:999px; border:2px solid #D3D7DD; background:#FFFFFF; font-family:inherit; font-size:14px; cursor:pointer">↺ Start over</button>
+</div>
+</div>
+<div style="background:#ECEBD3; border-radius:18px; padding:12px 16px; font-size:17px">🤔 <strong>I wonder…</strong> why are the uterus and vagina hollow inside? <span style="font-size:14px">(Use “Peek inside” to look!)</span></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Block shapes are simplified, but the order and the hollow spaces are real. Source: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/">StatPearls (NIH): Uterus</a></p>
+</section>
+</sc-if>
+
+<sc-if value="{{isWheel}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:14px">
+<h2 style="margin:0; font-size:34px">🌀 Cycle Wheel</h2>
+<div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center">
+<svg viewBox="0 0 280 280" width="320" height="320" role="img" aria-label="A 28-day cycle wheel. Day {{day}}: {{phName}}. Tap a day." onClick="{{wheelClick}}" style="flex:0 0 auto; max-width:100%; cursor:pointer">
+<path d="M140.0 48.0 L140.0 12.0 A128 128 0 0 1 168.5 15.2 L160.5 50.3 A92 92 0 0 0 140.0 48.0 Z" fill="#77272B" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M160.5 50.3 L168.5 15.2 A128 128 0 0 1 195.5 24.7 L179.9 57.1 A92 92 0 0 0 160.5 50.3 Z" fill="#77272B" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M179.9 57.1 L195.5 24.7 A128 128 0 0 1 219.8 39.9 L197.4 68.1 A92 92 0 0 0 179.9 57.1 Z" fill="#77272B" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M197.4 68.1 L219.8 39.9 A128 128 0 0 1 240.1 60.2 L211.9 82.6 A92 92 0 0 0 197.4 68.1 Z" fill="#77272B" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M211.9 82.6 L240.1 60.2 A128 128 0 0 1 255.3 84.5 L222.9 100.1 A92 92 0 0 0 211.9 82.6 Z" fill="#77272B" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M222.9 100.1 L255.3 84.5 A128 128 0 0 1 264.8 111.5 L229.7 119.5 A92 92 0 0 0 222.9 100.1 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M229.7 119.5 L264.8 111.5 A128 128 0 0 1 268.0 140.0 L232.0 140.0 A92 92 0 0 0 229.7 119.5 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M232.0 140.0 L268.0 140.0 A128 128 0 0 1 264.8 168.5 L229.7 160.5 A92 92 0 0 0 232.0 140.0 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M229.7 160.5 L264.8 168.5 A128 128 0 0 1 255.3 195.5 L222.9 179.9 A92 92 0 0 0 229.7 160.5 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M222.9 179.9 L255.3 195.5 A128 128 0 0 1 240.1 219.8 L211.9 197.4 A92 92 0 0 0 222.9 179.9 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M211.9 197.4 L240.1 219.8 A128 128 0 0 1 219.8 240.1 L197.4 211.9 A92 92 0 0 0 211.9 197.4 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M197.4 211.9 L219.8 240.1 A128 128 0 0 1 195.5 255.3 L179.9 222.9 A92 92 0 0 0 197.4 211.9 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M179.9 222.9 L195.5 255.3 A128 128 0 0 1 168.5 264.8 L160.5 229.7 A92 92 0 0 0 179.9 222.9 Z" fill="#6B6A2A" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M160.5 229.7 L168.5 264.8 A128 128 0 0 1 140.0 268.0 L140.0 232.0 A92 92 0 0 0 160.5 229.7 Z" fill="#9E973D" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M140.0 232.0 L140.0 268.0 A128 128 0 0 1 111.5 264.8 L119.5 229.7 A92 92 0 0 0 140.0 232.0 Z" fill="#9E973D" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M119.5 229.7 L111.5 264.8 A128 128 0 0 1 84.5 255.3 L100.1 222.9 A92 92 0 0 0 119.5 229.7 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M100.1 222.9 L84.5 255.3 A128 128 0 0 1 60.2 240.1 L82.6 211.9 A92 92 0 0 0 100.1 222.9 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M82.6 211.9 L60.2 240.1 A128 128 0 0 1 39.9 219.8 L68.1 197.4 A92 92 0 0 0 82.6 211.9 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M68.1 197.4 L39.9 219.8 A128 128 0 0 1 24.7 195.5 L57.1 179.9 A92 92 0 0 0 68.1 197.4 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M57.1 179.9 L24.7 195.5 A128 128 0 0 1 15.2 168.5 L50.3 160.5 A92 92 0 0 0 57.1 179.9 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M50.3 160.5 L15.2 168.5 A128 128 0 0 1 12.0 140.0 L48.0 140.0 A92 92 0 0 0 50.3 160.5 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M48.0 140.0 L12.0 140.0 A128 128 0 0 1 15.2 111.5 L50.3 119.5 A92 92 0 0 0 48.0 140.0 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M50.3 119.5 L15.2 111.5 A128 128 0 0 1 24.7 84.5 L57.1 100.1 A92 92 0 0 0 50.3 119.5 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M57.1 100.1 L24.7 84.5 A128 128 0 0 1 39.9 60.2 L68.1 82.6 A92 92 0 0 0 57.1 100.1 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M68.1 82.6 L39.9 60.2 A128 128 0 0 1 60.2 39.9 L82.6 68.1 A92 92 0 0 0 68.1 82.6 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M82.6 68.1 L60.2 39.9 A128 128 0 0 1 84.5 24.7 L100.1 57.1 A92 92 0 0 0 82.6 68.1 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M100.1 57.1 L84.5 24.7 A128 128 0 0 1 111.5 15.2 L119.5 50.3 A92 92 0 0 0 100.1 57.1 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M119.5 50.3 L111.5 15.2 A128 128 0 0 1 140.0 12.0 L140.0 48.0 A92 92 0 0 0 119.5 50.3 Z" fill="#7F95B8" stroke="#FFFFFF" stroke-width="1.5"></path>
+<circle cx="{{knobX}}" cy="{{knobY}}" r="16" fill="#FFFFFF" stroke="#3A0606" stroke-width="3"></circle>
+<text x="140" y="128" text-anchor="middle" font-size="42">{{phIcon}}</text>
+<text x="140" y="160" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="20" fill="#3A0606">Day {{day}}</text>
+</svg>
+<div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:6px">
+<svg viewBox="-30 0 250 240" width="260" height="250" role="img" aria-label="The uterus lining is {{phName}}">
+<path d="M30 30 Q110 0 190 30 Q205 120 140 190 L80 190 Q15 120 30 30 Z" fill="#C4505E"></path>
+<path d="M60 48 Q110 36 160 48 L118 160 L102 160 Z" fill="#F6E1E4" stroke="#E07C8E" stroke-width="{{lining}}" stroke-linejoin="round"></path>
+<g opacity="{{periodOp}}"><circle class="bob" cx="110" cy="200" r="5" fill="#77272B"></circle><circle class="bob" cx="102" cy="218" r="4" fill="#77272B"></circle><circle class="bob" cx="118" cy="226" r="4" fill="#77272B"></circle></g>
+<g opacity="{{eggOp}}"><path d="M30 30 C0 18 -16 40 -14 62" stroke="#E7A3B0" stroke-width="8" fill="none"></path><circle class="bob" cx="-6" cy="44" r="7" fill="#FFF2DF" stroke="#9E973D" stroke-width="2"></circle></g>
+</svg>
+<strong style="font-family:'Fraunces',Georgia,serif; font-size:28px; color:{{phColor}}">{{phIcon}} {{phName}}</strong>
+<span style="font-size:18px">{{phText}}</span>
+</div>
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap"><button type="button" onClick="{{dayPrev}}" aria-label="Back one day" style="min-height:56px; min-width:72px; border-radius:18px; border:2px solid #3A0606; background:#FFFFFF; font-size:24px; cursor:pointer">◀</button><button type="button" onClick="{{dayNext}}" aria-label="Forward one day" style="min-height:56px; min-width:72px; border-radius:18px; border:2px solid #3A0606; background:#FFFFFF; font-size:24px; cursor:pointer">▶</button><button type="button" onClick="{{dayJump}}" style="min-height:56px; padding:0 22px; border-radius:18px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:18px; font-weight:700; cursor:pointer">Spin ⏩</button><span style="align-self:center; font-size:15px">Find all 4 parts: {{wheelSeen}} / 4</span></div>
+<div style="background:#ECEBD3; border-radius:18px; padding:12px 16px; font-size:17px">🤔 <strong>I wonder…</strong> why does the lining get thick every month? <span style="font-size:14px">(Hint: it’s getting a cozy spot ready, just in case. Ask a grown-up what you think!)</span></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">A cycle is often about 28 days, but 21–45 days is common for teens. Sources: <a href="https://kidshealth.org/en/kids/menstruation.html">KidsHealth</a> · <a href="https://www.acog.org/womens-health/faqs/your-first-period">ACOG</a></p>
+</section>
+</sc-if>
+
+<sc-if value="{{isJourney}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:14px">
+<h2 style="margin:0; font-size:34px">🩸 Period Path</h2>
+<p style="margin:0; font-size:18px"><strong>Mission {{misN}} of 2: {{misName}}.</strong> Tap where it goes next!</p>
+<div style="display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start">
+<div class="{{pWob}}" style="position:relative; flex:0 1 420px; width:100%; max-width:420px; aspect-ratio:400/380">
+<svg viewBox="0 0 400 380" style="position:absolute; inset:0; width:100%; height:100%; background:radial-gradient(circle at 50% 30%, #FFFFFF, #DFE6F1); border-radius:28px" role="img" aria-label="Diagram of the ovaries, tubes, uterus, cervix and vagina">
+<path d="M120 40 Q200 10 280 40 Q300 110 240 150 L160 150 Q100 110 120 40 Z" fill="#C4505E"></path>
+<path d="M150 55 Q200 45 250 55 L210 135 L190 135 Z" fill="#E59AA8"></path>
+<path d="M118 46 C80 30 50 40 36 92" stroke="#E7A3B0" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M282 46 C320 30 350 40 364 92" stroke="#E7A3B0" stroke-width="12" fill="none" stroke-linecap="round"></path>
+<ellipse cx="44" cy="116" rx="26" ry="15" fill="#F1C9A8"></ellipse><ellipse cx="356" cy="116" rx="26" ry="15" fill="#F1C9A8"></ellipse>
+<rect x="172" y="150" width="56" height="36" rx="14" fill="#B4455A"></rect><circle cx="200" cy="182" r="3" fill="#5A1626"></circle>
+<path d="M176 188 L224 188 L232 318 L168 318 Z" fill="#F0B4BF"></path>
+<rect x="150" y="330" width="100" height="36" rx="18" fill="#FFFFFF" stroke="#7F95B8" stroke-width="3" opacity="{{padOp}}"></rect>
+<g style="transform:translate({{tokX}}px, {{tokY}}px); transition:transform .6s cubic-bezier(.5,1.6,.5,1)">
+<g opacity="{{dropOp2}}"><path d="M200 -16 C210 -2 214 6 214 12 A14 14 0 0 1 186 12 C186 6 190 -2 200 -16 Z" fill="#77272B"></path><circle cx="195" cy="8" r="3" fill="#FFFFFF" opacity="0.6"></circle></g>
+<g opacity="{{eggOp2}}"><circle cx="200" cy="0" r="11" fill="#FFF7EA" stroke="#9E973D" stroke-width="3"></circle><circle cx="203" cy="-2" r="4" fill="#E7C9A0"></circle></g>
+</g>
+</svg>
+<sc-for list="{{spots}}" as="h" hint-placeholder-count="8"><button type="button" onClick="{{h.tap}}" aria-label="{{h.label}}" style="position:absolute; left:{{h.left}}; top:{{h.top}}; width:16%; height:15%; transform:translate(-50%,-50%); border-radius:999px; border:2px dashed rgba(58,6,6,0.25); background:transparent; cursor:pointer"></button></sc-for>
+</div>
+<div style="flex:1 1 260px; display:flex; flex-direction:column; gap:12px">
+<p class="pop" role="status" style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:26px">{{pMsg}}</p>
+<sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size:32px; color:#9E973D">{{pStars}}</span></sc-if>
+<sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}"><div style="display:flex; gap:10px; flex-wrap:wrap"><sc-if value="{{pNotLast}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{pNext}}" style="min-height:60px; padding:0 30px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:20px; font-weight:700; cursor:pointer; box-shadow:0 6px 0 #4E0000">Mission 2 ▶</button></sc-if><button type="button" onClick="{{pAgain}}" style="min-height:60px; padding:0 24px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:18px; cursor:pointer">↺ Play again</button></div></sc-if>
+<div style="background:#DFE6F1; border-radius:18px; padding:12px 16px; font-size:16px; display:flex; flex-direction:column; gap:4px"><strong style="font-size:17px">🔬 Egg facts</strong><span>The egg in this game is drawn <em>huge</em>. A real egg is about 0.1 mm wide, about the width of a hair. It’s so tiny you never see it, even in period blood. Scientists learned its path using microscopes.</span><span>You were born with about <strong>1 to 2 million</strong> egg cells. By puberty about <strong>300,000</strong> are left, and only about <strong>400</strong> are ever released, usually one each cycle.</span><span style="font-size:12px; color:#4F4A4C">Source: <a href="https://www.msdmanuals.com/home/multimedia/table/how-many-eggs">MSD Manual: How Many Eggs?</a></span></div>
+<div style="background:#ECEBD3; border-radius:18px; padding:12px 16px; font-size:17px">🤔 <strong>Guess!</strong> How much blood comes out in a whole period? <details style="display:inline"><summary style="cursor:pointer; color:#77272B; font-weight:700">Peek</summary>Only about 2 to 3 tablespoons, spread over several days!</details></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Source: <a href="https://kidshealth.org/en/kids/menstruation.html">KidsHealth (Nemours)</a></p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCatch}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:34px">🎒 Catch the Kit</h2>
+<p style="margin:0; font-size:18px">✅ Catch it · ❌ Dodge it</p>
+<canvas ref="{{cvref}}" tabIndex="0" onPointerMove="{{cMove}}" onPointerDown="{{cMove}}" onKeyDown="{{cKey}}" role="application" aria-label="Catch the Kit game. Use left and right arrow keys to move the backpack. Space to start." style="width:100%; height:460px; border-radius:26px; border:2px solid #D3D7DD; touch-action:none; cursor:pointer; display:block"></canvas>
+<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+<button type="button" onClick="{{playCatch}}" style="min-height:52px; padding:0 28px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:18px; font-weight:700; cursor:pointer">▶ Play</button>
+<button type="button" onClick="{{cLeft}}" aria-label="Move left" style="min-height:52px; min-width:64px; border-radius:16px; border:2px solid #3A0606; background:#FFFFFF; font-size:22px; cursor:pointer">◀</button>
+<button type="button" onClick="{{cRight}}" aria-label="Move right" style="min-height:52px; min-width:64px; border-radius:16px; border:2px solid #3A0606; background:#FFFFFF; font-size:22px; cursor:pointer">▶</button>
+<sc-if value="{{catchOver}}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size:16px; font-weight:700">Score {{catchScore}} · Best {{catchBest}} · {{catchMsg}}</span></sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isSmash}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px; align-items:stretch">
+<h2 style="margin:0; font-size:34px">⚡ Myth Smash</h2>
+<div style="display:flex; gap:12px; flex-wrap:wrap">
+<div style="flex:1 1 120px; background:#FFFFFF; border:2px solid #D3D7DD; border-radius:18px; padding:10px 14px"><span style="font-size:13px">TIME</span><br><strong style="font-size:30px">{{smashLeft}}s</strong></div>
+<div style="flex:1 1 120px; background:#FFFFFF; border:2px solid #D3D7DD; border-radius:18px; padding:10px 14px"><span style="font-size:13px">SCORE</span><br><strong style="font-size:30px">{{smashScore}}</strong></div>
+<div style="flex:1 1 120px; background:#FFFFFF; border:2px solid #D3D7DD; border-radius:18px; padding:10px 14px"><span style="font-size:13px">STREAK</span><br><strong style="font-size:30px">{{streak}}</strong><sc-if value="{{streakHot}}" hint-placeholder-val="{{ false }}"><span style="margin-left:8px; background:#9E973D; color:#3A0606; border-radius:999px; padding:2px 10px; font-weight:700">🔥 x2</span></sc-if></div>
+</div>
+<sc-if value="{{smashIdle}}" hint-placeholder-val="{{ true }}">
+<div style="background:radial-gradient(circle at 30% 20%, #FFFFFF 0%, #DFE6F1 100%); border-radius:28px; padding:34px; text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center">
+<p style="margin:0; font-size:22px">⏱ 45 seconds · 💥 Myth or ✅ Fact?</p>
+<sc-if value="{{smashDone}}" hint-placeholder-val="{{ false }}"><p class="pop" style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:30px">Time! You scored {{smashScore}}.</p></sc-if>
+<button type="button" onClick="{{startSmash}}" style="min-height:60px; padding:0 36px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:20px; font-weight:700; cursor:pointer">▶ Start</button>
+</div>
+</sc-if>
+<sc-if value="{{smashOn}}" hint-placeholder-val="{{ false }}">
+<div class="{{flashKey}}" style="background:{{flashBg}}; border:2px solid #D3D7DD; border-radius:28px; padding:34px 24px; text-align:center; display:flex; flex-direction:column; gap:18px; align-items:center; transition:background .2s">
+<p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:32px; max-width:760px">“{{smQ}}”</p>
+<div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center">
+<button type="button" onClick="{{sayMyth}}" style="min-height:76px; min-width:200px; border-radius:24px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:24px; font-weight:700; cursor:pointer; box-shadow:0 6px 0 #4E0000">💥 MYTH</button>
+<button type="button" onClick="{{sayFact}}" style="min-height:76px; min-width:200px; border-radius:24px; border:0; background:#6B6A2A; color:#FFFFFF; font-family:inherit; font-size:24px; font-weight:700; cursor:pointer; box-shadow:0 6px 0 #45441B">✅ FACT</button>
+</div>
+<p role="status" style="margin:0; font-size:16px; min-height:24px">{{lastFb}}</p>
+</div>
+</sc-if>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Facts from NIH, the American Academy of Pediatrics, KidsHealth, the FDA and the Office on Women’s Health.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isPuzzle}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:34px">🧩 Body Puzzle</h2>
+<p role="status" style="margin:0; font-size:16px; font-weight:500">{{pzPlaced}} of {{pzTotal}} placed · {{pzMsg}}</p>
+<div ref="{{bref}}" onPointerMove="{{bMove}}" onPointerUp="{{bUp}}" style="position:relative; width:100%; max-width:1000px; aspect-ratio:680/360; background:radial-gradient(circle at 30% 40%, #FFFFFF 0%, #DFE6F1 100%); border-radius:28px; border:2px solid #D3D7DD; overflow:hidden; touch-action:none">
+<svg viewBox="0 0 680 360" style="position:absolute; inset:0; width:100%; height:100%" aria-hidden="true">
+<rect x="420" y="8" width="252" height="344" rx="22" fill="#FFFFFF" opacity="0.55"></rect>
+<g fill="rgba(126,149,184,0.10)" stroke="#7F95B8" stroke-width="3" stroke-dasharray="7 6">
+<path d="M150 60 Q200 40 250 60 Q266 120 222 168 L178 168 Q134 120 150 60 Z"></path><rect x="180" y="168" width="40" height="38" rx="12"></rect><path d="M182 208 L218 208 L226 312 L174 312 Z"></path><ellipse cx="82" cy="136" rx="32" ry="19"></ellipse><ellipse cx="318" cy="136" rx="32" ry="19"></ellipse>
+</g><g fill="none" stroke="#7F95B8" stroke-width="11" stroke-dasharray="7 6" opacity="0.6"><path d="M152 72 C120 56 80 60 60 92"></path><path d="M248 72 C280 56 320 60 340 92"></path></g>
+</svg>
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="7"><sc-if value="{{z.show}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{z.tap}}" aria-label="Place on the {{z.label}} outline" style="position:absolute; left:{{z.x}}; top:{{z.y}}; width:11%; height:15%; transform:translate(-50%,-50%); border-radius:20px; border:0; background:transparent; cursor:pointer"></button></sc-if></sc-for>
+<sc-for list="{{pieces}}" as="p" hint-placeholder-count="7"><div onPointerDown="{{p.down}}" role="button" tabIndex="0" aria-label="{{p.label}} piece" style="position:absolute; left:{{p.x}}; top:{{p.y}}; width:{{p.w}}; transform:translate(-50%,-50%); z-index:{{p.z}}; cursor:{{p.cursor}}; touch-action:none; filter:{{p.ring}}"><sc-if value="{{p.isU}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><path d="M150 60 Q200 40 250 60 Q266 120 222 168 L178 168 Q134 120 150 60 Z" fill="#C4505E"></path><path d="M174 74 Q200 66 226 74 L206 132 L194 132 Z" fill="#8E2B3A" opacity="0.45"></path></svg></sc-if><sc-if value="{{p.isC}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><rect x="180" y="168" width="40" height="38" rx="12" fill="#B4455A"></rect><circle cx="200" cy="202" r="3" fill="#5A1626"></circle></svg></sc-if><sc-if value="{{p.isV}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><path d="M182 208 L218 208 L226 312 L174 312 Z" fill="#E59AA8"></path><path d="M196 212 L204 212 L207 306 L193 306 Z" fill="#C4687A" opacity="0.6"></path></svg></sc-if><sc-if value="{{p.isTL}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><path d="M152 72 C120 56 80 60 60 92" stroke="#E7A3B0" stroke-width="11" fill="none" stroke-linecap="round"></path><path d="M60 92 l-8 6 M60 92 l-2 10 M60 92 l6 9" stroke="#E7A3B0" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{p.isTR}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><path d="M248 72 C280 56 320 60 340 92" stroke="#E7A3B0" stroke-width="11" fill="none" stroke-linecap="round"></path><path d="M340 92 l8 6 M340 92 l2 10 M340 92 l-6 9" stroke="#E7A3B0" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{p.isOL}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><ellipse cx="82" cy="136" rx="32" ry="19" fill="#F1C9A8"></ellipse><circle cx="72" cy="132" r="5" fill="#FFF2DF"></circle><circle cx="92" cy="140" r="4" fill="#FFF2DF"></circle></svg></sc-if><sc-if value="{{p.isOR}}" hint-placeholder-val="{{ false }}"><svg viewBox="{{p.vb}}" style="display:block; width:100%; height:auto; overflow:visible"><ellipse cx="318" cy="136" rx="32" ry="19" fill="#F1C9A8"></ellipse><circle cx="308" cy="132" r="5" fill="#FFF2DF"></circle><circle cx="328" cy="140" r="4" fill="#FFF2DF"></circle></svg></sc-if><sc-if value="{{p.showLabel}}" hint-placeholder-val="{{ true }}"><span style="position:absolute; left:50%; bottom:-18px; transform:translateX(-50%); white-space:nowrap; font-size:12px; font-weight:700; color:#3A0606; background:rgba(255,255,255,0.9); border-radius:8px; padding:0 6px">{{p.label}}</span></sc-if></div></sc-for>
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap"><button type="button" onClick="{{pzReset}}" style="min-height:44px; padding:0 18px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; cursor:pointer">↺ Mix it up again</button><sc-if value="{{pzDone}}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size:18px; font-weight:700; color:#6B6A2A">You built it! That’s your reproductive system. 🎉</span></sc-if></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Source: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/">StatPearls (NIH): Uterus</a></p>
+</section>
+</sc-if>
+
+<sc-if value="{{isClimb}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:34px">🪜 Puberty Climb</h2>
+<p style="margin:0; font-size:18px">Every girl climbs at her own speed (ages 8–13 is normal to start).</p>
+<div style="display:flex; flex-wrap:wrap; gap:22px; align-items:stretch">
+<div style="flex:1 1 420px; min-width:0; display:flex; gap:12px">
+<div aria-hidden="true" style="width:14px; border-radius:999px; background:#ECEDEF; position:relative"><div style="position:absolute; left:0; right:0; bottom:0; height:{{climbFill}}; border-radius:999px; background:linear-gradient(to top, #9E973D, #77272B); transition:height .5s"></div></div>
+<div role="list" aria-label="Puberty steps, 1 at the bottom to 5 at the top" style="flex:1; display:flex; flex-direction:column-reverse; gap:8px">
+<sc-for list="{{ladder}}" as="l" hint-placeholder-count="5"><div role="listitem" style="min-height:64px; border-radius:16px; border:2px {{l.style}} {{l.ring}}; background:{{l.bg}}; display:flex; align-items:center; gap:12px; padding:8px 14px; margin-left:{{l.indent}}"><span style="flex:0 0 38px; height:38px; border-radius:999px; background:{{l.dot}}; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700">{{l.n}}</span><span style="display:flex; flex-direction:column"><span style="font-size:16px; font-weight:700">{{l.label}}</span><span style="font-size:13px; color:#4F4A4C">{{l.sub}}</span></span><sc-if value="{{l.here}}" hint-placeholder-val="{{ false }}"><span class="bob" aria-hidden="true" style="margin-left:auto; font-size:30px">🍒</span></sc-if></div></sc-for>
+</div>
+</div>
+<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:10px">
+<p role="status" style="margin:0; font-size:17px; font-weight:700">{{climbMsg}}</p>
+<sc-for list="{{climbCards}}" as="c" hint-placeholder-count="5"><button type="button" class="card" onClick="{{c.pick}}" style="min-height:60px; padding:10px 16px; border-radius:18px; border:2px solid #D3D7DD; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; background:#FFFFFF; color:#3A0606; text-align:left">{{c.label}}</button></sc-for>
+<button type="button" onClick="{{climbReset}}" style="align-self:flex-start; min-height:44px; padding:0 18px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; cursor:pointer">↺ Shuffle and climb again</button>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Sources: <a href="https://nichd.nih.gov/health/topics/puberty">NICHD (NIH)</a> · <a href="https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx">American Academy of Pediatrics</a> · <a href="https://www.msdmanuals.com/home/quick-facts-women-s-health-issues/biology-of-the-female-reproductive-system/puberty-in-girls">MSD Manual</a></p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px; max-width:860px">
+<h2 style="margin:0; font-size:34px">💬 Ask Cherry</h2>
+<div role="log" aria-live="polite" style="background:#DFE6F1; border-radius:28px; padding:18px; display:flex; flex-direction:column; gap:10px; min-height:320px">
+<sc-for list="{{chatList}}" as="m" hint-placeholder-count="2"><div class="{{m.cls}}" style="align-self:{{m.align}}; max-width:80%; background:{{m.bg}}; color:{{m.fg}}; border-radius:20px; padding:12px 16px; font-size:16px; box-shadow:0 2px 6px rgba(58,6,6,0.08)">{{m.t}}<sc-if value="{{m.hasSrc}}" hint-placeholder-val="{{ false }}"><span style="display:block; font-size:12px; margin-top:4px">Source: <a href="{{m.url}}">{{m.src}}</a></span></sc-if></div></sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><div aria-label="Cherry is typing" style="align-self:flex-start; background:#FFFFFF; border-radius:20px; padding:12px 18px; font-size:22px; letter-spacing:3px"><span class="d1">•</span><span class="d2">•</span><span class="d3">•</span></div></sc-if>
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap"><label for="q" style="position:absolute; left:-9999px">Type your question</label><input id="q" type="text" value="{{q}}" onInput="{{typeQ}}" onKeyDown="{{qKey}}" placeholder="Type a question…" style="flex:1 1 360px; min-height:54px; padding:0 18px; border-radius:18px; border:2px solid #7F95B8; font-family:inherit; font-size:17px"><button type="button" onClick="{{sendQ}}" style="min-height:54px; padding:0 24px; border-radius:18px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:17px; font-weight:700; cursor:pointer">Send</button></div>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{quick}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" style="min-height:40px; padding:4px 14px; border-radius:999px; border:1.5px solid #D3D7DD; background:#FFFFFF; font-family:inherit; font-size:14px; cursor:pointer">{{c.label}}</button></sc-for></div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Cherry answers from a built-in list checked against health sources. Nothing you type is saved or sent anywhere. Ask 3 questions for the sticker!</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isChoose}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px; max-width:900px">
+<h2 style="margin:0; font-size:34px">⭐ What Would You Do?</h2>
+<p style="margin:0; font-size:14px; color:#4F4A4C">Story {{scN}} of {{scTotal}}</p>
+<div style="background:#4E0000; color:#FFFFFF; border-radius:26px; padding:24px; font-family:'Fraunces',Georgia,serif; font-size:26px">{{scText}}</div>
+<div style="display:flex; flex-direction:column; gap:10px"><sc-for list="{{chooseOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="card" onClick="{{o.pick}}" style="min-height:62px; padding:12px 18px; border-radius:18px; border:2px solid {{o.ring}}; background:{{o.bg}}; font-family:inherit; font-size:17px; font-weight:500; cursor:pointer; text-align:left; color:#3A0606">{{o.label}}</button></sc-for></div>
+<sc-if value="{{hasCfb}}" hint-placeholder-val="{{ false }}"><div class="pop" style="background:#FFFFFF; border:2px solid {{cfb.color}}; border-radius:20px; padding:16px 18px; display:flex; flex-direction:column; gap:8px"><strong style="font-size:20px; color:{{cfb.color}}">{{cfb.head}}</strong><span style="font-size:16px">{{cfb.t}}</span><div style="display:flex; gap:10px"><button type="button" onClick="{{retrySc}}" style="min-height:44px; padding:0 18px; border-radius:999px; border:2px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">Try another answer</button><button type="button" onClick="{{nextSc}}" style="min-height:44px; padding:0 20px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">{{nextLabel}} →</button></div></div></sc-if>
+<div style="background:#ECEBD3; border-radius:18px; padding:14px 16px; font-size:15px">If someone ever makes you feel unsafe, it is never your fault. Tell a trusted grown-up, or call or text the Childhelp National Child Abuse Hotline at <strong>1-800-422-4453</strong>, any time.</div>
+</section>
+</sc-if>
+
+<section style="background:#ECEBD3; border-radius:24px; padding:18px 20px; display:flex; flex-direction:column; gap:6px">
+<strong style="font-size:16px">For parents and caregivers</strong>
+<span style="font-size:14px">Curious Club teaches puberty, periods, body basics and body safety at an age-appropriate level, using sources from NIH, the American Academy of Pediatrics and KidsHealth. It does not collect any information from children; progress and XP reset when the page closes. Playing together is a great way to start conversations.</span>
+</section>
+<footer role="contentinfo" style="border-top:1px solid #D3D7DD; padding-top:16px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:4px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> For questions about your own body, talk with a parent or caregiver and your doctor. In an emergency, call 911.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH or any other source cited. <a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.best = 0; this.cg = null; this.parts = [];
+    try { this.rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { this.rm = false; }
+    const loop = (ts) => {
+      this.raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, ((ts || 0) - (this.lastTs || ts || 0)) / 1000); this.lastTs = ts;
+      if (this.cv && this.cg) { this.stepCatch(dt); this.drawCatch(); }
+      if (this.bcv && (this.bDirty || this.bAnimInfo)) this.drawBlocks();
+      if (this.bbc && (this._bbDirty || this._bbAnim)) { this._bbDirty = false; this.bbDraw(); }
+      this.stepFx(dt);
+    };
+    this.raf = requestAnimationFrame(loop);
+    this.smashTimer = setInterval(() => { const s = this.state || {}; if (s.smashOn) { const left = Math.max(0, (s.smashEnd || 0) - Date.now()); if (left <= 0) this.endSmash(); else this.setState({ smashLeft: Math.ceil(left / 1000) }); } }, 250);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.smashTimer); }
+
+  // ---------- sound + confetti ----------
+  beep(f, d, type, vol) {
+    const s = this.state || {}; if (s.mute) return;
+    try {
+      if (!this.ac) this.ac = new (window.AudioContext || window.webkitAudioContext)();
+      const ac = this.ac; const o = ac.createOscillator(); const g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = f; g.gain.value = vol || 0.08; o.connect(g); g.connect(ac.destination);
+      const t = ac.currentTime; g.gain.setValueAtTime(vol || 0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.start(t); o.stop(t + d + 0.02);
+    } catch (_) {}
+  }
+  happy() { this.beep(660, 0.12, 'triangle'); setTimeout(() => this.beep(880, 0.16, 'triangle'), 90); }
+  sad() { this.beep(220, 0.22, 'sawtooth', 0.05); }
+  fanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.beep(f, 0.18, 'triangle'), i * 110)); }
+  burst(n) {
+    if (this.rm || !this.fxc) return; const W = this.fxc.width, H = this.fxc.height;
+    const cols = ['#77272B', '#9E973D', '#7F95B8', '#4E0000', '#DFE6F1', '#C9CED6'];
+    for (let i = 0; i < (n || 80); i++) this.parts.push({ x: W * (0.3 + 0.4 * Math.random()), y: H * 0.3, vx: (Math.random() - 0.5) * 900, vy: -300 - Math.random() * 600, r: 4 + Math.random() * 6, c: cols[i % cols.length], a: Math.random() * 6, life: 2.2 });
+  }
+  stepFx(dt) {
+    const c = this.fxc; if (!c) return;
+    const W = Math.round(c.clientWidth * (window.devicePixelRatio || 1)), H = Math.round(c.clientHeight * (window.devicePixelRatio || 1));
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d'); if (!this.parts.length) { if (this._fxDirty) { ctx.clearRect(0, 0, W, H); this._fxDirty = false; } return; }
+    this._fxDirty = true; ctx.clearRect(0, 0, W, H);
+    this.parts.forEach((p) => { p.vy += 1200 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += 8 * dt; p.life -= dt; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore(); });
+    this.parts = this.parts.filter((p) => p.life > 0 && p.y < H + 40);
+  }
+  addXp(n, sticker) {
+    const s = this.state || {}; const won = Object.assign({}, s.won || {}); let newSticker = false;
+    if (sticker && !won[sticker]) { won[sticker] = true; newSticker = true; }
+    this.setState({ xp: (s.xp || 0) + n, won, toast: newSticker ? 'New sticker unlocked!' : '+' + n + ' XP', toastKey: (s.toastKey || 0) + 1 });
+    if (newSticker) { this.fanfare(); this.burst(120); }
+  }
+
+  // ---------- Body Blocks (voxel body) ----------
+  blkOrgans() {
+    return [
+      ['brain', 'Brain', '#E8A6B0', 'Your control center. It sends messages to your whole body through nerves.', ['ell', [-0.5, 66, -0.5], [6, 4.5, 5.5]]],
+      ['lungs', 'Lungs', '#F0B7C0', 'You breathe in oxygen and breathe out carbon dioxide. The left lung is a little smaller to make room for the heart.', ['ell', [-5.5, 46, -0.5], [3.5, 6.5, 4]], ['ell', [4.5, 46, -0.5], [3.1, 6, 4]]],
+      ['heart', 'Heart', '#9E2B35', 'A muscle about the size of your fist. It pumps blood all day, about 100,000 beats a day.', ['ell', [1.5, 43.5, 1.5], [2.6, 3, 2.4]]],
+      ['liver', 'Liver', '#7A3B2E', 'Your biggest inside organ. It cleans your blood and helps digest fat.', ['ell', [-4, 38.5, 0], [5, 2.2, 3.5]]],
+      ['stomach', 'Stomach', '#D9A066', 'A stretchy bag that mixes food with acid and squeezes it into mush.', ['ell', [4, 37.5, 1], [3, 2.2, 2.5]]],
+      ['kidneys', 'Kidneys', '#8E3B3F', 'Two bean-shaped filters that clean your blood and make pee.', ['ell', [-5, 35, -4], [1.6, 2.5, 1.4]], ['ell', [4, 35, -4], [1.6, 2.5, 1.4]]],
+      ['intestines', 'Intestines', '#F08A6C', 'A long, folded tube that soaks up nutrients from food. The small intestine alone is about 20 feet long!', ['ell', [-0.5, 32, 0], [6.5, 2.6, 3.2]]],
+      ['bladder', 'Bladder', '#E0C070', 'A stretchy bag that holds pee until you go to the bathroom.', ['ell', [-0.5, 27.5, 3.2], [2, 1.6, 1.5]]],
+      ['uterus', 'Uterus', '#C4505E', 'About the size of a pear. Its lining grows every month and leaves as a period.', ['ell', [-0.5, 28, 0], [2, 2, 1.6]]],
+      ['ovaries', 'Ovaries', '#F1C9A8', 'Two almond-sized organs that hold eggs and make the hormone estrogen.', ['ell', [-4, 28.5, 0], [1.1, 1, 1]], ['ell', [3, 28.5, 0], [1.1, 1, 1]]]
+    ];
+  }
+  blkGen() {
+    if (this.blk) return this.blk;
+    const shell = new Map(); const K = (x, y, z) => x + ',' + y + ',' + z;
+    const box = (x0, y0, z0, x1, y1, z1, f) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) shell.set(K(x, y, z), f(x, y, z)); };
+    box(-9, 0, -5, -2, 25, 4, (x, y) => y <= 2 ? 'shoe' : y >= 18 ? 'shorts' : 'skin');
+    box(1, 0, -5, 8, 25, 4, (x, y) => y <= 2 ? 'shoe' : y >= 18 ? 'shorts' : 'skin');
+    box(-10, 26, -6, 9, 53, 5, (x, y) => y <= 29 ? 'shorts' : 'shirt');
+    box(-15, 30, -3, -11, 53, 2, (x, y) => y >= 46 ? 'shirt' : 'skin');
+    box(10, 30, -3, 14, 53, 2, (x, y) => y >= 46 ? 'shirt' : 'skin');
+    box(-3, 54, -3, 2, 56, 2, () => 'skin');
+    box(-8, 57, -7, 7, 72, 6, (x, y, z) => { if (y >= 70 || (z <= -5 && y >= 59) || ((x <= -7 || x >= 6) && y >= 62)) return 'hair'; if (z === 6 && y >= 64 && y <= 65 && ((x >= -5 && x <= -4) || (x >= 1 && x <= 2))) return 'eye'; if (z === 6 && y === 60 && x >= -2 && x <= 1) return 'mouth'; if (z === 6 && y === 62 && (x === -6 || x === 4)) return 'cheek'; return 'skin'; });
+    const organ = new Map(); const parts = {};
+    this.blkOrgans().forEach((o) => { const list = []; o.slice(4).forEach((sh) => {
+      if (sh[0] === 'ell') { const c = sh[1], r = sh[2]; for (let x = Math.floor(c[0] - r[0]); x <= Math.ceil(c[0] + r[0]); x++) for (let y = Math.floor(c[1] - r[1]); y <= Math.ceil(c[1] + r[1]); y++) for (let z = Math.floor(c[2] - r[2]); z <= Math.ceil(c[2] + r[2]); z++) { const d = ((x - c[0]) / r[0]) ** 2 + ((y - c[1]) / r[1]) ** 2 + ((z - c[2]) / r[2]) ** 2; if (d <= 1) list.push([x, y, z]); } }
+      else { const a = sh[1], b = sh[2]; for (let x = a[0]; x <= b[0]; x++) for (let y = a[1]; y <= b[1]; y++) for (let z = a[2]; z <= b[2]; z++) list.push([x, y, z]); }
+    }); list.sort((p, q) => p[1] - q[1] || p[0] - q[0]); list.forEach((p) => organ.set(K(p[0], p[1], p[2]), o[0])); parts[o[0]] = list; });
+    this.blk = { shell, organ, parts, K };
+    return this.blk;
+  }
+  drawBlocks() {
+    const c = this.bcv; if (!c) return; const s0 = this.state || {}; const B = this.blkGen(); const K = B.K;
+    const dpr = window.devicePixelRatio || 1; const W = Math.max(1, Math.round(c.clientWidth * dpr)), H = Math.max(1, Math.round(c.clientHeight * dpr));
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d'); const bg = ctx.createRadialGradient(W / 2, H * 0.35, 10, W / 2, H / 2, W * 0.7); bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(1, '#DFE6F1'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const built = s0.built || {}; const open = s0.bOpen !== false; const rot = ((s0.bRot || 0) % 4 + 4) % 4; const zoom = s0.bZoom ? 1.9 : 1;
+    const TONES = { light: '#F1C9B0', medium: '#D9A07F', tan: '#A8714F', deep: '#6E4330' }; const skin = TONES[s0.bTone || 'medium'];
+    const COL = { skin, shoe: '#3A0606', shorts: '#4E0000', shirt: '#7F95B8', hair: '#2E1A14', eye: '#1A0E0A', mouth: '#B5545C', cheek: '#E08A94' };
+    const OC = {}; this.blkOrgans().forEach((o) => { OC[o[0]] = o[2]; });
+    const now = performance.now(); const anim = this.bAnimInfo; let animN = -1;
+    if (anim) { const t = (now - anim.t0) / anim.dur; animN = Math.floor(Math.min(1, t) * B.parts[anim.id].length); if (t >= 1) { this.bAnimInfo = null; } }
+    const vox = new Map();
+    const rotZ = (x, z) => rot === 0 ? z : rot === 1 ? -x : rot === 2 ? -z : x;
+    B.shell.forEach((v, k) => { if (open) { const q = k.split(','); if (rotZ(+q[0], +q[2]) > 0) return; } if (B.organ.has(k)) return; vox.set(k, v); });
+    const animSet = anim && animN >= 0 ? new Set(B.parts[anim.id].slice(0, animN).map((p) => K(p[0], p[1], p[2]))) : null;
+    B.organ.forEach((id, k) => { if (!open) return; if (built[id] && !(anim && anim.id === id)) vox.set(k, 'o:' + id); else if (animSet && anim.id === id && animSet.has(k)) vox.set(k, 'o:' + id); });
+    const R = (x, z) => rot === 0 ? [x, z] : rot === 1 ? [z, -x] : rot === 2 ? [-x, -z] : [-z, x];
+    const occ = new Set(); const list = [];
+    vox.forEach((v, k) => { const p = k.split(',').map(Number); const r = R(p[0], p[2]); occ.add(r[0] + ',' + p[1] + ',' + r[1]); list.push([r[0], p[1], r[1], v, p]); });
+    list.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+    const s = Math.min(W / 46, H / 100) * zoom; const cw = s * 0.866, ch = s * 0.5;
+    const ox = W / 2, oy = s0.bZoom ? H * 0.5 + 40 * s : H * 0.5 + 36 * s;
+    const P = (x, y, z) => [ox + (x - z) * cw, oy + (x + z) * ch - y * s];
+    const shade = (hex, f, j) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; const m = f * (1 + j); return 'rgb(' + Math.min(255, Math.round(r * m)) + ',' + Math.min(255, Math.round(g * m)) + ',' + Math.min(255, Math.round(b * m)) + ')'; };
+    const poly = (pts, col) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+    const hits = []; const sel = s0.bSel;
+    ctx.lineJoin = 'round';
+    list.forEach((it) => {
+      const [X, Y, Z, v, p] = it; const isO = v.indexOf('o:') === 0; const id = isO ? v.slice(2) : null; let base = isO ? OC[id] : COL[v];
+      if (isO && sel === id) base = '#F2D16B';
+      const j = (((p[0] * 73856093) ^ (p[1] * 19349663) ^ (p[2] * 83492791)) & 7) / 70 - 0.05;
+      const top = !occ.has(X + ',' + (Y + 1) + ',' + Z), fx = !occ.has((X + 1) + ',' + Y + ',' + Z), fz = !occ.has(X + ',' + Y + ',' + (Z + 1));
+      if (!top && !fx && !fz) return;
+      if (top) poly([P(X, Y + 1, Z), P(X + 1, Y + 1, Z), P(X + 1, Y + 1, Z + 1), P(X, Y + 1, Z + 1)], shade(base, 1.08, j));
+      if (fx) poly([P(X + 1, Y, Z), P(X + 1, Y + 1, Z), P(X + 1, Y + 1, Z + 1), P(X + 1, Y, Z + 1)], shade(base, 0.8, j));
+      if (fz) poly([P(X, Y, Z + 1), P(X + 1, Y, Z + 1), P(X + 1, Y + 1, Z + 1), P(X, Y + 1, Z + 1)], shade(base, 0.64, j));
+      if (s > 7) { ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1; if (top) { const q = [P(X, Y + 1, Z), P(X + 1, Y + 1, Z), P(X + 1, Y + 1, Z + 1), P(X, Y + 1, Z + 1)]; ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); q.slice(1).forEach((r) => ctx.lineTo(r[0], r[1])); ctx.closePath(); ctx.stroke(); } }
+      const cc = P(X + 0.5, Y + 0.5, Z + 0.5); hits.push([cc[0], cc[1], isO ? id : (v === 'hair' ? 'hair' : 'skin')]);
+    });
+    this.bHits = hits; this.bS = s;
+    if (this.bAnimInfo) this.bDirty = true; else this.bDirty = false;
+  }
+  pickBlock(e) {
+    if (!this.bHits || !this.bcv) return null; const r = this.bcv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+    const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr; const s = this.bS || 6;
+    for (let i = this.bHits.length - 1; i >= 0; i--) { const h = this.bHits[i]; if (Math.abs(h[0] - x) < s * 0.9 && Math.abs(h[1] - y) < s * 0.95) return h[2]; }
+    return null;
+  }
+  // ---------- Catch the Kit (arcade) ----------
+  startCatch() {
+    this.cg = { items: [], x: 0.5, score: 0, lives: 3, t: 0, spawn: 0, speed: 1, running: true, pops: [], caught: {}, level: 1 };
+    this.setState({ catchOver: false, catchPlaying: true }); if (this.cv) try { this.cv.focus(); } catch (_) {}
+  }
+  stepCatch(dt) {
+    const g = this.cg; if (!g || !g.running) return;
+    const GOOD = [['🩲', 'Undies', 'Spare undies for leaks'], ['🧻', 'Wipes', 'Freshen up anywhere'], ['👝', 'Pouch', 'Keeps it private'], ['📝', 'Code note', 'Ask for help easily'], ['PAD', 'Pad', 'Great for a first period'], ['💧', 'Water', 'Stay hydrated, it can ease cramps']];
+    const BAD = [['🌸', 'Scented spray', 'Scents can irritate'], ['🧼', 'Inside soap', 'The vagina cleans itself'], ['💬', 'Myth', '"You can’t swim" is a myth']];
+    g.t += dt; g.spawn -= dt; g.speed = 1 + Math.floor(g.score / 60) * 0.18; g.level = 1 + Math.floor(g.score / 60);
+    if (g.spawn <= 0) { const bad = Math.random() < 0.3 + Math.min(0.15, g.level * 0.02); const d = (bad ? BAD : GOOD)[Math.floor(Math.random() * (bad ? BAD : GOOD).length)]; g.items.push({ x: 0.08 + Math.random() * 0.84, y: -0.08, v: (0.22 + Math.random() * 0.12) * g.speed, bad, e: d[0], name: d[1], tip: d[2], wob: Math.random() * 6 }); g.spawn = Math.max(0.42, 0.95 / g.speed); }
+    const keep = [];
+    g.items.forEach((it) => {
+      it.y += it.v * dt; it.wob += dt * 3;
+      if (it.y > 0.8 && it.y < 0.93 && Math.abs(it.x - g.x) < 0.11) {
+        if (it.bad) { g.lives -= 1; this.sad(); g.pops.push({ x: it.x, y: 0.78, txt: '✗ ' + it.tip, c: '#77272B', t: 1.6 }); }
+        else { g.score += 10; g.caught[it.name] = true; this.beep(700 + Math.random() * 200, 0.08, 'triangle'); g.pops.push({ x: it.x, y: 0.78, txt: '+10 ' + it.tip, c: '#6B6A2A', t: 1.2 }); }
+      } else if (it.y < 1.1) keep.push(it);
+    });
+    g.items = keep; g.pops.forEach((p) => { p.t -= dt; p.y -= dt * 0.08; }); g.pops = g.pops.filter((p) => p.t > 0);
+    if (g.lives <= 0) {
+      g.running = false; this.best = Math.max(this.best, g.score);
+      const full = ['Undies', 'Wipes', 'Pouch', 'Code note', 'Pad'].every((k) => g.caught[k]);
+      this.setState({ catchOver: true, catchPlaying: false, catchScore: g.score, catchBest: this.best, catchFull: full });
+      this.addXp(Math.round(g.score / 5) + 10, g.score >= 100 ? 'catch' : null);
+    }
+  }
+  drawCatch() {
+    const c = this.cv; const dpr = window.devicePixelRatio || 1;
+    const W = Math.max(1, Math.round(c.clientWidth * dpr)), H = Math.max(1, Math.round(c.clientHeight * dpr));
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d'); const g = this.cg;
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#DFE6F1'); bg.addColorStop(1, '#F6F5F1'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; for (let i = 0; i < 4; i++) { const cx = ((i * 0.31 + (g.t || 0) * 0.02) % 1.2 - 0.1) * W, cy = (0.12 + 0.08 * (i % 2)) * H; ctx.beginPath(); ctx.ellipse(cx, cy, 60 * dpr, 18 * dpr, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#ECEBD3'; ctx.fillRect(0, H * 0.93, W, H * 0.07);
+    const s = Math.min(W, H) / 420;
+    g.items.forEach((it) => {
+      const x = it.x * W + Math.sin(it.wob) * 4 * dpr, y = it.y * H; const r = 30 * s;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4 * s; ctx.strokeStyle = it.bad ? '#77272B' : '#9E973D'; ctx.stroke();
+      if (it.e === 'PAD') { ctx.fillStyle = '#F6F5F1'; ctx.strokeStyle = '#7F95B8'; ctx.lineWidth = 2 * s; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - 9 * s, y - 20 * s, 18 * s, 40 * s, 9 * s); else ctx.rect(x - 9 * s, y - 20 * s, 18 * s, 40 * s); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#DFE6F1'; ctx.fillRect(x - 4 * s, y - 12 * s, 8 * s, 24 * s); }
+      else { ctx.font = Math.round(30 * s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.e, x, y + 2 * s); }
+      ctx.font = '700 ' + Math.round(12 * s) + 'px "DM Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = it.bad ? '#77272B' : '#3A0606'; ctx.fillText(it.name, x, y + r + 12 * s);
+      if (it.bad) { ctx.strokeStyle = '#77272B'; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(x - r * 0.7, y - r * 0.7); ctx.lineTo(x + r * 0.7, y + r * 0.7); ctx.stroke(); }
+    });
+    const bx = g.x * W, by = H * 0.86, bw = 120 * s, bh = 70 * s;
+    ctx.fillStyle = '#77272B'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 18 * s); else ctx.rect(bx - bw / 2, by - bh / 2, bw, bh); ctx.fill();
+    ctx.fillStyle = '#4E0000'; ctx.fillRect(bx - bw / 2, by - bh / 2, bw, 16 * s);
+    ctx.strokeStyle = '#4E0000'; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.arc(bx, by - bh / 2, 26 * s, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#9E973D'; ctx.beginPath(); ctx.arc(bx, by + 6 * s, 12 * s, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '700 ' + Math.round(13 * s) + 'px "DM Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('K', bx, by + 7 * s);
+    g.pops.forEach((p) => { ctx.globalAlpha = Math.min(1, p.t); ctx.fillStyle = p.c; ctx.font = '700 ' + Math.round(15 * s) + 'px "DM Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.txt, Math.min(Math.max(p.x * W, 120 * s), W - 120 * s), p.y * H); ctx.globalAlpha = 1; });
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#3A0606'; ctx.font = '700 ' + Math.round(20 * s) + 'px "DM Sans",sans-serif';
+    ctx.fillText('Score ' + g.score + '   Level ' + g.level, 14 * s, 12 * s);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#77272B'; ctx.fillText('♥'.repeat(Math.max(0, g.lives)) + '♡'.repeat(Math.max(0, 3 - g.lives)), W - 14 * s, 12 * s);
+    if (!g.running) { ctx.fillStyle = 'rgba(58,6,6,0.55)'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 ' + Math.round(30 * s) + 'px "Fraunces",serif'; ctx.fillText(g.t ? 'Game over! Score ' + g.score : 'Catch the good stuff!', W / 2, H * 0.42); ctx.font = '500 ' + Math.round(16 * s) + 'px "DM Sans",sans-serif'; ctx.fillText(g.t ? 'Press Play to go again' : 'Move the backpack: drag, or use the arrow keys', W / 2, H * 0.52); }
+  }
+
+  // ================= Stack It (layer-by-layer builder) =================
+  bbInit() {
+    if (this.bb) return this.bb;
+    const W = 21, D = 6, cx = 10, cy = 2.5; const set = {}; const put = (x, y, z, m) => { set[x + ',' + y + ',' + z] = [x, y, z, m]; };
+    const disk = (z, rx, ry, m, hole, ox) => { for (let x = 0; x < W; x++) for (let y = 0; y < D; y++) { const dx = (x - (ox === undefined ? cx : ox)) / rx, dy = (y - cy) / ry; const r = dx * dx + dy * dy; if (r <= 1) { if (hole && ((x - cx) / hole[0]) ** 2 + ((y - cy) / hole[1]) ** 2 <= 1) continue; put(x, y, z, m); } } };
+    for (let z = 0; z <= 5; z++) disk(z, 2.2, 2.0, 'vagina', [1.0, 0.9]);
+    disk(6, 2.0, 1.9, 'cervix', [0.6, 0.6]); disk(7, 2.2, 2.0, 'cervix', [0.6, 0.6]);
+    const UR = [2.6, 3.1, 3.6, 4.1, 4.4, 4.4, 3.9, 2.9]; const UC = [0.9, 1.1, 1.6, 2.1, 2.4, 1.4, 0, 0];
+    UR.forEach((r, i) => disk(8 + i, r, 2.6, 'uterus', UC[i] ? [UC[i], 0.9] : null));
+    const tube = (s) => [[6, 13], [5.2, 13], [4.6, 14], [3.8, 15], [2.9, 15], [2.0, 14], [1.4, 13], [1.0, 12], [0.6, 11]].forEach(([d, z], i) => { const x = Math.round(cx + s * (cx - d) * 1.0 - s * 0); put(s < 0 ? Math.round(d) + 0 : W - 1 - Math.round(d), 2, z, 'tube'); put(s < 0 ? Math.round(d) : W - 1 - Math.round(d), 3, z, 'tube'); });
+    tube(-1); tube(1);
+    [[3, 10], [3, 11], [2, 10], [2, 11], [4, 10]].forEach(([x, z]) => { for (let y = 2; y <= 3; y++) { put(x, y, z, 'ovary'); put(W - 1 - x, y, z, 'ovary'); } });
+    const blocks = Object.values(set);
+    const ORDER = ['vagina', 'cervix', 'uterus', 'ovary', 'tube'];
+    const steps = []; for (let z = 0; z <= 16; z++) ORDER.forEach((m) => { const b = blocks.filter((q) => q[2] === z && q[3] === m); if (b.length) steps.push({ z, m, b }); });
+    this.bb = { W, D, steps, placed: [], free: [], rot: 0, cut: false, anim: [] };
+    return this.bb;
+  }
+  bbDraw() {
+    const c = this.bbc; if (!c) return; const bb = this.bbInit(); const st = this.state || {};
+    const dpr = window.devicePixelRatio || 1; const Wp = Math.max(1, Math.round(c.clientWidth * dpr)), Hp = Math.max(1, Math.round(c.clientHeight * dpr));
+    if (c.width !== Wp || c.height !== Hp) { c.width = Wp; c.height = Hp; }
+    const ctx = c.getContext('2d'); ctx.clearRect(0, 0, Wp, Hp);
+    const g = ctx.createLinearGradient(0, 0, 0, Hp); g.addColorStop(0, '#DFE6F1'); g.addColorStop(1, '#F6F5F1'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wp, Hp);
+    const S = Math.min(Wp / 27, Hp / 21); const ox = Wp / 2 - S * 1.2, oy = Hp * 0.86;
+    const MAT = { vagina: [232, 150, 162], cervix: [190, 80, 102], uterus: [196, 80, 94], tube: [231, 163, 176], ovary: [241, 201, 168], ghost: [126, 149, 184] };
+    const rot = bb.rot, ccx = (bb.W - 1) / 2, ccy = (bb.D - 1) / 2;
+    const R = (x, y) => { let dx = x - ccx, dy = y - ccy; for (let i = 0; i < rot; i++) { const t = dx; dx = -dy; dy = t; } return [dx, dy]; };
+    const P = (x, y, z) => [ox + (x + y * 0.5) * S, oy - z * S * 0.85 - y * S * 0.35];
+    // ground grid
+    ctx.strokeStyle = 'rgba(58,6,6,0.10)'; ctx.lineWidth = 1;
+    for (let i = -12; i <= 12; i++) { let a = P(i - 0.5, -6.5, 0), b = P(i - 0.5, 6.5, 0); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } for (let j = -6; j <= 7; j++) { const a = P(-12.5, j - 0.5, 0), b = P(12.5, j - 0.5, 0); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    const now = performance.now(); const items = [];
+    const add = (q, kind, t0) => { if (bb.cut && q[1] < 3 && kind !== 'free') return; const r = R(q[0], q[1]); items.push({ x: r[0], y: r[1], z: q[2], m: q[3], kind, t0 }); };
+    const mode = st.bbMode || 'build';
+    if (mode === 'build') { bb.placed.forEach((q) => add(q, 'solid', q[4])); const cur = bb.steps[st.bbStep || 0]; if (cur && !st.bbDone) cur.b.forEach((q) => add(q, 'ghost')); }
+    else bb.free.forEach((q) => add(q, 'free', q[4]));
+    items.sort((a, b) => (b.y - a.y) || (a.z - b.z) || (a.x - b.x));
+    this._bbPick = [];
+    let animating = false;
+    items.forEach((it) => {
+      let z = it.z; if (it.t0) { const k = Math.min(1, (now - it.t0) / 380); if (k < 1) { animating = true; z += (1 - k) * (1 - k) * 6; } }
+      const col = MAT[it.kind === 'ghost' ? 'ghost' : it.m] || MAT.uterus; const sh = (f) => 'rgb(' + col.map((v) => Math.round(Math.min(255, v * f))).join(',') + ')';
+      const top = [P(it.x - 0.5, it.y - 0.5, z + 1), P(it.x + 0.5, it.y - 0.5, z + 1), P(it.x + 0.5, it.y + 0.5, z + 1), P(it.x - 0.5, it.y + 0.5, z + 1)];
+      const left = [P(it.x - 0.5, it.y - 0.5, z + 1), P(it.x + 0.5, it.y - 0.5, z + 1), P(it.x + 0.5, it.y - 0.5, z), P(it.x - 0.5, it.y - 0.5, z)];
+      const right = [P(it.x + 0.5, it.y - 0.5, z + 1), P(it.x + 0.5, it.y + 0.5, z + 1), P(it.x + 0.5, it.y + 0.5, z), P(it.x + 0.5, it.y - 0.5, z)];
+      const poly = (pts, fill) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = it.kind === 'ghost' ? 'rgba(126,149,184,0.9)' : 'rgba(58,6,6,0.25)'; ctx.lineWidth = Math.max(1, S * 0.05); ctx.stroke(); };
+      ctx.globalAlpha = it.kind === 'ghost' ? 0.28 + 0.12 * Math.sin(now / 250) : 1; if (it.kind === 'ghost') animating = true;
+      poly(left, sh(0.95)); poly(right, sh(0.74)); poly(top, sh(1.12));
+      if (it.kind !== 'ghost') { const ct = P(it.x, it.y, z + 1); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(ct[0], ct[1], S * 0.22, S * 0.12, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      const ct = P(it.x, it.y, z + 1); this._bbPick.push({ sx: ct[0], sy: ct[1], it });
+    });
+    this._bbS = S; this._bbP = P; this._bbR = R;
+    this._bbAnim = animating;
+  }
+  bbTap(e) {
+    const st = this.state || {}; const bb = this.bbInit(); const mode = st.bbMode || 'build';
+    if (mode === 'build') { this.bbPlace(); return; }
+    const c = this.bbc; const r = c.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1; const px = (e.clientX - r.left) * dpr, py = (e.clientY - r.top) * dpr;
+    const S = this._bbS || 20; let best = null; (this._bbPick || []).forEach((p) => { const d = Math.hypot(p.sx - px, (p.sy - py) * 1.6); if (d < S * 0.7 && (!best || p.it.z > best.it.z || (p.it.z === best.it.z && d < best.d))) best = Object.assign({ d }, p); });
+    const unR = (x, y) => { let dx = x, dy = y; for (let i = 0; i < (4 - bb.rot) % 4; i++) { const t = dx; dx = -dy; dy = t; } return [Math.round(dx + (bb.W - 1) / 2), Math.round(dy + (bb.D - 1) / 2)]; };
+    const tool = st.bbMat || 'uterus';
+    if (best) { const o = unR(best.it.x, best.it.y); if (tool === 'erase') { bb.free = bb.free.filter((q) => !(q[0] === o[0] && q[1] === o[1] && q[2] === best.it.z)); this.beep(240, 0.06, 'square', 0.03); } else if (best.it.z < 22) { bb.free.push([o[0], o[1], best.it.z + 1, tool, performance.now()]); this.beep(500 + best.it.z * 25, 0.05, 'triangle', 0.05); } }
+    else if (tool !== 'erase') {
+      // ground: invert projection at z=0
+      const ox = c.width / 2 - S * 1.2, oy = c.height * 0.86; const y = -(py - oy) / (S * 0.35), x = (px - ox) / S - 0.5 * y; const o = unR(Math.round(x), Math.round(y));
+      if (Math.abs(x) < 12 && Math.abs(y) < 7) { bb.free.push([o[0], o[1], 0, tool, performance.now()]); this.beep(480, 0.05, 'triangle', 0.05); }
+    }
+    this.setState({ bbN: bb.free.length });
+  }
+  bbPlace() {
+    const st = this.state || {}; const bb = this.bbInit(); if (st.bbDone) return; const i = st.bbStep || 0; const cur = bb.steps[i]; if (!cur) return;
+    const mat = st.bbMat || 'vagina';
+    const NAME = { vagina: 'Vagina', cervix: 'Cervix', uterus: 'Uterus', tube: 'Fallopian tube', ovary: 'Ovary' };
+    if (mat !== cur.m) { this.sad(); const miss = (st.bbMiss || 0) + 1; const hint = miss >= 2 ? ' Hint: these glowing blocks are the ' + NAME[cur.m].toLowerCase() + '.' : ' Look at where the glowing blocks sit.'; this.setState({ bbMiss: miss, bbMsg: '❌ Not ' + NAME[mat].toLowerCase() + ' blocks!' + hint }); return; }
+    const t = performance.now(); cur.b.forEach((q, k) => bb.placed.push([q[0], q[1], q[2], q[3], t + k * 12]));
+    this.beep(300 + cur.z * 40, 0.08, 'triangle', 0.06);
+    const FACT = { vagina: 'Vagina layer! It’s a stretchy tube, hollow inside.', cervix: 'Cervix! See the tiny hole in the middle? That’s the door.', uterus: 'Uterus layer! It’s hollow, with thick muscle walls.', ovary: 'Ovary! It holds eggs.', tube: 'Fallopian tube! It reaches out to catch an egg.' };
+    const next = i + 1; const done = next >= bb.steps.length; const prevM = i > 0 ? bb.steps[i - 1].m : null;
+    this.setState({ bbStep: next, bbMiss: 0, bbDone: done, bbMsg: done ? '🎉 You built it, block by block! Try “Peek inside” to see the hollow spaces.' : (cur.m !== prevM ? '✅ ' + FACT[cur.m] : '✅ Layer ' + (next) + ' placed!') });
+    if (done) { this.burst(140); this.fanfare(); this.addXp(20, 'stack'); }
+  }
+
+  // ---------- Myth Smash ----------
+  endSmash() { const s = this.state || {}; if (!s.smashOn) return; this.setState({ smashOn: false, smashDone: true, smashLeft: 0 }); const sc = s.smashScore || 0; this.addXp(sc * 3 + 5, sc >= 8 ? 'myth' : null); if (sc >= 8) this.burst(100); }
+
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    if (!this._cvref) { this._cvref = (el) => { this.cv = el; if (el && !this.cg) this.cg = { items: [], x: 0.5, score: 0, lives: 3, t: 0, spawn: 0, speed: 1, running: false, pops: [], caught: {}, level: 1 }; }; this._fxref = (el) => { this.fxc = el; }; this._bkref = (el) => { this.bcv = el; this.bDirty = true; }; this._bbref = (el) => { this.bbc = el; this._bbDirty = true; }; this._bref = (el) => { this.board = el; if (this._ro) { this._ro.disconnect(); this._ro = null; } if (el && typeof ResizeObserver !== 'undefined') { this._ro = new ResizeObserver(() => { const w = el.clientWidth || 680; if (Math.abs(w - ((this.state || {}).bw || 0)) > 0.5) this.setState({ bw: w }); }); this._ro.observe(el); } }; }
+    const tab = s.tab || 'hub'; const won = s.won || {}; const xp = s.xp || 0; const level = 1 + Math.floor(xp / 60); const inLvl = xp % 60;
+    const GAMES = [
+      ['blocks', 'Body Blocks', 'Build it', 'Build a body, block by block!', '🧱', '#6B6A2A'],
+      ['stack', 'Stack It', 'Layer by layer', 'Stack your uterus from the bottom up, or free build!', '🏗️', '#4E0000'],
+      ['wheel', 'Cycle Wheel', 'Spin it', 'Spin a month. Watch the uterus change.', '🌀', '#4E0000'],
+      ['journey', 'Period Path', 'Tap the route', 'Guide the egg, then the period!', '🩸', '#77272B'],
+      ['puzzle', 'Body Puzzle', 'Build it', 'Put your insides together.', '🧩', '#9E973D'],
+      ['catch', 'Catch the Kit', 'Arcade', 'Catch the good stuff!', '🎒', '#7F95B8'],
+      ['smash', 'Myth Smash', 'Speed', 'Myth or fact? Go!', '⚡', '#6B6A2A'],
+      ['climb', 'Puberty Climb', 'Order', 'What comes first?', '🪜', '#77272B'],
+      ['ask', 'Ask Cherry', 'Chat', 'Ask anything.', '💬', '#4E0000'],
+      ['choose', 'What Would You Do?', 'Stories', 'Pick your move.', '⭐', '#7F95B8']
+    ];
+    const games = GAMES.map((g) => ({ id: g[0], title: g[1], tag: g[2], text: g[3], icon: g[4], bg: g[5], done: !!won[g[0]], doneTxt: won[g[0]] ? 'Sticker earned ✓' : 'Play', pick: () => { set({ tab: g[0] }); this.beep(520, 0.08, 'triangle'); } }));
+    const stickers = GAMES.map((g) => ({ icon: won[g[0]] ? g[4] : '?', label: g[1], aria: g[1] + (won[g[0]] ? ' sticker earned' : ' sticker locked'), bg: won[g[0]] ? '#FFFFFF' : '#ECEDEF', ring: won[g[0]] ? g[5] : '#AEB3BB', op: won[g[0]] ? 1 : 0.55 }));
+    const CH = { stack: 'Pick the right block, then drop the glowing layer!', blocks: 'Pick an organ and build it, block by block! 🧱', hub: 'Hi! I’m Cherry. What do you want to explore?', wheel: 'Spin the wheel! 🌀', journey: 'Where does it go next? Tap it!', catch: 'Catch ✅ Dodge ❌', smash: 'Myth or fact? Quick!', puzzle: 'Drag each piece to its spot!', climb: 'What comes next?', ask: 'Ask me anything!', choose: 'What would you do?', done: 'You did it! Time for a break. Go tell someone one thing you learned! 🌟' };
+    // ---- Myth Smash
+    const KH = ['KidsHealth (Nemours)', 'https://kidshealth.org/en/kids/five-period.html'];
+    const MY = [
+      ['You can’t swim on your period.', false, 'Swimming is fine! A tampon or cup works in water.', KH],
+      ['A tampon can get lost inside you.', false, 'It can’t: the only way out is the way it went in.', KH],
+      ['Puberty usually starts between ages 8 and 13.', true, 'Yes, so starting earlier or later than friends is normal.', ['NICHD (NIH)', 'https://nichd.nih.gov/health/topics/puberty']],
+      ['Periods can be irregular for the first few years.', true, 'True. It can take up to 5 years to settle.', ['MSD Manual', 'https://www.msdmanuals.com/home/quick-facts-women-s-health-issues/biology-of-the-female-reproductive-system/puberty-in-girls']],
+      ['You need special soap inside your vagina.', false, 'The vagina cleans itself. Water on the outside is enough.', ['Office on Women’s Health', 'https://www.womenshealth.gov/a-z-topics/douching']],
+      ['Periods are a healthy part of growing up.', true, 'Yes! It means your body is working.', ['American Academy of Pediatrics', 'https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx']],
+      ['Breast buds can feel a little tender.', true, 'True, and one side often grows faster. Normal!', ['American Academy of Pediatrics', 'https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx']],
+      ['Everyone gets their first period at exactly 12.', false, 'About 12 is the average, but anywhere from about 10 to 16 can be normal.', ['MSD Manual', 'https://www.msdmanuals.com/home/quick-facts-women-s-health-issues/biology-of-the-female-reproductive-system/puberty-in-girls']],
+      ['A tampon should be changed every 4 to 8 hours.', true, 'Yes, and never left in longer than 8 hours.', ['FDA', 'https://www.fda.gov/medical-devices/menstrual-product-options-facts-and-safe-use/tampons']],
+      ['You can’t exercise during your period.', false, 'You can! Moving can even help cramps.', KH],
+      ['White or clear discharge before your first period is normal.', true, 'True. It helps keep the vagina healthy.', ['Office on Women’s Health', 'https://www.womenshealth.gov/a-z-topics/douching']],
+      ['You should be embarrassed to ask about periods.', false, 'Never! Grown-ups and nurses get these questions all the time.', KH]
+    ];
+    const order = s.smOrder || MY.map((x, i) => i); const si = s.smIdx || 0; const cur = MY[order[si % MY.length]];
+    const smashAns = (fact) => {
+      if (!s.smashOn) return; const right = fact === cur[1]; const streak = right ? (s.streak || 0) + 1 : 0; const mult = streak >= 3 ? 2 : 1;
+      if (right) { this.beep(780, 0.1, 'triangle'); if (streak % 3 === 0) this.burst(40); } else this.sad();
+      set({ smIdx: si + 1, smashScore: (s.smashScore || 0) + (right ? mult : 0), streak, flash: right ? 'good' : 'bad', flashKey: (s.flashKey || 0) + 1, lastFb: (right ? '✓ ' : '✗ ') + cur[2] });
+    };
+    // ---- Puzzle
+    const PZ = [['uterus', 'Uterus', 200, 106, '130 40 140 132'], ['cervix', 'Cervix', 200, 187, '176 164 48 46'], ['vagina', 'Vagina', 200, 260, '170 204 60 112'], ['tubeL', 'Fallopian tube', 102, 79, '46 52 112 54'], ['tubeR', 'Fallopian tube', 298, 79, '242 52 112 54'], ['ovaryL', 'Ovary', 82, 136, '48 115 68 42'], ['ovaryR', 'Ovary', 318, 136, '284 115 68 42']];
+    const FUN = { uterus: 'Uterus placed! It’s about the size of a pear and super stretchy.', cervix: 'Cervix placed! Its tiny opening lets period blood out.', vagina: 'Vagina placed! It cleans itself, so no soap inside.', tube: 'Tube placed! Its finger-like ends catch the egg.', ovary: 'Ovary placed! You were born with all your eggs.' };
+    const pz = s.pz || {}; const pos = s.pos || {}; const used = {}; Object.keys(pz).forEach((k) => { used[pz[k]] = true; });
+    const typ = (id) => id.replace(/[LR]$/, ''); const zoneOf = (zid) => PZ.find((z) => z[0] === zid);
+    const home = { uterus: [500, 90], cervix: [620, 45], vagina: [625, 205], tubeL: [490, 205], tubeR: [490, 280], ovaryL: [620, 115], ovaryR: [620, 310] };
+    const pieces = PZ.map(([id, label]) => { const zp = pz[id] ? zoneOf(pz[id]) : null; const p = zp ? [zp[2], zp[3]] : (pos[id] || home[id]); const shp = zp ? zp[0] : id; const vb = zoneOf(shp)[4].split(' ').map(Number); return { id, label, x: (p[0] / 680 * 100) + '%', y: (p[1] / 360 * 100) + '%', w: (vb[2] / 680 * 100) + '%', vb: vb.join(' '), isU: shp === 'uterus', isC: shp === 'cervix', isV: shp === 'vagina', isTL: shp === 'tubeL', isTR: shp === 'tubeR', isOL: shp === 'ovaryL', isOR: shp === 'ovaryR', showLabel: !zp, z: s.drag === id ? 5 : (zp ? 1 : 3), ring: s.pick === id && !zp ? 'drop-shadow(0 0 6px #7F95B8) drop-shadow(0 4px 6px rgba(58,6,6,0.25))' : 'drop-shadow(0 4px 6px rgba(58,6,6,0.25))', cursor: pz[id] ? 'default' : 'grab',
+      down: (e) => { if (pz[id]) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} const r = this.board ? this.board.getBoundingClientRect() : { left: 0, top: 0, width: 680, height: 360 }; const kx = 680 / (r.width || 680), ky = 360 / (r.height || 360); const c0 = pos[id] || home[id]; this._dragOff = [(e.clientX - r.left) * kx - c0[0], (e.clientY - r.top) * ky - c0[1]]; this._moved = false; set({ drag: id, pick: id }); } }; });
+    const dropAt = (id, x, y) => {
+      const zone = PZ.find((z) => typ(z[0]) === typ(id) && !used[z[0]] && Math.hypot(z[2] - x, z[3] - y) < 60);
+      if (zone) { const np = Object.assign({}, pz, { [id]: zone[0] }); set({ pz: np, drag: null, pick: null, pzMsg: FUN[typ(id)] }); this.happy(); this.burst(25); if (Object.keys(np).length === PZ.length) { this.burst(140); this.fanfare(); this.addXp(25, 'puzzle'); } }
+      else { const np = Object.assign({}, pos); delete np[id]; set({ drag: null, pos: np, pzMsg: 'Not there! Match the piece to the outline with the same shape. 🔍' }); this.beep(260, 0.12, 'sine', 0.05); }
+    };
+    // ---- Climb
+    const ORDER = ['Breast buds start to grow', 'Hair grows under the arms and between the legs', 'A growth spurt: you get taller fast', 'Your first period', 'Periods become more regular'];
+    const AGES = ['usually ages 8–13', 'soon after breast buds', 'speeds up after breasts start', 'about 2–3 years after breast buds (around 12)', 'can take up to 5 years'];
+    const shuf = s.shuf || [3, 0, 4, 1, 2]; const picked = s.picked || []; const miss = s.climbMiss || 0;
+    const climbCards = shuf.filter((i) => picked.indexOf(i) < 0).map((i) => ({ label: ORDER[i], pick: () => { if (i === picked.length) { const np = picked.concat([i]); this.beep(500 + np.length * 90, 0.12, 'triangle'); set({ picked: np, climbErr: false }); if (np.length === ORDER.length) { this.burst(120); this.addXp(20 - Math.min(10, miss * 2), 'climb'); } } else { this.sad(); set({ climbErr: true, climbMiss: miss + 1 }); } } }));
+    const ladder = ORDER.map((lab, k) => { const done = picked.length > k; return { n: k + 1, label: done ? lab : (picked.length === k ? 'What comes next?' : 'Step ' + (k + 1)), sub: done ? AGES[k] : '', bg: done ? '#ECEBD3' : '#FFFFFF', ring: done ? '#6B6A2A' : (picked.length === k ? '#7F95B8' : '#D3D7DD'), style: done ? 'solid' : 'dashed', dot: done ? '#6B6A2A' : '#AEB3BB', indent: (k * 18) + 'px', here: picked.length === k || (picked.length === 5 && k === 4) }; });
+    const stars = picked.length === 5 ? (miss === 0 ? '★★★' : miss <= 2 ? '★★☆' : '★☆☆') : '';
+    // ---- Ask Cherry
+    const QA = [
+      [['first period', 'when', 'start', 'age'], 'When will I get my first period?', 'Most girls get it 2 to 3 years after their breasts start to bud. The average in the U.S. is about 12, but anywhere from about 10 to 16 can be normal.', ['American Academy of Pediatrics', 'https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx']],
+      [['school', 'leak', 'kit'], 'What if I get it at school?', 'Visit the school nurse, ask a friend, use a restroom dispenser or call home. Folded toilet paper works for a little while. Shy? Use a note or a code word.', KH],
+      [['tell', 'mom', 'dad', 'parent', 'embarrass', 'shy'], 'How do I tell a grown-up?', 'Keep it simple: “I got my first period today. Can you help me get supplies?” Feeling shy is normal, and telling a grown-up at home is important.', KH],
+      [['swim', 'sport', 'exercise', 'gym', 'dance'], 'Can I swim or do sports?', 'Yes! Moving can even help cramps. For swimming, a tampon or cup works; a pad doesn’t in water.', KH],
+      [['tampon', 'cup'], 'Can I use a tampon?', 'Yes, when you feel ready. Read the box, aim toward your lower back, and change it every 4 to 8 hours (never longer than 8). Lots of girls start with pads.', ['FDA', 'https://www.fda.gov/medical-devices/menstrual-product-options-facts-and-safe-use/tampons']],
+      [['breast', 'boob', 'bra', 'chest', 'bump'], 'Why are my breasts sore?', 'Breasts start as small bumps called breast buds. They can feel tender, and one side often grows faster. That’s normal!', ['American Academy of Pediatrics', 'https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx']],
+      [['hair', 'shave', 'armpit'], 'Is new body hair normal?', 'Totally! Hair grows under your arms and between your legs. Shaving is a personal choice; talk with a grown-up first.', ['American Academy of Pediatrics', 'https://healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Girls-What-to-Expect.aspx']],
+      [['discharge', 'smell', 'white', 'underwear'], 'What’s the white stuff in my underwear?', 'That’s discharge. It often starts before your first period and keeps the vagina healthy. Tell a grown-up or doctor if it itches, burns or smells strong.', ['Office on Women’s Health', 'https://www.womenshealth.gov/a-z-topics/douching']],
+      [['cramp', 'hurt', 'pain', 'stomach'], 'Why do periods hurt?', 'Cramps happen when the uterus squeezes. A heating pad, a warm bath or gentle movement can help. Ask a grown-up about medicine, and tell a doctor if pain stops you from doing everyday things.', ['MedlinePlus', 'https://medlineplus.gov/periodpain.html']]
+    ];
+    const chat = s.chat || [{ me: false, t: 'Hi! I’m Cherry. Ask me anything about growing up, or tap a question below.' }];
+    const answer = (text) => {
+      const t = (text || '').toLowerCase(); let best = null, bs = 0; QA.forEach((x) => { let sc = 0; x[0].forEach((k) => { if (t.indexOf(k) >= 0) sc++; }); if (sc > bs) { bs = sc; best = x; } });
+      const mine = { me: true, t: text }; const base = chat.concat([mine]);
+      set({ chat: base, typing: true, q: '' }); this.beep(600, 0.05, 'sine', 0.04);
+      setTimeout(() => { const s2 = this.state || {}; const reply = best ? { me: false, t: best[2], src: best[3][0], url: best[3][1] } : { me: false, t: 'Ooh, great question! I don’t know that one yet. Ask a parent, a trusted grown-up, your school nurse or your doctor. There’s no question they haven’t heard!' };
+        this.setState({ chat: (s2.chat || base).concat([reply]), typing: false }); this.beep(820, 0.07, 'triangle', 0.05);
+        const asked = (s2.asked || 0) + 1; this.setState({ asked }); if (asked === 3) this.addXp(15, 'ask'); }, this.rm ? 50 : 900);
+    };
+    const chatList = chat.map((m, i) => ({ t: m.t, me: !!m.me, align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#77272B' : '#FFFFFF', fg: m.me ? '#FFFFFF' : '#3A0606', hasSrc: !!m.src, src: m.src || '', url: m.url || '#', cls: i === chat.length - 1 ? 'pop' : '' }));
+    // ---- What would you do?
+    const SC = [
+      ['You’re at school and feel something wet. You think your period just started!', [['Hide in the bathroom all day', false, 'You don’t have to hide. Help is close by!'], ['Go to the school nurse or a teacher you trust', true, 'Great move! Nurses keep supplies and help with this every day.'], ['Ignore it and hope for the best', false, 'It’s better to get supplies so you feel comfy.']]],
+      ['A friend says you can’t go to the pool party because of your period.', [['Skip the party', false, 'You don’t have to miss out!'], ['Know it’s a myth: swimming on your period is fine', true, 'Yes! A tampon or cup works in water, or you can sit out if you prefer. Your choice.'], ['Wear two pads in the pool', false, 'Pads soak up water in a pool, so they don’t work there.']]],
+      ['Someone you know asks to touch you in a way that feels wrong, and says “keep it a secret.”', [['Keep the secret', false, 'Secrets about touching are never okay to keep.'], ['Say NO, get away, and tell a trusted grown-up', true, 'Exactly right. It is never your fault, and telling is brave.'], ['Feel like it’s your fault', false, 'It is never your fault. Tell a trusted grown-up.']]],
+      ['Your breasts feel a little sore and one looks bigger than the other.', [['Panic!', false, 'No need to panic. This is common during puberty.'], ['Know it’s a normal part of growing, and ask a grown-up if you’re worried', true, 'Yes! Breast buds can be tender and grow unevenly at first.'], ['Hide it from everyone forever', false, 'You can always ask a parent or doctor. It’s okay!']]]
+    ];
+    const ci = s.ci || 0; const C0 = SC[ci % SC.length]; const pickedC = s.cpick;
+    const chooseOpts = C0[1].map((o, i) => ({ label: o[0], pick: () => { if (pickedC !== undefined && pickedC !== null) return; set({ cpick: i, cgood: (s.cgood || 0) + (o[1] ? 1 : 0) }); if (o[1]) { this.happy(); this.burst(50); } else this.sad(); if (ci === SC.length - 1 && o[1]) this.addXp(20, 'choose'); }, bg: pickedC === i ? (o[1] ? '#ECEBD3' : '#F3E1E1') : '#FFFFFF', ring: pickedC === i ? (o[1] ? '#6B6A2A' : '#77272B') : '#D3D7DD' }));
+    const cfb = pickedC !== undefined && pickedC !== null ? C0[1][pickedC] : null;
+    // ---- Body Blocks
+    const ORG = this.blkOrgans(); const built = s.built || {}; const nBuilt = ORG.filter((o) => built[o[0]]).length;
+    const FX = { skin: ['Skin', 'Your skin is your biggest organ of all! It keeps germs out and helps keep you cool.'], hair: ['Hair', 'Hair grows from tiny pockets in your skin called follicles.'] };
+    const bInfo = s.bSel ? (ORG.find((o) => o[0] === s.bSel) || [s.bSel].concat(FX[s.bSel] ? [FX[s.bSel][0], '', FX[s.bSel][1]] : ['', '', ''])) : null;
+    const buildOrg = (id) => { if (built[id] || this.bAnimInfo) return; const n = Object.assign({}, built, { [id]: true }); const len = (this.blkGen().parts[id] || []).length; this.bAnimInfo = { id, t0: performance.now(), dur: Math.min(1600, 300 + len * 6) };
+      set({ built: n, bOpen: true, bSel: id }); this.bDirty = true; let k = 0; const tick = () => { if (k++ < 8) { this.beep(300 + k * 60, 0.05, 'square', 0.03); setTimeout(tick, 90); } }; tick();
+      if (Object.keys(n).length === ORG.length) setTimeout(() => { this.burst(140); this.fanfare(); this.addXp(20, 'blocks'); }, 900); };
+    const fq = s.findQ;
+    // ---- Stack It
+    this._bbDirty = true; const bbS = this.bbInit(); const bbMode = s.bbMode || 'build'; const bbMat = s.bbMat || 'vagina'; const bbStep = s.bbStep || 0;
+    const MATS = [['vagina', 'Vagina', '#E896A2'], ['cervix', 'Cervix', '#BE5066'], ['uterus', 'Uterus', '#C4505E'], ['tube', 'Tube', '#E7A3B0'], ['ovary', 'Ovary', '#F1C9A8']];
+    const bbMats = MATS.concat(bbMode === 'free' ? [['erase', 'Eraser', '#FFFFFF']] : []).map((m) => ({ id: m[0], label: m[1], sw: m[2], on: m[0] === bbMat, ring: m[0] === bbMat ? '#3A0606' : '#D3D7DD', bw: m[0] === bbMat ? '4px' : '2px', pick: () => { set({ bbMat: m[0] }); this.beep(700, 0.04, 'triangle', 0.04); } }));
+    // ---- Cycle Wheel
+    const day = s.day || 1; const wsee = Object.assign({}, s.wsee || {});
+    const phaseOf = (d) => d <= 5 ? 0 : d <= 13 ? 1 : d <= 15 ? 2 : 3;
+    const PH = [['🩸', 'Period', 'Menstrual phase: the old lining leaves the body.', '#77272B'], ['🌱', 'Building up', 'Follicular phase: an egg ripens and the lining grows thick and soft.', '#6B6A2A'], ['🥚', 'Egg time!', 'Ovulation: about once a month, an ovary lets go of one tiny egg.', '#9E973D'], ['🛡️', 'Holding steady', 'Luteal phase: hormones keep the lining thick for about 2 weeks. No pregnancy? The lining sheds, and a new period starts.', '#7F95B8']];
+    const ph = phaseOf(day); const thick = day <= 5 ? 9 - day * 1.5 : day <= 14 ? 2 + (day - 5) * 0.7 : Math.min(12, 8.3 + (day - 14) * 0.27);
+    const ticks = []; for (let d = 1; d <= 28; d++) { const a = (d - 1) / 28 * Math.PI * 2 - Math.PI / 2, a2 = d / 28 * Math.PI * 2 - Math.PI / 2; const r0 = 92, r1 = 128; const f = (r, t) => (140 + r * Math.cos(t)).toFixed(1) + ' ' + (140 + r * Math.sin(t)).toFixed(1); ticks.push({ d: 'M' + f(r0, a) + ' L' + f(r1, a) + ' A128 128 0 0 1 ' + f(r1, a2) + ' L' + f(r0, a2) + ' A92 92 0 0 0 ' + f(r0, a) + ' Z', fill: PH[phaseOf(d)][3], op: d === day ? 1 : 0.45, pick: () => { wsee[phaseOf(d)] = true; set({ day: d, wsee }); this.beep(400 + d * 12, 0.05, 'triangle', 0.05); if (Object.keys(wsee).length === 4 && !won.wheel) this.addXp(10, 'wheel'); } }); }
+    const ka = (day - 0.5) / 28 * Math.PI * 2 - Math.PI / 2;
+    const stepDay = (n) => { const d = ((day - 1 + n + 28) % 28) + 1; wsee[phaseOf(d)] = true; set({ day: d, wsee }); this.beep(400 + d * 12, 0.05, 'triangle', 0.05); if (Object.keys(wsee).length === 4 && !won.wheel) this.addXp(10, 'wheel'); };
+    // ---- Period Path (tap-the-route game)
+    const SPOT = { ovaryL: [44, 112, 'Ovary', 'Ovaries hold eggs and make hormones.'], ovaryR: [356, 112, 'Ovary', 'Ovaries hold eggs and make hormones.'], tubeL: [62, 62, 'Fallopian tube', 'Tubes carry the egg to the uterus.'], tubeR: [338, 62, 'Fallopian tube', 'Tubes carry the egg to the uterus.'], uterus: [200, 92, 'Uterus', 'The uterus grows a soft lining every month.'], cervix: [200, 168, 'Cervix', 'The cervix is the uterus’s tiny door.'], vagina: [200, 252, 'Vagina', 'The vagina leads to the outside of the body.'], pad: [200, 348, 'Pad', 'The pad catches the period.'] };
+    const MIS = [
+      { name: 'The egg’s trip', who: 'egg', start: 'ovaryR', route: [['tubeR', 'tubeL'], ['uterus']], win: 'The egg made it to the uterus! If it isn’t fertilized, it breaks down and you never see it.', q: 'Where does the egg go first?' },
+      { name: 'The period’s trip', who: 'drop', start: 'uterus', route: [['cervix'], ['vagina'], ['pad']], win: 'Period complete! The lining left through the cervix and vagina.', q: 'The lining let go! Where does it go next?' }
+    ];
+    const mi = Math.min(s.mi || 0, 1); const M0 = MIS[mi]; const step = s.pstep || 0; const at = s.pat || M0.start; const pmiss = s.pmiss || 0; const pdone = !!s.pdone;
+    const tapSpot = (id) => {
+      if (pdone) return; const want = M0.route[step];
+      if (want.indexOf(id) >= 0) { const ns = step + 1; this.beep(520 + ns * 140, 0.1, 'triangle'); if (ns >= M0.route.length) { this.burst(70); const both = mi === 1; set({ pat: id, pstep: ns, pdone: true, pmsg: '🎉 ' + M0.win }); if (both && !won.journey) this.addXp(10, 'journey'); } else set({ pat: id, pstep: ns, pmsg: '✅ ' + SPOT[id][2] + '! What’s next?' }); }
+      else { this.sad(); set({ pmiss: pmiss + 1, pmsg: '❌ That’s the ' + SPOT[id][2].toLowerCase() + '. ' + SPOT[id][3] + ' Try again!', pwob: (s.pwob || 0) + 1 }); }
+    };
+    const P0 = SPOT[at]; const pStars = pmiss === 0 ? '★★★' : pmiss <= 2 ? '★★☆' : '★☆☆';
+    // ---- Inside Me 3D
+    const IN = { uterus: ['Uterus', 'A strong, stretchy muscle about the size of a pear. Each month its lining thickens, and if no pregnancy happens the lining leaves the body as a period.'], cervix: ['Cervix', 'The bottom of the uterus. It pokes into the top of the vagina like a little doughnut, with a tiny opening that lets period blood out. The vagina ends here!'], vagina: ['Vagina', 'A stretchy tube from the outside of your body up to the cervix. Period blood comes out through it. It cleans itself, so no soap inside.'], tubes: ['Fallopian tubes', 'Two thin tubes with finger-like ends that catch an egg and carry it toward the uterus.'], ovaries: ['Ovaries', 'Two almond-sized organs that hold your eggs and make hormones like estrogen.'], ovary: ['Ovaries', 'Two almond-sized organs that hold your eggs and make hormones like estrogen.'] };
+    const inSel = s.inSel || 'cervix'; const inCut = s.inCut !== false; const inCard = IN[inSel] || [String(inSel), 'Tap another part to learn more.'];
+    // ---- Go-kit visual
+    const KITI = [['🩹', 'Pads (2–3)', 'Your main period protection. Bring a few.', 'all'], ['🌿', 'Panty liners', 'For light days or the days before a period.', 'all'], ['🩲', 'Spare underwear', 'Swap fast if you leak.', 'all'], ['🧻', 'Wipes', 'Freshen up the outside of your body.', 'all'], ['🛍️', 'Small zip bag', 'Holds used underwear or wrappers until you get home.', 'all'], ['🧴', 'Hand sanitizer', 'Clean hands before and after changing.', 'all'], ['👝', 'Pouch to hold it all', 'Looks like a pencil case. Nobody has to know!', 'all'], ['📝', 'Code-word note', 'A note for the nurse or teacher, so you don’t have to say it out loud.', 'all'], ['🧥', 'Sweater or jacket', 'Tie it around your waist if you leak.', 'backpack,locker'], ['👖', 'Spare dark pants or leggings', 'A full backup if you leak.', 'locker,gym'], ['🩳', 'Spare shorts', 'Dark gym shorts hide leaks.', 'gym'], ['🫧', 'Deodorant', 'Puberty means more sweat. Totally normal!', 'gym,locker'], ['💧', 'Water bottle', 'Staying hydrated can help you feel better.', 'backpack,gym'], ['🍎', 'Snack', 'Keeps your energy up.', 'backpack'], ['🌙', 'Overnight pads', 'Longer pads for sleeping.', 'sleep'], ['🩱', 'Dark PJ shorts', 'Comfy and easy if you leak at night.', 'sleep'], ['🔥', 'Heat patch', 'Warmth can ease cramps. Ask a grown-up first.', 'sleep,locker'], ['🌀', 'Tampons or a cup', 'Only if you already use them. Always optional!', 'gym,sleep']];
+    const WHERE = [['backpack', '🎒 Backpack'], ['locker', '🔐 Locker'], ['gym', '🏀 Gym bag'], ['sleep', '🌙 Sleepover']];
+    const kw = s.kitWhere || 'backpack'; const kp = s.kitPacked || {};
+    const kitList = KITI.filter((k) => k[3] === 'all' || k[3].split(',').indexOf(kw) >= 0).map((k) => { const key = kw + ':' + k[1]; const on = !!kp[key]; return { icon: k[0], name: k[1], why: k[2], on, bg: on ? '#ECEBD3' : '#FFFFFF', ring: on ? '#6B6A2A' : '#D3D7DD', mark: on ? '✓ Packed' : '+ Pack it', pick: () => { const n = Object.assign({}, kp); if (on) delete n[key]; else n[key] = true; set({ kitPacked: n }); if (!on) this.beep(640 + Math.random() * 200, 0.08, 'triangle'); } }; });
+    const kitIn = kitList.filter((k) => k.on);
+    const kitFull = kitIn.length === kitList.length && kitList.length > 0;
+    return {
+      cvref: this._cvref, fxref: this._fxref, bref: this._bref,
+      isHub: tab === 'hub', isCatch: tab === 'catch', isSmash: tab === 'smash', isPuzzle: tab === 'puzzle', isClimb: tab === 'climb', isAsk: tab === 'ask', isChoose: tab === 'choose', notHub: tab !== 'hub',
+      kitList, kitIn, kitCount: kitIn.length, kitTotal: kitList.length, kitFull, kitFillPct: (kitList.length ? Math.round(kitIn.length / kitList.length * 100) : 0) + '%', kitEmpty: kitIn.length === 0,
+      wheres: WHERE.map((w) => ({ label: w[1], on: w[0] === kw, bg: w[0] === kw ? '#3A0606' : '#FFFFFF', fg: w[0] === kw ? '#FFFFFF' : '#3A0606', pick: () => set({ kitWhere: w[0] }) })), kitWhereLabel: (WHERE.find((w) => w[0] === kw) || WHERE[0])[1],
+      kitAll: () => { const n = Object.assign({}, kp); kitList.forEach((k) => { n[kw + ':' + k.name] = true; }); set({ kitPacked: n }); this.happy(); this.burst(60); },
+      inSel, inCut, inTitle: inCard[0], inText: inCard[1], inPick: (id) => { if (id) { set({ inSel: id }); this.beep(600, 0.06, 'triangle'); } }, inCutLabel: inCut ? '✓ Vagina cut open: see the cervix inside' : 'Cut open the vagina to look inside', toggleCut: () => set({ inCut: !inCut, inSel: 'cervix' }), inCutBg: inCut ? '#3A0606' : '#FFFFFF', inCutFg: inCut ? '#FFFFFF' : '#3A0606',
+      isBlocks: tab === 'blocks', bkref: this._bkref, nBuilt, nOrg: ORG.length,
+      orgBtns: ORG.map((o) => ({ id: o[0], label: o[1], col: o[2], done: !!built[o[0]], txt: built[o[0]] ? '✓ ' + o[1] : '🧱 ' + o[1], bg: built[o[0]] ? '#ECEBD3' : '#FFFFFF', pick: () => { if (built[o[0]]) { set({ bSel: o[0] }); this.bDirty = true; } else buildOrg(o[0]); } })),
+      hasBInfo: !!bInfo, bTitle: bInfo ? bInfo[1] : '', bText: bInfo ? bInfo[3] : '', bSwatch: bInfo && bInfo[2] ? bInfo[2] : '#D3D7DD',
+      bOpenLabel: s.bOpen === false ? '🔍 Look inside' : '🙂 Outside view', toggleOpen: () => { set({ bOpen: s.bOpen === false }); this.bDirty = true; },
+      rotL: () => { set({ bRot: (s.bRot || 0) + 3 }); this.bDirty = true; this.beep(420, 0.05, 'triangle', 0.04); }, rotR: () => { set({ bRot: (s.bRot || 0) + 1 }); this.bDirty = true; this.beep(460, 0.05, 'triangle', 0.04); },
+      zoomLabel: s.bZoom ? '🔎 Whole body' : '🔎 Zoom in', toggleZoom: () => { set({ bZoom: !s.bZoom }); this.bDirty = true; },
+      tones: [['light', '#F1C9B0'], ['medium', '#D9A07F'], ['tan', '#A8714F'], ['deep', '#6E4330']].map((t) => ({ col: t[1], ring: (s.bTone || 'medium') === t[0] ? '#3A0606' : '#FFFFFF', label: t[0] + ' skin', pick: () => { set({ bTone: t[0] }); this.bDirty = true; } })),
+      buildAll: () => { const n = {}; ORG.forEach((o) => { n[o[0]] = true; }); set({ built: n, bOpen: true }); this.bDirty = true; this.happy(); if (!won.blocks) { this.burst(120); this.addXp(20, 'blocks'); } },
+      bReset: () => { set({ built: {}, bSel: null, findQ: null, findMsg: '' }); this.bDirty = true; },
+      canFind: nBuilt >= 3, findQ: fq ? (ORG.find((o) => o[0] === fq) || [0, ''])[1] : '', hasFind: !!fq, findMsg: s.findMsg || '',
+      startFind: () => { const opts = ORG.filter((o) => built[o[0]]); if (!opts.length) return; const q = opts[Math.floor(Math.random() * opts.length)][0]; set({ findQ: q, findMsg: '', bOpen: true, bSel: null }); this.bDirty = true; },
+      bkDown: (e) => { this._bd = [e.clientX, s.bRot || 0, false]; },
+      bkMove: (e) => { if (!this._bd || e.buttons === 0) return; const dx = e.clientX - this._bd[0]; const step = Math.round(dx / 80); if (step !== 0) { this._bd[2] = true; const r = this._bd[1] - step; if (r !== (s.bRot || 0)) { set({ bRot: r }); this.bDirty = true; } } },
+      bkUp: (e) => { const moved = this._bd && this._bd[2]; this._bd = null; if (moved) return; const id = this.pickBlock(e); if (!id) return;
+        if (fq) { if (id === fq) { this.happy(); this.burst(40); set({ bSel: id, findQ: null, findMsg: '🎉 Yes! That’s the ' + (ORG.find((o) => o[0] === id) || [0, id])[1].toLowerCase() + '!' }); } else { this.sad(); set({ findMsg: '❌ Not quite! Try again.' }); } }
+        else set({ bSel: id }); this.bDirty = true; },
+      isStack: tab === 'stack', bbref: this._bbref, bbMats, bbBuild: bbMode === 'build', bbFree: bbMode === 'free', bbMsg: s.bbMsg || (bbMode === 'build' ? 'Build from the bottom up. Pick the right block, then tap the board to drop the glowing layer.' : 'Free build! Pick a block and tap to stack. Make anything!'),
+      bbProg: Math.round(Math.min(bbStep, bbS.steps.length) / bbS.steps.length * 100) + '%', bbStepN: Math.min(bbStep + 1, bbS.steps.length), bbStepT: bbS.steps.length, bbDone: !!s.bbDone,
+      bbTap: (e) => this.bbTap(e), bbDrop: () => this.bbPlace(), bbRotL: () => { bbS.rot = (bbS.rot + 3) % 4; this._bbDirty = true; set({ bbRot: bbS.rot }); }, bbRotR: () => { bbS.rot = (bbS.rot + 1) % 4; this._bbDirty = true; set({ bbRot: bbS.rot }); },
+      bbCutLabel: bbS.cut ? '✓ Peeking inside' : '🔍 Peek inside', bbCut: () => { bbS.cut = !bbS.cut; set({ bbCutOn: bbS.cut }); },
+      bbToFree: () => set({ bbMode: 'free', bbMat: 'uterus', bbMsg: '' }), bbToBuild: () => set({ bbMode: 'build', bbMat: 'vagina', bbMsg: '' }),
+      bbReset: () => { if (bbMode === 'build') { bbS.placed = []; set({ bbStep: 0, bbDone: false, bbMiss: 0, bbMsg: '' }); } else { bbS.free = []; set({ bbN: 0 }); } },
+      isWheel: tab === 'wheel', isJourney: tab === 'journey',
+      ticks, day, phIcon: PH[ph][0], phName: PH[ph][1], phText: PH[ph][2], phColor: PH[ph][3], knobX: (140 + 110 * Math.cos(ka)).toFixed(1), knobY: (140 + 110 * Math.sin(ka)).toFixed(1), lining: thick.toFixed(1), periodOp: ph === 0 ? 1 : 0, eggOp: ph === 2 ? 1 : 0, wheelClick: (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 280 - 140, y = (e.clientY - r.top) / r.height * 280 - 140; if (Math.hypot(x, y) < 80) return; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2; const d = Math.min(28, Math.floor(a / (Math.PI * 2) * 28) + 1); stepDay(d - day); }, dayPrev: () => stepDay(-1), dayNext: () => stepDay(1), dayJump: () => stepDay(3), wheelSeen: Object.keys(wsee).length,
+      spots: Object.keys(SPOT).map((k) => ({ id: k, label: SPOT[k][2], left: (SPOT[k][0] / 400 * 100) + '%', top: (SPOT[k][1] / 380 * 100) + '%', tap: () => tapSpot(k) })),
+      tokX: P0[0] - 200, tokY: P0[1], isEgg2: M0.who === 'egg', isDrop2: M0.who === 'drop', eggOp2: M0.who === 'egg' ? 1 : 0, dropOp2: M0.who === 'drop' ? 1 : 0, padOp: (mi === 1 && pdone) ? 1 : 0.35,
+      misName: M0.name, misN: mi + 1, pMsg: s.pmsg || ('🤔 ' + M0.q), pDone: pdone, pNotDone: !pdone, pStars, pIsLast: mi === 1, pNotLast: mi === 0, pWob: 'k' + ((s.pwob || 0) % 2),
+      pNext: () => set({ mi: 1, pstep: 0, pat: null, pmiss: 0, pdone: false, pmsg: '' }), pAgain: () => set({ mi: 0, pstep: 0, pat: null, pmiss: 0, pdone: false, pmsg: '' }),
+      goHub: () => set({ tab: 'hub' }), games, stickers, stickerCount: Object.keys(won).length, level, xpPct: Math.round(inLvl / 60 * 100) + '%', xp, cherry: (tab === 'hub' && Object.keys(won).length >= GAMES.length) ? CH.done : (CH[tab] || CH.hub), stickerTotal: GAMES.length,
+      mute: !!s.mute, muteLabel: s.mute ? '🔇 Sound off' : '🔊 Sound on', toggleMute: () => set({ mute: !s.mute }), toast: s.toast || '', toastKey: s.toastKey || 0, hasToast: !!s.toast,
+      // catch
+      playCatch: () => this.startCatch(), catchOver: !!s.catchOver, catchPlaying: !!s.catchPlaying, catchScore: s.catchScore || 0, catchBest: s.catchBest || 0, catchMsg: s.catchFull ? 'Full kit packed: pad, undies, wipes, pouch and code note!' : 'Tip: a full kit has a pad, undies, wipes, a pouch and a code note.',
+      cMove: (e) => { if (!this.cg || !this.cv) return; const r = this.cv.getBoundingClientRect(); this.cg.x = Math.min(0.94, Math.max(0.06, (e.clientX - r.left) / (r.width || 1))); },
+      cKey: (e) => { if (!this.cg) return; if (e.key === 'ArrowLeft') { this.cg.x = Math.max(0.06, this.cg.x - 0.07); e.preventDefault && e.preventDefault(); } else if (e.key === 'ArrowRight') { this.cg.x = Math.min(0.94, this.cg.x + 0.07); e.preventDefault && e.preventDefault(); } else if (e.key === ' ' && !this.cg.running) { this.startCatch(); e.preventDefault && e.preventDefault(); } },
+      cLeft: () => { if (this.cg) this.cg.x = Math.max(0.06, this.cg.x - 0.12); }, cRight: () => { if (this.cg) this.cg.x = Math.min(0.94, this.cg.x + 0.12); },
+      // smash
+      smashOn: !!s.smashOn, smashIdle: !s.smashOn, smashLeft: s.smashLeft || 45, smashScore: s.smashScore || 0, streak: s.streak || 0, streakHot: (s.streak || 0) >= 3, smashDone: !!s.smashDone,
+      smQ: cur[0], smSrc: cur[3][0], smUrl: cur[3][1], lastFb: s.lastFb || '', flashBg: s.flash === 'good' ? '#ECEBD3' : (s.flash === 'bad' ? '#F3E1E1' : '#FFFFFF'), flashKey: 'pop k' + (s.flashKey || 0) % 2,
+      startSmash: () => { const o = MY.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } set({ smashOn: true, smashDone: false, smashEnd: Date.now() + 45000, smashLeft: 45, smashScore: 0, streak: 0, smIdx: 0, smOrder: o, lastFb: '', flash: null }); this.beep(440, 0.1); },
+      sayMyth: () => smashAns(false), sayFact: () => smashAns(true),
+      // puzzle
+      pieces, pzPlaced: Object.keys(pz).length, pzTotal: PZ.length, pzMsg: s.pzMsg || 'Drag a piece onto its outline. Tip: you can also tap a piece, then tap its outline.', pzDone: Object.keys(pz).length === PZ.length,
+      bMove: (e) => { if (!s.drag || !this.board) return; const r = this.board.getBoundingClientRect(); const kx = 680 / (r.width || 680), ky = 360 / (r.height || 360); const x = (e.clientX - r.left) * kx - (this._dragOff ? this._dragOff[0] : 0), y = (e.clientY - r.top) * ky - (this._dragOff ? this._dragOff[1] : 0); this._moved = true; set({ pos: Object.assign({}, pos, { [s.drag]: [Math.max(20, Math.min(660, x)), Math.max(20, Math.min(340, y))] }) }); },
+      bUp: () => { if (!s.drag) return; if (!this._moved) { set({ drag: null }); return; } const p = (s.pos || {})[s.drag] || home[s.drag]; dropAt(s.drag, p[0], p[1]); },
+      zones: PZ.map((z) => ({ id: z[0], label: z[1], x: (z[2] / 680 * 100) + '%', y: (z[3] / 360 * 100) + '%', show: !used[z[0]], tap: () => { if (s.pick && !pz[s.pick]) dropAt(s.pick, z[2], z[3]); } })),
+      pzReset: () => set({ pz: {}, pos: {}, pick: null, drag: null, pzMsg: '' }),
+      // climb
+      climbCards, ladder, climbFill: (picked.length / 5 * 100) + '%', climbMsg: picked.length === 5 ? 'You made it to the top! ' + stars : (s.climbErr ? 'Not quite, try another!' : 'Tap the change that usually comes next.'), climbDone: picked.length === 5,
+      climbReset: () => { const a = [0, 1, 2, 3, 4]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } set({ shuf: a, picked: [], climbErr: false, climbMiss: 0 }); },
+      // ask
+      chatList, typing: !!s.typing, q: s.q || '', typeQ: (e) => set({ q: e && e.target ? e.target.value : '' }), sendQ: () => { if ((s.q || '').trim()) answer(s.q.trim()); }, qKey: (e) => { if (e.key === 'Enter' && (s.q || '').trim()) answer(s.q.trim()); },
+      quick: QA.map((x) => ({ label: x[1], pick: () => answer(x[1]) })),
+      // choose
+      scText: C0[0], scN: (ci % SC.length) + 1, scTotal: SC.length, chooseOpts, hasCfb: !!cfb, cfb: cfb ? { t: cfb[2], good: cfb[1], color: cfb[1] ? '#6B6A2A' : '#77272B', head: cfb[1] ? 'Great choice!' : 'Hmm, think again…' } : { t: '', good: false, color: '#3A0606', head: '' },
+      nextSc: () => set({ ci: ci + 1, cpick: null }), retrySc: () => set({ cpick: null }), nextLabel: ci % SC.length === SC.length - 1 ? 'Play again' : 'Next story'
+    };
+  }
+}
+</script>
+</body>
+</html>

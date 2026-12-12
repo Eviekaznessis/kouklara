@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 1: Your outside</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 01 · Interactive 3D</p>
+<h1 style="margin:0 0 8px; font-size:44px">Your outside</h1>
+<p style="margin:0 0 24px; font-size:17px; color:#3F3A3C; max-width:780px">Your vulva is everything you can see on the outside. Spin it, choose a skin tone, and tap any part to learn what it is, what it does and why you need it.</p>
+<p role="note" style="margin:0 0 20px; font-size:14px; background:#DFE6F1; color:#3A0606; border-radius:14px; padding:10px 14px; max-width:820px">Content note: this module shows realistic 3D anatomy of the vulva. Go at your own pace. <a href="Legal.dc.html">Disclaimers</a></p>
+<div role="tablist" aria-label="Lessons" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" onClick="{{t.pick}}" style="min-height:46px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{t.bg}}; color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<dc-import name="Viewer3D" scene="vulva3d" tone="{{toneId}}" selected="{{selId}}" on-pick="{{onPick}}" height="{{vh}}" hint-size="100%,580px"></dc-import>
+<p style="margin:0; font-size:13px; color:#4F4A4C; text-align:center">Drawn to scale from average adult measurements; the ruler updates as you zoom. Real bodies vary widely. Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29940085/">Kreklau et al., BJOG 2018</a> · <a href="https://doi.org/10.4274%2Ftjod.galenos.2020.89896">Turk J Obstet Gynecol 2020</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34541664/">Int J Gynaecol Obstet 2022</a></p>
+<div role="group" aria-label="Skin tone" style="display:flex; gap:10px; align-items:center; justify-content:center">
+<span style="font-size:14px; color:#3F3A3C">Skin tone</span>
+<sc-for list="{{tones}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pick}}" aria-label="{{s.label}}" style="width:38px; height:38px; border-radius:999px; cursor:pointer; background:{{s.color}}; border:{{s.ring}}"></button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<sc-if value="{{isParts}}" hint-placeholder-val="{{ true }}">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">Tap any part</p>
+<h2 style="margin:0; font-size:30px">{{info.name}}</h2>
+<p style="margin:0; font-size:17px"><strong>What it is:</strong> {{info.what}}</p>
+<p style="margin:0; font-size:17px"><strong>Why you need it:</strong> {{info.why}}</p>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="{{info.url}}">{{info.src}}</a></p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="10">
+<button type="button" onClick="{{c.pick}}" style="min-height:38px; padding:4px 12px; border-radius:999px; border:1px solid #D3D7DD; font-family:inherit; font-size:13px; cursor:pointer; background:{{c.bg}}; color:{{c.fg}}">{{c.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isOpenings}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0; font-size:28px">Your three openings</h2>
+<p style="margin:0; font-size:16px; color:#3F3A3C">From front to back: the urethra, the vagina and the anus. Each has a different job.</p>
+<div role="group" aria-label="Opening" style="display:flex; gap:10px; flex-wrap:wrap">
+<sc-for list="{{opens}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" style="flex:1 1 110px; min-height:56px; border-radius:16px; border:1.5px solid #3A0606; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; background:{{o.bg}}; color:{{o.fg}}">{{o.n}}. {{o.label}}</button>
+</sc-for>
+</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:26px">{{op.name}}</h3>
+<p style="margin:0; font-size:16px"><strong>Where:</strong> {{op.where}}</p>
+<p style="margin:0; font-size:16px"><strong>What it does:</strong> {{op.does}}</p>
+<p style="margin:0; font-size:16px"><strong>How it works:</strong> {{op.how}}</p>
+<div style="background:#DFE6F1; border-radius:14px; padding:12px 14px; font-size:15px"><strong>Care tip:</strong> {{op.care}}</div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Sources: <a href="{{op.url}}">{{op.src}}</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isVariety}}" hint-placeholder-val="{{ false }}">
+<div style="background:#3A0606; color:#F6F5F1; border-radius:24px; padding:28px; display:flex; flex-direction:column; gap:14px">
+<h2 style="margin:0; font-size:30px">There is no one “normal” look</h2>
+<p style="margin:0; font-size:17px">Every vulva is different, and those differences are healthy. Try the skin tones and spin the model. Real bodies vary even more than this.</p>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<div style="flex:1 1 160px; background:#5A1414; border-radius:16px; padding:16px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:32px">5–100 mm</p><p style="margin:0; font-size:14px; color:#E6E9EE">Range of labia minora length in one review</p></div>
+<div style="flex:1 1 160px; background:#5A1414; border-radius:16px; padding:16px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:32px">Common</p><p style="margin:0; font-size:14px; color:#E6E9EE">Left and right sides that differ</p></div>
+<div style="flex:1 1 160px; background:#5A1414; border-radius:16px; padding:16px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:32px">More often</p><p style="margin:0; font-size:14px; color:#E6E9EE">Inner labia that show past the outer folds than not</p></div>
+</div>
+<p style="margin:0; font-size:16px; color:#E6E9EE">In a study of 50 women, the size and shape of the labia and clitoris, vaginal length, urethral position, color and symmetry all varied greatly.</p>
+<p style="margin:0; font-size:13px; color:#E6E9EE">Sources: <a href="https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/9cab321e-b520-5545-a8c8-227353ec9a16/content" style="color:#DFE6F1">Hayes, review of normative genital anatomy</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1877941" style="color:#DFE6F1">Liao &amp; Creighton (PMC)</a></p>
+</div>
+<div style="margin-top:16px; display:flex; flex-direction:column; gap:10px"><h2 style="margin:0; font-size:26px">Every life stage and every body</h2><div style="display:flex; flex-wrap:wrap; gap:12px"><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Pubic hair</strong><span style="font-size:15px">Pubic hair is normal, and its amount, color and texture vary. Removing it is a personal choice, not a hygiene need. In a national survey, about 1 in 4 people who groomed had a grooming injury, so go gently if you do.</span><a href="https://pubmed.ncbi.nlm.nih.gov/28813560/" style="font-size:12px">JAMA Dermatology 2017 (PubMed)</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">After menopause</strong><span style="font-size:15px">With less estrogen, the vulva and vaginal lining often become thinner, drier and less stretchy. This is common and treatable; you do not have to live with discomfort.</span><a href="https://medlineplus.gov/ency/article/000892.htm" style="font-size:12px">MedlinePlus: Vaginal dryness</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Pregnancy and birth</strong><span style="font-size:15px">Bodies change with pregnancy and birth, including the perineum and the vaginal opening. Changes after birth are common; a clinician or pelvic floor physical therapist can help if something hurts or leaks.</span><a href="https://www.ncbi.nlm.nih.gov/books/NBK537345/" style="font-size:12px">StatPearls (NIH): Perineal body</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Intersex variations</strong><span style="font-size:15px">Some people are born with differences of sex development (DSD), where external and internal anatomy develop differently from most. These are natural variations, and the anatomy in this module may apply in part.</span><a href="https://medlineplus.gov/ency/article/001669.htm" style="font-size:12px">MedlinePlus: Differences of sex development</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Trans and nonbinary people</strong><span style="font-size:15px">This module is for anyone with a vulva, including trans men and nonbinary people, and for people whose anatomy has changed through gender-affirming care. Use the words for your body that feel right to you.</span><a href="Legal.dc.html" style="font-size:12px">KOUKLARA: Who this is for</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Genital cutting (FGM/C)</strong><span style="font-size:15px">More than 230 million women and girls alive today have undergone female genital cutting. If this is part of your story, your vulva may look different from the model, and you deserve respectful, specialized care. Nothing about this is your fault.</span><a href="https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation" style="font-size:12px">WHO fact sheet</a></div><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:17px">Disability and limited mobility</strong><span style="font-size:15px">If bending or holding a mirror is hard, try a phone camera on a timer, a mirror on a stand, lying back on pillows, or help from someone you trust. Module 6 has more options.</span><a href="K6.dc.html" style="font-size:12px">Module 6: Confidence</a></div></div></div>
+</sc-if>
+</div>
+</div>
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:20px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:6px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> Always ask a qualified clinician about your own health. In an emergency, call 911. In emotional crisis, call or text 988.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH, NCI, CDC, FDA or any other source cited. 3D models are teaching models drawn to published average measurements; every body is different.</p>
+<p style="margin:0"><a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const tab = s.tab || 'parts';
+    const tabs = [['parts', 'Explore every part'], ['openings', 'The three openings'], ['variety', 'Every body is different']].map(([id, label]) => ({ label, pick: () => set({ tab: id }), bg: tab === id ? '#77272B' : '#FFFFFF', fg: tab === id ? '#FFFFFF' : '#77272B' }));
+    const SP = 'https://statpearls.com/sp/al/13/32329/';
+    const P = {
+      mons: ['Mons pubis', 'The soft, rounded area of tissue over the pubic bone, in front of the clitoris.', 'It covers the pubic bone and marks the top of the vulva.', 'MSD Manual: Vulvar anatomy', 'https://www.merckmanuals.com/professional/multimedia/image/vulvar-anatomy'],
+      majora: ['Labia majora', 'The outer folds that cover the labia minora, clitoris, vestibule and openings.', 'They protect the more delicate inner structures.', 'StatPearls (NIH Bookshelf): Female External Genitalia', 'https://www.ncbi.nlm.nih.gov/books/NBK547703/'],
+      minora: ['Labia minora', 'The inner folds. The area between them is called the vestibule.', 'They frame and protect the urethral and vaginal openings.', 'StatPearls (NIH Bookshelf): Female External Genitalia', 'https://www.ncbi.nlm.nih.gov/books/NBK547703/'],
+      hood: ['Clitoral hood', 'A fold of skin that covers and protects the clitoral glans.', 'It protects one of the most sensitive parts of your body.', 'StatPearls: Female External Genitalia', SP],
+      glans: ['Clitoral glans', 'The visible tip of the clitoris. Most of the clitoris lies inside the body.', 'It is supplied by more than 10,000 nerve fibers and may be the most pivotal structure for pleasure.', 'Uloko et al. 2023 (PubMed); Clin Anat 2015', 'https://pubmed.ncbi.nlm.nih.gov/36763957/'],
+      vestibule: ['Vestibule', 'The area between the labia minora that holds the urethral and vaginal openings and the gland openings.', 'It is the entryway to both your urinary and reproductive systems.', 'MSD Manual: Vulvar anatomy', 'https://www.merckmanuals.com/professional/multimedia/image/vulvar-anatomy'],
+      urethra: ['Urethral opening', 'Where urine leaves your body, just in front of the vaginal opening. The female urethra is only 3 to 4 cm long.', 'It lets you empty your bladder. Two sphincter muscles control the flow.', 'NCI SEER Training: Urethra', 'https://training.seer.cancer.gov/anatomy/urinary/components/urethra.html'],
+      vagina: ['Vaginal opening', 'The entrance to the vagina, a muscular canal about 7 to 10 cm long.', 'Menstrual blood leaves through it, and it is the birth canal. It also cleans itself with natural mucus.', 'Office on Women’s Health; open textbook', 'https://womenshealth.gov/a-z-topics/douching'],
+      bartholin: ['Bartholin glands', 'Two pea-sized glands on either side of the vaginal opening, slightly toward the back.', 'They make a mucus that helps lubricate the vagina and vulva.', 'StatPearls (NIH Bookshelf): Bartholin Gland', 'https://statpearls.com/point-of-care/36702'],
+      skene: ['Skene glands', 'Two small glands on either side of the urethral opening, also called paraurethral glands. They develop from the same tissue that becomes the prostate in males.', 'They support urinary and sexual health. Researchers believe they release fluid that moistens the urethral opening and may help protect against urinary tract infections. During arousal, the tissue around them swells with blood and they release fluid that reduces friction; they are also thought to be the source of female ejaculate.', 'Cleveland Clinic: Skene’s glands; Clin Anat 2021 (PubMed)', 'https://my.clevelandclinic.org/health/body/24089-skenes-gland'],
+      perineum: ['Perineum', 'The skin and tissue between the vaginal opening and the anus.', 'It helps strengthen and support the pelvic floor.', 'StatPearls (NIH Bookshelf): Perineal body', 'https://www.ncbi.nlm.nih.gov/books/NBK537345/'],
+      anusring: ['Skin around the anus', 'The skin surrounding the anal opening.', 'It is part of the area you keep clean by wiping front to back.', 'Northwestern Medicine: UTI prevention', 'https://nm.org/conditions-and-care-areas/urology/urinary-tract-infections/prevention'],
+      anus: ['Anus', 'The opening at the end of the digestive tract, behind the perineum.', 'It lets stool and gas leave your body. Its muscles keep it closed until you choose to go.', 'StatPearls (NIH Bookshelf): Anal Canal', 'https://www.statpearls.com/articlelibrary/viewarticle/26783/'],
+      buttock: ['Buttocks', 'Two rounded areas behind the anus, shaped mostly by the gluteus maximus, the largest of the three gluteal muscles. The anus sits in the groove between them.', 'This muscle extends and rotates the hip: it helps you stand up from sitting, climb stairs and run, and supports you while you sit. Spin the model or tap “Below” to see the perineum and anus from underneath.', 'StatPearls (NIH Bookshelf): Gluteus Maximus', 'https://www.ncbi.nlm.nih.gov/books/NBK538193/'],
+      clitbody: ['Clitoral body (shaft)', 'Inside the body, the clitoris continues from the glans as a body about 2.5 cm long that runs up and back, then bends at an angle.', 'Made of erectile tissue, it fills with blood and becomes firm during arousal. The dorsal nerve of the clitoris runs along it to the glans.', 'Longhurst et al. 2023 review; StatPearls: Pudendal nerve', 'https://www.fgmcri.org/media/uploads/Academic%20Papers/longhurst_general_2023.pdf'],
+      crura: ['Clitoral crura (legs)', 'Two legs of erectile tissue, about 5 cm long on average, that split off the clitoral body and run along the pubic bones. Together with the body they form a wishbone shape.', 'They anchor the clitoris to the pelvis and swell with blood during arousal.', 'Longhurst et al. 2023 review', 'https://www.fgmcri.org/media/uploads/Academic%20Papers/longhurst_general_2023.pdf'],
+      bulbs: ['Vestibular bulbs', 'Two bulbs of erectile tissue, about 5 cm long on average, lying under the skin on each side of the vaginal opening.', 'They fill with blood during arousal, making the vulva fuller and the vaginal opening more cushioned. Muscle contraction pushes their blood toward the clitoris.', 'Longhurst et al. 2023 review; StatPearls: Pudendal nerve', 'https://www.fgmcri.org/media/uploads/Academic%20Papers/longhurst_general_2023.pdf'],
+      analcanal: ['Anal canal and rectum', 'The anal canal runs up and back from the anus for about 2.5 to 4 cm and continues as the rectum, behind the vagina.', 'It stores and passes stool. Two rings of sphincter muscle keep it closed until you choose to go.', 'StatPearls (NIH Bookshelf): Perineal body', 'https://www.ncbi.nlm.nih.gov/books/NBK537345/'],
+      bulbosp: ['Bulbospongiosus muscle', 'A thin muscle that wraps around each vestibular bulb, from the perineal body forward to the clitoris.', 'It narrows the vaginal opening a little and, during arousal, squeezes blood from the bulbs toward the clitoris. It is supplied by the pudendal nerve.', 'StatPearls (NIH Bookshelf): Pudendal nerve', 'https://www.ncbi.nlm.nih.gov/books/NBK554736/'],
+      ischiocav: ['Ischiocavernosus muscle', 'A muscle lying over each clitoral crus, along the pubic bone.', 'It helps keep blood in the clitoris during arousal, keeping it firm.', 'StatPearls (NIH Bookshelf): Pudendal nerve', 'https://www.ncbi.nlm.nih.gov/books/NBK554736/'],
+      transverse: ['Superficial transverse perineal muscle', 'A thin muscle running sideways from the perineal body toward each sitting bone.', 'It steadies the perineal body, the central anchor of the pelvic floor.', 'StatPearls: Superficial perineal space', 'https://www.statpearls.com/articlelibrary/viewarticle/29692/'],
+      perbody: ['Perineal body (central tendon)', 'A wedge of fibrous and muscle tissue in the middle of the perineum, between the vaginal opening and the anus.', 'Many pelvic floor muscles attach here, so it is a key support point. It can stretch or tear during childbirth.', 'StatPearls (NIH Bookshelf): Perineal body', 'https://www.ncbi.nlm.nih.gov/books/NBK537345/'],
+      sphincter: ['External anal sphincter', 'A ring of muscle around the anal canal that you control on purpose.', 'It lets you hold in stool and gas until you are ready. It attaches to the perineal body in front.', 'StatPearls (NIH Bookshelf): Perineal body', 'https://www.ncbi.nlm.nih.gov/books/NBK537345/'],
+      levator: ['Levator ani (pelvic floor)', 'A broad, hammock-like sheet of muscle that forms most of the pelvic floor, slung around the urethra, vagina and rectum.', 'It holds up the bladder, uterus and bowel and helps control urine, stool and gas. These are the muscles you squeeze in Module 3.', 'StatPearls (NIH Bookshelf): Pelvic floor', 'https://www.ncbi.nlm.nih.gov/books/NBK482200/'],
+      artery: ['Internal pudendal artery and branches', 'The main artery of the vulva (red). It runs forward on each side and branches to the labia, the vestibular bulbs, the clitoris and the anus.', 'It brings oxygen-rich blood; extra blood flow through these branches causes the swelling and color change of arousal.', 'StatPearls: Superficial perineal space', 'https://www.statpearls.com/articlelibrary/viewarticle/29692/'],
+      vein: ['Pudendal veins', 'Veins (blue) that run beside the arteries.', 'They carry used blood back toward the heart.', 'StatPearls: Superficial perineal space', 'https://www.statpearls.com/articlelibrary/viewarticle/29692/'],
+      nerve: ['Pudendal nerve and branches', 'The main nerve of the vulva (yellow), arising from the sacral spinal cord (S2 to S4). It branches into the inferior rectal nerve, the perineal nerve and the dorsal nerve of the clitoris.', 'It carries sensation from the clitoris, labia, vestibule and lower vagina, and controls the pelvic floor and sphincter muscles. It can be stretched during childbirth.', 'StatPearls (NIH Bookshelf): Pudendal nerve', 'https://www.ncbi.nlm.nih.gov/books/NBK554736/'],
+      thigh: ['Inner thigh', 'The skin where the thighs meet the vulva, beside the groove at the outer edge of each outer labium.', 'Sweat and friction collect in this fold, so keeping it dry helps prevent irritation', 'StatPearls: Female External Genitalia', 'https://www.ncbi.nlm.nih.gov/books/NBK547703/']
+    };
+    const order = ['mons', 'majora', 'minora', 'hood', 'glans', 'vestibule', 'urethra', 'vagina', 'bartholin', 'skene', 'perineum', 'anus', 'anusring', 'buttock', 'clitbody', 'crura', 'bulbs', 'analcanal', 'perbody', 'bulbosp', 'ischiocav', 'transverse', 'sphincter', 'levator', 'artery', 'vein', 'nerve', 'thigh'];
+    const OP = {
+      urethra: ['Urethra', 'The front opening, just in front of the vaginal opening.', 'Carries urine from your bladder out of your body.', 'The female urethra is short, only 3 to 4 cm. An involuntary sphincter and a voluntary one (which you can strengthen) control the flow.', 'Wipe front to back and pee after sex to help keep bacteria away from the urethra.', 'NCI SEER Training; Northwestern Medicine', 'https://training.seer.cancer.gov/anatomy/urinary/components/urethra.html'],
+      vagina: ['Vagina', 'The middle opening, between the urethra and the anus.', 'The path for menstrual flow, sex and birth.', 'A muscular canal about 7 to 10 cm long. It cleans itself by making mucus, which washes away blood, semen and discharge.', 'Rinse the outside (vulva) with warm water. Never douche: it removes the bacteria that protect you.', 'Office on Women’s Health: Douching', 'https://womenshealth.gov/a-z-topics/douching'],
+      anus: ['Anus', 'The back opening, behind the perineum.', 'Lets stool and gas leave your body.', 'The anal canal is about 2.5 to 4 cm long. An involuntary internal sphincter and a voluntary external sphincter keep it closed. It can even tell solid, liquid and gas apart.', 'Wipe from front to back so bacteria from here do not reach the urethra or vagina.', 'StatPearls (NIH Bookshelf): Anal Canal', 'https://www.statpearls.com/articlelibrary/viewarticle/26783/']
+    };
+    const opId = s.op || 'urethra';
+    const opens = ['urethra', 'vagina', 'anus'].map((k, i) => ({ n: i + 1, label: OP[k][0], pick: () => set({ op: k, sel: k }), bg: k === opId ? '#3A0606' : '#FFFFFF', fg: k === opId ? '#FFFFFF' : '#3A0606' }));
+    const O = OP[opId];
+    const sel = tab === 'openings' ? opId : (s.sel && P[s.sel] ? s.sel : 'glans');
+    const I = P[sel] || P.glans;
+    const chips = order.map((id) => ({ name: P[id][0], pick: () => set({ sel: id }), bg: id === sel ? '#3A0606' : '#FFFFFF', fg: id === sel ? '#FFFFFF' : '#3A0606' }));
+    const TC = { light: '#F1C9B6', medium: '#D9A07F', tan: '#A8714F', deep: '#6B4330' };
+    const toneId = s.tone || 'medium';
+    const tones = Object.keys(TC).map((k) => ({ label: k + ' skin tone', color: TC[k], pick: () => set({ tone: k }), ring: k === toneId ? '3px solid #3A0606' : '2px solid #FFFFFF' }));
+    return {
+      tabs, isParts: tab === 'parts', isOpenings: tab === 'openings', isVariety: tab === 'variety',
+      selId: tab === 'variety' ? '' : sel, onPick: (id) => { if (P[id]) set({ sel: id, tab: tab === 'variety' ? 'parts' : tab, op: OP[id] ? id : s.op }); },
+      info: { name: I[0], what: I[1], why: I[2], src: I[3], url: I[4] }, chips,
+      opens, op: { name: O[0], where: O[1], does: O[2], how: O[3], care: O[4], src: O[5], url: O[6] },
+      toneId, tones, vh: 540
+    };
+  }
+}
+</script>
+</body>
+</html>

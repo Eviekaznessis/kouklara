@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 7: Cancers, all in one place</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 07 · Interactive 3D</p>
+<h1 style="margin:0 0 8px; font-size:44px">Cancers, all in one place</h1>
+<p style="margin:0 0 20px; font-size:17px; color:#3F3A3C; max-width:800px">This is knowledge, not a prediction. Knowing what is normal for you and the warning signs helps you act early, and when gynecologic cancers are found early, treatment is most effective.</p>
+<p role="note" style="margin:0 0 20px; font-size:14px; background:#DFE6F1; color:#3A0606; border-radius:14px; padding:10px 14px; max-width:820px">Content note: this module discusses cancer. Most women will never have these cancers; the goal is knowledge, not fear. Take breaks whenever you need to. <a href="Legal.dc.html">Disclaimers</a></p>
+<div role="tablist" aria-label="Choose a cancer" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px">
+<sc-for list="{{cancers}}" as="c" hint-placeholder-count="6">
+<button type="button" role="tab" onClick="{{c.pick}}" style="min-height:48px; padding:10px 20px; border-radius:999px; border:1.5px solid #3A0606; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{c.bg}}; color:{{c.fg}}">{{c.label}}</button>
+</sc-for>
+<button type="button" role="tab" onClick="{{goSymptoms}}" style="min-height:48px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{symBg}}; color:{{symFg}}">Symptom checker</button>
+<button type="button" role="tab" onClick="{{goHabits}}" style="min-height:48px; padding:10px 20px; border-radius:999px; border:1.5px solid #6B6A2A; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{habBg}}; color:{{habFg}}">Healthy habits for everyone</button>
+</div>
+
+<sc-if value="{{isCancer}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<div role="group" aria-label="Zoom" style="display:flex; gap:8px; flex-wrap:wrap">
+<button type="button" onClick="{{viewWhere}}" style="min-height:42px; padding:0 18px; border-radius:999px; border:1.5px solid #3A0606; font-family:inherit; font-size:14px; cursor:pointer; background:{{whereBg}}; color:{{whereFg}}">Where it starts (organ)</button>
+<button type="button" onClick="{{viewCells}}" style="min-height:42px; padding:0 18px; border-radius:999px; border:1.5px solid #3A0606; font-family:inherit; font-size:14px; cursor:pointer; background:{{cellsBg}}; color:{{cellsFg}}">How it develops, step by step</button>
+</div>
+<dc-import name="Viewer3D" scene="{{v.scene}}" tissue="{{v.tissue}}" stage="{{v.stage}}" xray="{{v.xray}}" day="{{v.day}}" tone="medium" selected="{{v.sel}}" on-pick="{{pickPart}}" height="{{vh}}" hint-size="100%,540px"></dc-import>
+<sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Steps" style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center">
+<sc-for list="{{stepDots}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" aria-label="Step {{d.n}}: {{d.label}}" title="{{d.label}}" style="width:40px; height:40px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; background:{{d.bg}}; color:{{d.fg}}">{{d.n}}</button></sc-for>
+</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:18px 20px; display:flex; flex-direction:column; gap:8px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">Step {{step.n}} of {{step.total}}</p>
+<h3 style="margin:0; font-size:24px">{{step.title}}</h3>
+<p style="margin:0; font-size:17px">{{step.body}}</p>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="{{step.url}}">{{step.src}}</a></p>
+<div style="display:flex; justify-content:space-between; gap:10px">
+<button type="button" onClick="{{prevStep}}" style="min-height:44px; padding:0 18px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; font-size:15px; cursor:pointer">Back</button>
+<button type="button" onClick="{{nextStep}}" style="min-height:44px; padding:0 22px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer">{{nextLabel}}</button>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<h2 style="margin:0; font-size:30px">{{c.name}}</h2>
+<p style="margin:0; font-size:17px">{{c.what}}</p>
+<p style="margin:0; font-size:16px"><strong>Warning signs:</strong> {{c.signs}}</p>
+<div style="background:{{c.scrBg}}; border-radius:14px; padding:12px 14px; font-size:15px"><strong>Screening:</strong> {{c.screen}}</div>
+<div style="background:#ECEBD3; border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:16px">Healthy habits that lower your risk</strong>
+<sc-for list="{{habits}}" as="h" hint-placeholder-count="3"><p style="margin:0; font-size:15px">✓ {{h.t}} <a href="{{h.url}}" style="font-size:12px">{{h.src}}</a></p></sc-for></div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Sources: <sc-for list="{{c.srcs}}" as="r" hint-placeholder-count="3"><a href="{{r.url}}" style="margin-right:10px">{{r.t}}</a></sc-for></p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSymptoms}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 480px; min-width:0; display:flex; flex-direction:column; gap:10px">
+<h2 style="margin:0 0 4px; font-size:28px">Tap a sign to see which cancers list it</h2>
+<sc-for list="{{syms}}" as="y" hint-placeholder-count="8">
+<button type="button" onClick="{{y.pick}}" style="text-align:left; min-height:48px; padding:10px 16px; border-radius:14px; border:1px solid #D3D7DD; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{y.bg}}; color:{{y.fg}}">{{y.label}}</button>
+</sc-for>
+</div>
+<div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-wrap:wrap; gap:10px">
+<sc-for list="{{matrix}}" as="m" hint-placeholder-count="5"><div style="flex:1 1 140px; min-height:80px; border-radius:18px; padding:14px; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Fraunces',Georgia,serif; font-size:19px; font-weight:600; background:{{m.bg}}; color:{{m.fg}}; transition:background 0.3s">{{m.label}}</div></sc-for>
+</div>
+<div style="background:#3A0606; color:#F6F5F1; border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:8px">
+<strong style="font-size:18px">The 2-week rule</strong>
+<span style="font-size:16px">If a sign that is not normal for you lasts two weeks or longer, see a doctor. Unusual vaginal bleeding? Talk to a doctor right away. These signs often have causes other than cancer, and only a doctor can tell.</span>
+<span style="font-size:13px; color:#E6E9EE">Source: <a href="https://www.cdc.gov/gynecologic-cancer/symptoms/index.html" style="color:#DFE6F1">CDC: Gynecologic cancer symptoms</a> · Breast signs: <a href="https://cancer.gov/types/breast/symptoms" style="color:#DFE6F1">NCI</a></span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHabits}}" hint-placeholder-val="{{ false }}">
+<div style="max-width:860px; display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:30px">Everyday habits that lower cancer risk</h2>
+<p style="margin:0; font-size:17px; color:#3F3A3C">No habit can guarantee you won’t get cancer, but NIH researchers say these choices work together to lower risk, and they help your overall health too.</p>
+<sc-for list="{{gen}}" as="g" hint-placeholder-count="7"><div style="background:#FFFFFF; border:1px solid #DAD8B4; border-radius:16px; padding:14px 18px; font-size:17px">✓ {{g.t}} <a href="{{g.url}}" style="font-size:13px">{{g.src}}</a></div></sc-for>
+<p style="margin:0; font-size:14px; color:#4F4A4C">Each cancer tab also lists habits specific to that cancer.</p>
+</div>
+</sc-if>
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:20px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:6px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> Always ask a qualified clinician about your own health. In an emergency, call 911. In emotional crisis, call or text 988.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH, NCI, CDC, FDA or any other source cited. 3D models are teaching models drawn to published average measurements; every body is different.</p>
+<p style="margin:0"><a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const ck = s.ck || 'cervical'; const mode = s.mode || 'cancer'; const zoom = s.zoom || 'where';
+    const CDC = { t: 'CDC: Symptoms', url: 'https://www.cdc.gov/gynecologic-cancer/symptoms/index.html' };
+    const CDCK = { t: 'CDC: Inside Knowledge', url: 'https://www.cdc.gov/cancer/gynecologic/knowledge/' };
+    const C = {
+      cervical: { name: 'Cervical cancer', what: 'Begins in the cervix, the lower part of the uterus. Persistent HPV infection causes almost all of it, slowly changing cells over years.', signs: 'Abnormal vaginal bleeding or discharge.', screen: 'Yes. HPV and Pap tests can find precancer early enough to remove it.', risk: 'Get the HPV vaccine if you are in the recommended age group, and keep up with screening.', scrBg: '#ECEBD3',
+        where: { scene: 'organs', sel: 'cervix', xray: false }, cells: { scene: 'cells', tissue: '' }, stages: [['healthy', 'Healthy'], ['cin1', 'CIN 1'], ['cin2', 'CIN 2'], ['cin3', 'CIN 3'], ['cancer', 'Invasive cancer']],
+        srcs: [CDC, CDCK, { t: 'NCI: HPV and Cancer', url: 'https://cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-and-cancer' }, { t: 'IARC: CIN', url: 'https://screening.iarc.fr/atlasviadetail.php?Index=22' }] },
+      breast: { name: 'Breast cancer', what: 'Most breast cancers form in the milk ducts. In DCIS, abnormal cells stay inside the duct lining. In invasive cancer, they spread outside the duct into nearby tissue.', signs: 'A lump in the breast or under the arm, thick or firm tissue, a change in size or shape, nipple discharge that is not milk, nipple changes, or skin that is red, scaly, swollen or dimpled.', screen: 'Yes. A mammogram every other year from age 40 to 74 for women at average risk.', risk: 'Know your normal, keep up with mammograms from 40, and share family history with your clinician.', scrBg: '#ECEBD3',
+        where: { scene: 'breast', sel: 'ducts', xray: false }, cells: { scene: 'duct', tissue: '' }, stages: [['healthy', 'Healthy'], ['dcis', 'DCIS (in the duct)'], ['cancer', 'Invasive']],
+        srcs: [{ t: 'NCI: What Is Breast Cancer?', url: 'https://www.cancer.gov/types/breast/what-is-breast-cancer' }, { t: 'NCI: DCIS', url: 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/44394' }, { t: 'NCI: Symptoms', url: 'https://cancer.gov/types/breast/symptoms' }, { t: 'USPSTF 2024', url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening1' }] },
+      ovarian: { name: 'Ovarian cancer', what: 'Research suggests many of the most common ovarian cancers may actually begin in the fallopian tubes, years before they reach the ovary. It is the leading cause of death from gynecologic cancer.', signs: 'Bloating, feeling full quickly or trouble eating, pelvic or abdominal pain, back pain, needing to urinate more often or urgently, constipation, or abnormal bleeding or discharge.', screen: 'No routine screening for women at average risk. Ultrasound and blood tests did not reduce deaths and caused many false alarms. Know the signs instead.', risk: 'Tell your clinician about family history of ovarian or breast cancer. Genetic counseling may be recommended.', scrBg: '#F0ECD8',
+        where: { scene: 'organs', sel: 'ovaries', xray: false }, cells: { scene: 'duct', tissue: 'tube' }, stages: [['healthy', 'Healthy tube lining'], ['dcis', 'Early lesion'], ['cancer', 'Cancer']],
+        srcs: [{ t: 'NCI: Fallopian tube origins', url: 'https://www.cancer.gov/news-events/cancer-currents-blog/2017/ovarian-cancer-fallopian-tube-origins' }, { t: 'USPSTF: Ovarian screening', url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/ovarian-cancer-screening' }, CDC] },
+      uterine: { name: 'Uterine (endometrial) cancer', what: 'The most common uterine cancer starts in the endometrium, the lining of the uterus. It is usually diagnosed at an early stage, often because of bleeding.', signs: 'Abnormal vaginal bleeding or discharge (including any bleeding after menopause), pelvic pain or pressure, painful urination or pain during sex.', screen: 'No routine screening test. Report abnormal bleeding right away, especially any bleeding after menopause.', risk: 'Know your normal cycle and never ignore bleeding after menopause.', scrBg: '#F0ECD8',
+        where: { scene: 'organs', sel: 'endo', xray: true }, cells: { scene: 'duct', tissue: 'gland' }, stages: [['healthy', 'Healthy lining'], ['dcis', 'Abnormal growth'], ['cancer', 'Cancer']],
+        srcs: [{ t: 'MedlinePlus: Endometrial cancer', url: 'https://medlineplus.gov/ency/article/000910.htm' }, { t: 'NCI: Endometrial symptoms', url: 'https://www.cancer.gov/types/uterine/endometrial/symptoms' }, CDC] },
+      vaginal: { name: 'Vaginal cancer', what: 'A rare cancer that begins in the vagina. HPV is the leading cause.', signs: 'Abnormal vaginal bleeding or discharge, and needing to urinate more often or urgently, or constipation.', screen: 'No separate screening test. Know the signs and keep up with gynecologic care.', risk: 'The HPV vaccine protects against the HPV types that cause it.', scrBg: '#F0ECD8',
+        where: { scene: 'vulva3d', sel: 'vagina', xray: false }, cells: { scene: 'cells', tissue: '' }, stages: [['healthy', 'Healthy'], ['cin1', 'Early change'], ['cin3', 'Precancer'], ['cancer', 'Cancer']],
+        srcs: [CDCK, CDC] },
+      vulvar: { name: 'Vulvar cancer', what: 'A cancer of the outer genitals, often on the labia. HPV is the leading cause.', signs: 'Itching, burning, pain or tenderness of the vulva, and changes in color or skin such as a rash, sores or warts.', screen: 'No separate screening test. Get to know your vulva, and check changes that last two weeks or more.', risk: 'The HPV vaccine helps, and the mirror exercise in Module 6 helps you know your normal.', scrBg: '#F0ECD8',
+        where: { scene: 'vulva3d', sel: 'majora', xray: false }, cells: { scene: 'cells', tissue: '' }, stages: [['healthy', 'Healthy'], ['cin1', 'Early change'], ['cin3', 'Precancer'], ['cancer', 'Cancer']],
+        srcs: [CDCK, CDC] }
+    };
+    const L = (t, url) => ({ t, url });
+    const S = {
+      iarcCin: L('IARC: CIN', 'https://screening.iarc.fr/atlasviadetail.php?Index=22'),
+      spCin: L('StatPearls (NIH): CIN', 'https://www.ncbi.nlm.nih.gov/books/NBK544371/'),
+      pmcCin: L('CIN outcomes review (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4072548/'),
+      hpv: L('NCI: HPV and Cancer', 'https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-and-cancer'),
+      cervRisk: L('NCI: Cervical cancer causes and prevention', 'https://cancer.gov/types/cervical/causes-risk-prevention'),
+      tz: L('Oxford HExI: CIN', 'https://hexi.ox.ac.uk/node/46467'),
+      brWhat: L('NCI: What Is Breast Cancer?', 'https://www.cancer.gov/types/breast/what-is-breast-cancer'),
+      iarcBr: L('IARC: Breast microscopic anatomy', 'https://screening.iarc.fr/atlasbreastdetail.php?Index=5'),
+      dcis: L('NCI Dictionary: DCIS', 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/44394'),
+      brRisk: L('MedlinePlus: Breast cancer risk', 'https://medlineplus.gov/ency/patientinstructions/000830.htm'),
+      brPrev: L('NCI: Breast cancer prevention', 'https://cancer.gov/types/breast/patient/breast-prevention-pdq'),
+      ovBlog: L('NCI: Fallopian tube origins', 'https://www.cancer.gov/news-events/cancer-currents-blog/2017/ovarian-cancer-fallopian-tube-origins'),
+      ovPdq: L('NCI PDQ: Ovarian cancer prevention', 'https://www.cancer.gov/types/ovarian/hp/ovarian-prevention-pdq'),
+      ovOrig: L('Ovarian carcinoma origins (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5843373'),
+      ovScr: L('USPSTF: Ovarian screening', 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/ovarian-cancer-screening'),
+      endoWhat: L('MedlinePlus: Endometrial cancer', 'https://medlineplus.gov/ency/article/000910.htm'),
+      cycle: L('StatPearls (NIH): Female reproduction', 'https://www.ncbi.nlm.nih.gov/books/NBK537132/'),
+      endoRisk: L('NCI: Endometrial cancer risks and prevention', 'https://www.cancer.gov/types/uterine/endometrial/causes-risks-prevention'),
+      endoHp: L('NCI PDQ: Endometrial prevention', 'https://www.cancer.gov/types/uterine/hp/endometrial-prevention-pdq'),
+      endoSym: L('NCI: Endometrial cancer symptoms', 'https://www.cancer.gov/types/uterine/endometrial/symptoms'),
+      vag: L('NCI: Vaginal cancer', 'https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq'),
+      cdcK: L('CDC: Inside Knowledge', 'https://www.cdc.gov/cancer/gynecologic/knowledge/'),
+      cdcS: L('CDC: Symptoms', 'https://www.cdc.gov/gynecologic-cancer/symptoms/index.html'),
+      vulSp: L('StatPearls (NIH): Vulvar cancer', 'https://www.ncbi.nlm.nih.gov/books/NBK567798/'),
+      vulPath: L('Vulvar cancer pathways (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/5518939'),
+      lsWatch: L('ISSVD: lichen sclerosus and dVIN (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7748053'),
+      nihNews: L('NIH News in Health: Lowering your cancer risk', 'https://newsinhealth.nih.gov/node/4296'),
+      nciPrev: L('NCI: Cancer prevention overview', 'https://www.cancer.gov/about-cancer/causes-prevention/patient-prevention-overview-pdq'),
+      uspstfBr: L('USPSTF: Breast cancer screening', 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening1')
+    };
+    const V = (scene, o) => Object.assign({ scene, tissue: '', stage: 'healthy', xray: false, sel: '', day: 14 }, o || {});
+    // Each step: [title, plain-language explanation, 3D view, source]
+    const STORY = {
+      cervical: [
+        ['Meet the cervix', 'The cervix is the lower “neck” of the uterus that opens into the vagina. Its outer surface is covered by flat, skin-like squamous cells, stacked in layers like bricks.', V('organs', { sel: 'cervix' }), S.iarcCin],
+        ['Where changes usually begin', 'This is the cervix as a clinician sees it during an exam: a small dome with an opening (the os). Abnormal cells most often develop in the transformation zone, a ring around the opening where two kinds of lining cells meet.', V('cervix', { sel: 'ecto' }), S.tz],
+        ['A healthy lining', 'New cells are made in the bottom (basal) layer. As they move up they mature and flatten, and the surface cells shed naturally. A Pap test collects some of these cells.', V('cells'), S.iarcCin],
+        ['HPV reaches the bottom layer', 'HPV is a very common virus passed through intimate skin-to-skin contact. Through tiny breaks in the lining, it can reach the basal cells.', V('cells', { stage: 'wound', sel: 'virus' }), S.hpv],
+        ['The virus gets inside', 'HPV enters the basal cells and uses them to copy itself. This causes no symptoms, so you would not know it is there.', V('cells', { stage: 'infected', sel: 'virus' }), S.hpv],
+        ['Usually, your body clears it', 'Most HPV infections are short-term: the immune system clears them, and they do not cause cancer.', V('cells', { stage: 'cleared', sel: 'immune' }), S.cervRisk],
+        ['CIN 1: mild change', 'If a high-risk HPV infection lasts for years, cells can start growing abnormally. In CIN 1, abnormal cells fill only the lower third of the lining. About 60% of CIN 1 returns to normal within a year, so it is often monitored.', V('cells', { stage: 'cin1' }), S.spCin],
+        ['CIN 2: moderate change', 'Abnormal cells fill the lower two-thirds of the lining. About 40% returns to normal, but because CIN 2 can progress, doctors often recommend removing the abnormal area.', V('cells', { stage: 'cin2' }), S.pmcCin],
+        ['CIN 3: severe precancer', 'Abnormal cells fill more than two-thirds of the lining, up to its full thickness, but still stay above the basement membrane. It is treated (for example with a LEEP) before it can invade.', V('cells', { stage: 'cin3', sel: 'membrane' }), S.iarcCin],
+        ['Invasive cervical cancer', 'Abnormal cells break through the basement membrane into the tissue beneath. Screening aims to find and treat CIN years before this.', V('cells', { stage: 'cancer', sel: 'invasive' }), S.iarcCin]
+      ],
+      breast: [
+        ['Meet the breast', 'Inside the breast, milk glands (lobules) connect to the nipple through thin tubes called ducts, surrounded by fat and connective tissue.', V('breast', { sel: 'lobules' }), S.brWhat],
+        ['Where it begins', 'Most breast cancers begin in the luminal cells that line the ducts and lobules. They sit inside an outer layer of myoepithelial cells, on a thin boundary called the basement membrane.', V('lobule', { sel: 'luminal' }), S.iarcBr],
+        ['A healthy duct', 'Seen up close, a healthy duct has one orderly layer of lining cells around an open center, held in by its wall.', V('duct'), S.iarcBr],
+        ['DCIS: abnormal cells stay inside', 'Gene changes build up over time and let cells multiply out of control. In DCIS, the abnormal cells fill the duct but stay inside its wall. A few of these gene changes are inherited (such as BRCA1 and BRCA2, about 5% to 10% of breast cancers); most happen during life.', V('duct', { stage: 'dcis', sel: 'dcis' }), S.brRisk],
+        ['Invasive breast cancer', 'The cells break through the duct wall into the fat and tissue around it. Cancer that has spread outside the duct is called invasive.', V('duct', { stage: 'cancer', sel: 'invasive' }), S.brWhat],
+        ['How it can spread', 'From the breast, cancer cells can travel through lymph vessels to the lymph nodes toward the armpit. That is why doctors check these nodes.', V('breast', { sel: 'nodes' }), S.brWhat]
+      ],
+      ovarian: [
+        ['Meet the ovaries and tubes', 'Each ovary sits beside the uterus, right next to the fringed open end of a fallopian tube.', V('organs', { sel: 'tubes' }), S.ovBlog],
+        ['Where the most common type may begin', 'High-grade serous carcinoma is the most common and deadliest type of ovarian cancer. Research suggests many of these cancers start in the lining of the fallopian tube, in its secretory cells, not in the ovary itself.', V('duct', { tissue: 'tube' }), S.ovOrig],
+        ['STIC: an early patch', 'Abnormal secretory cells form a small patch inside the tube lining called serous tubal intraepithelial carcinoma (STIC). It has not yet invaded.', V('duct', { tissue: 'tube', stage: 'dcis', sel: 'dcis' }), S.ovPdq],
+        ['Cancer forms and sheds', 'The cells become invasive, and cancer cells can shed from the open end of the tube onto the nearby ovary.', V('duct', { tissue: 'tube', stage: 'cancer', sel: 'invasive' }), S.ovBlog],
+        ['It grows on the ovary', 'Cells that land on the ovary can grow there. These tumors are still usually called ovarian cancers.', V('ovary', { sel: 'surface' }), S.ovPdq],
+        ['Why knowing the signs matters', 'There is no screening test proven to help women at average risk. Notice signs like bloating or feeling full quickly, and see a doctor if they last 2 weeks or more.', V('organs', { sel: 'ovaries', xray: true }), S.ovScr]
+      ],
+      uterine: [
+        ['Meet the endometrium', 'The endometrium is the lining inside the uterus. The most common uterine cancer, endometrial cancer, starts here.', V('organs', { sel: 'endo', xray: true }), S.endoWhat],
+        ['A monthly cycle of growth', 'Each cycle, estrogen makes the lining grow. After ovulation, progesterone matures it, and if no pregnancy occurs, the lining sheds as your period.', V('cycle', { sel: 'endo', day: 20 }), S.cycle],
+        ['When estrogen is unbalanced', 'The lining is full of tiny glands. Estrogen without enough progesterone keeps them growing. Risks include obesity or adult weight gain, estrogen-only hormone therapy, and early periods or late menopause.', V('duct', { tissue: 'gland' }), S.endoHp],
+        ['Endometrial hyperplasia', 'The lining becomes abnormally thick, with crowded glands. It is not cancer, but in some cases it can lead to endometrial cancer.', V('duct', { tissue: 'gland', stage: 'dcis', sel: 'dcis' }), S.endoRisk],
+        ['Endometrial cancer', 'Abnormal gland cells grow out of control and invade the deeper wall of the uterus. Abnormal bleeding, especially any bleeding after menopause, is the most common sign.', V('duct', { tissue: 'gland', stage: 'cancer', sel: 'invasive' }), S.endoSym]
+      ],
+      vaginal: [
+        ['Meet the vagina', 'The vaginal opening leads into the vagina, a muscular canal about 7 to 10 cm long.', V('vulva3d', { sel: 'vagina' }), S.vag],
+        ['Inside the body', 'Most vaginal cancers are squamous cell cancers, which start in the thin, flat cells lining the vagina.', V('organs', { sel: 'vagina' }), S.vag],
+        ['A healthy lining', 'Like the cervix, the vagina is lined by layers of squamous cells that mature from the bottom up.', V('cells'), S.vag],
+        ['HPV infection', 'HPV is the leading cause of vaginal cancer. A long-lasting high-risk infection can change the lining cells.', V('cells', { stage: 'infected', sel: 'virus' }), S.cdcK],
+        ['VaIN: precancer', 'Vaginal intraepithelial neoplasia (VaIN) means abnormal cells inside the lining that have not yet crossed the basement membrane.', V('cells', { stage: 'cin3', sel: 'membrane' }), S.vag],
+        ['Vaginal cancer', 'The abnormal cells invade the deeper tissue of the vaginal wall.', V('cells', { stage: 'cancer', sel: 'invasive' }), S.vag]
+      ],
+      vulvar: [
+        ['Meet the vulva', 'Vulvar cancer most often forms on the labia. About 90% are squamous cell carcinomas, which start in the flat skin cells.', V('vulva3d', { sel: 'majora' }), S.vulSp],
+        ['A healthy lining', 'Vulvar skin is made of stacked squamous cells that mature from the bottom up, like the skin elsewhere on your body.', V('cells'), S.vulSp],
+        ['Path 1: HPV', 'One path is driven by a long-lasting high-risk HPV infection in the skin cells.', V('cells', { stage: 'infected', sel: 'virus' }), S.vulPath],
+        ['Path 1: HSIL (usual VIN)', 'HPV-driven precancer: abnormal cells fill the skin layers but stay above the basement membrane.', V('cells', { stage: 'cin3', sel: 'membrane' }), S.vulPath],
+        ['Path 2: lichen sclerosus', 'The other path does not involve HPV and mostly affects women after menopause. It often begins in lichen sclerosus, a long-lasting skin condition, and leads to differentiated VIN. Regular checks of lichen sclerosus help catch this early.', V('vulva3d', { sel: 'minora' }), S.lsWatch],
+        ['Vulvar cancer', 'Either path can end in invasive squamous cell carcinoma, which grows into deeper tissue. Itching, pain or skin changes lasting 2 weeks or more deserve a check.', V('cells', { stage: 'cancer', sel: 'invasive' }), S.cdcS]
+      ]
+    };
+    // Healthy habits backed by NIH / NCI (and USPSTF for screening).
+    const H = (t, src) => ({ t, src: src.t, url: src.url });
+    const HAB = {
+      cervical: [H('Get the HPV vaccine if you are in the recommended age group.', S.cervRisk), H('Keep up with HPV and Pap screening.', S.cervRisk), H('Avoid smoking and secondhand smoke, which raise the chance that HPV leads to cancer.', S.cervRisk), H('Using barrier protection lowers risk.', L('NCI PDQ: Cervical prevention', 'https://www.cancer.gov/types/cervical/hp/cervical-prevention-pdq'))],
+      breast: [H('Limit alcohol, or avoid it.', S.brPrev), H('Keep a healthy weight and be physically active.', S.brPrev), H('If you have a baby, breastfeeding for at least several months lowers risk.', S.brPrev), H('Know your family history, and get a mammogram every other year from 40 to 74.', S.uspstfBr)],
+      ovarian: [H('Tell your clinician about family history of ovarian or breast cancer; genetic counseling may help.', S.ovPdq), H('Birth control pills and tubal ligation are linked with lower risk; talk with your clinician about what fits you.', S.ovPdq), H('Learn the symptoms, since there is no routine screening test.', S.ovScr)],
+      uterine: [H('Keep a healthy weight and stay physically active.', S.endoRisk), H('If you have a uterus, ask about the risks before using estrogen-only hormone therapy.', S.endoHp), H('Report any bleeding after menopause right away.', S.endoSym)],
+      vaginal: [H('Get the HPV vaccine if you are in the recommended age group.', S.cdcK), H('Do not smoke.', S.nihNews), H('Keep up with gynecologic checkups.', S.cdcK)],
+      vulvar: [H('Get the HPV vaccine if you are in the recommended age group.', S.cdcK), H('If you have lichen sclerosus, get it treated and checked regularly.', S.lsWatch), H('Know your normal: the Module 6 mirror exercise helps you notice changes.', S.cdcS)]
+    };
+    const GEN = [H('Do not use tobacco. It is the leading cause of cancer in the U.S.', S.nihNews), H('Keep a healthy weight.', S.nihNews), H('Get regular physical activity.', S.nihNews), H('Limit alcohol.', S.nihNews), H('Eat a nutritious diet.', S.nihNews), H('Protect against cancer-causing infections like HPV with vaccination.', S.nciPrev), H('Keep up with recommended screenings.', S.nciPrev)];
+    const LBL = { cervical: 'Cervical', breast: 'Breast', ovarian: 'Ovarian', uterine: 'Uterine', vaginal: 'Vaginal', vulvar: 'Vulvar' };
+    const cancers = Object.keys(C).map((k) => ({ label: LBL[k], pick: () => set({ ck: k, mode: 'cancer', si: 0, vsel: null }), bg: mode === 'cancer' && k === ck ? '#3A0606' : '#FFFFFF', fg: mode === 'cancer' && k === ck ? '#FFFFFF' : '#3A0606' }));
+    const c = C[ck];
+    const stId = s.st && c.stages.some((x) => x[0] === s.st) ? s.st : c.stages[c.stages.length - 1][0];
+    const stageChips = c.stages.map(([id, label]) => ({ label, pick: () => set({ st: id }), bg: id === stId ? '#77272B' : '#FFFFFF', fg: id === stId ? '#FFFFFF' : '#77272B' }));
+    const ST = { healthy: 'Healthy cells in an orderly layer.', cin1: 'Abnormal cells (magenta) appear in the lowest layer. Many early changes go back to normal on their own.', cin3: 'Abnormal cells fill most of the lining but have not crossed the boundary below. This is precancer, not cancer, and it can be treated.', cancer: 'Cancer cells break through the boundary into the tissue beneath. Screening and early checks aim to catch changes well before this.', dcis: 'Abnormal cells fill the inside but stay within the wall. They have not spread outside it.' };
+    const CIN = {
+      healthy: 'Healthy cervix lining: cells mature in an orderly way from the bottom layer to the surface. CIN means “cervical intraepithelial neoplasia”: abnormal cells inside the lining that have not crossed the basement membrane. It is graded 1 to 3 by how much of the lining’s thickness they fill.',
+      cin1: 'CIN 1 (mild, low-grade): abnormal cells fill only the lower third of the lining. About 60% of CIN 1 goes back to normal on its own within a year, so it is often monitored rather than treated.',
+      cin2: 'CIN 2 (moderate, high-grade): abnormal cells fill the lower two-thirds of the lining. About 40% goes back to normal, but because it can progress, doctors often recommend removing the abnormal area.',
+      cin3: 'CIN 3 (severe, high-grade): abnormal cells fill more than two-thirds of the lining, up to its full thickness, but still stay above the basement membrane. This is the most advanced precancer, and it is treated (for example with a LEEP) to remove the cells before they can invade.',
+      cancer: 'Invasive cancer: abnormal cells break through the basement membrane into the tissue beneath. Regular HPV and Pap screening aims to find and treat CIN years before this stage.'
+    };
+    const steps = STORY[ck]; const si = Math.min(s.si || 0, steps.length - 1); const stp = steps[si];
+    const v0 = zoom === 'story' ? stp[2] : V(c.where.scene, { xray: c.where.xray, sel: c.where.sel }); const v = Object.assign({}, v0, s.vsel ? { sel: s.vsel } : {});
+    const stepDots = steps.map((x, i) => ({ n: i + 1, label: x[0], pick: () => set({ si: i, vsel: null }), bg: i === si ? '#77272B' : (i < si ? '#DFE6F1' : '#FFFFFF'), fg: i === si ? '#FFFFFF' : '#3A0606' }));
+    const SYM = [
+      ['Abnormal vaginal bleeding or discharge', ['cervical', 'ovarian', 'uterine', 'vaginal']],
+      ['Feeling full too quickly or trouble eating', ['ovarian']],
+      ['Bloating', ['ovarian']],
+      ['Abdominal or back pain', ['ovarian']],
+      ['Pelvic pain or pressure', ['ovarian', 'uterine']],
+      ['Needing to pee more often or urgently, or constipation', ['ovarian', 'vaginal']],
+      ['Vulvar itching, burning, pain or tenderness', ['vulvar']],
+      ['Vulvar color or skin changes: rash, sores, warts', ['vulvar']],
+      ['A breast lump, nipple or skin change', ['breast']]
+    ];
+    const yi = s.yi || 0; const hit = SYM[yi][1];
+    const syms = SYM.map((y, i) => ({ label: y[0], pick: () => set({ yi: i }), bg: i === yi ? '#3A0606' : '#FFFFFF', fg: i === yi ? '#FFFFFF' : '#3A0606' }));
+    const matrix = Object.keys(LBL).map((k) => ({ label: LBL[k], bg: hit.indexOf(k) >= 0 ? '#77272B' : '#DFE6F1', fg: hit.indexOf(k) >= 0 ? '#FFFFFF' : '#4F4A4C' }));
+    return {
+      cancers, isCancer: mode === 'cancer', isSymptoms: mode === 'symptoms', goSymptoms: () => set({ mode: 'symptoms' }),
+      symBg: mode === 'symptoms' ? '#77272B' : '#FFFFFF', symFg: mode === 'symptoms' ? '#FFFFFF' : '#77272B',
+      c, v, vh: 500, noop: () => {}, pickPart: (id) => set({ vsel: id }), isStory: zoom === 'story', stepDots, step: { n: si + 1, total: steps.length, title: stp[0], body: stp[1], src: stp[3].t, url: stp[3].url }, prevStep: () => set({ si: Math.max(0, si - 1), vsel: null }), nextStep: () => set({ si: si < steps.length - 1 ? si + 1 : 0, vsel: null }), nextLabel: si < steps.length - 1 ? 'Next step' : 'Start over', habits: HAB[ck], gen: GEN, isHabits: mode === 'habits', goHabits: () => set({ mode: 'habits' }), habBg: mode === 'habits' ? '#6B6A2A' : '#FFFFFF', habFg: mode === 'habits' ? '#FFFFFF' : '#6B6A2A', stageChips, stageText: (ck === 'cervical' ? CIN[stId] : ST[stId]) || '', isCervCells: ck === 'cervical' && zoom === 'cells',
+      viewWhere: () => set({ zoom: 'where', vsel: null }), viewCells: () => set({ zoom: 'story', vsel: null }),
+      whereBg: zoom === 'where' ? '#3A0606' : '#FFFFFF', whereFg: zoom === 'where' ? '#FFFFFF' : '#3A0606', cellsBg: zoom === 'story' ? '#3A0606' : '#FFFFFF', cellsFg: zoom === 'story' ? '#FFFFFF' : '#3A0606',
+      syms, matrix
+    };
+  }
+}
+</script>
+</body>
+</html>

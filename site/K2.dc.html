@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 2: Your inside</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 02 · Interactive 3D</p>
+<h1 style="margin:0 0 8px; font-size:44px">Your inside</h1>
+<p style="margin:0 0 24px; font-size:17px; color:#3F3A3C; max-width:780px">Go from the whole organ down to the cells. Spin, zoom and tap to learn what each part is and why you need it.</p>
+<div role="tablist" aria-label="Zoom level" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" onClick="{{t.pick}}" style="min-height:46px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{t.bg}}; color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<dc-import name="Viewer3D" scene="{{scene}}" tissue="{{tissue}}" stage="healthy" xray="{{xray}}" layout="{{layout}}" selected="{{selId}}" on-pick="{{onPick}}" height="{{vh}}" hint-size="100%,580px"></dc-import>
+<sc-if value="{{isOrgans}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap"><button type="button" onClick="{{toggleLayout}}" aria-pressed="{{inBody}}" style="min-height:46px; padding:0 22px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; color:#3A0606; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer">{{layoutLabel}}</button><button type="button" onClick="{{toggleXray}}" style="min-height:46px; padding:0 22px; border-radius:999px; border:0; background:#3A0606; color:#FFFFFF; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer">{{xrayLabel}}</button></div>
+</sc-if>
+</div>
+<div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">{{level}}</p>
+<h2 style="margin:0; font-size:30px">{{info.name}}</h2>
+<p style="margin:0; font-size:17px"><strong>What it is:</strong> {{info.what}}</p>
+<p style="margin:0; font-size:17px"><strong>Why you need it:</strong> {{info.why}}</p>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Source: <a href="{{info.url}}">{{info.src}}</a></p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.pick}}" style="min-height:38px; padding:4px 12px; border-radius:999px; border:1px solid #D3D7DD; font-family:inherit; font-size:13px; cursor:pointer; background:{{c.bg}}; color:{{c.fg}}">{{c.name}}</button>
+</sc-for>
+</div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">{{layoutNote}} Sizes from <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/">StatPearls (NIH)</a>; your own sizes and position may differ.</p>
+</div>
+</div>
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:20px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:6px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> Always ask a qualified clinician about your own health. In an emergency, call 911. In emotional crisis, call or text 988.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH, NCI, CDC, FDA or any other source cited. 3D models are teaching models drawn to published average measurements; every body is different.</p>
+<p style="margin:0"><a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const tab = s.tab || 'organs';
+    const tabs = [['organs', 'Whole organs (3D)'], ['cells', 'Zoom: cervix lining cells'], ['tube', 'Zoom: fallopian tube lining'], ['ovary', 'Zoom: inside an ovary']].map(([id, label]) => ({ label, pick: () => set({ tab: id, sel: null }), bg: tab === id ? '#77272B' : '#FFFFFF', fg: tab === id ? '#FFFFFF' : '#77272B' }));
+    const SB = 'https://www.ncbi.nlm.nih.gov/books/';
+    const PB = 'https://louis.pressbooks.pub/medicalterminology/chapter/female-reproductive-anatomy-physiology/';
+    const D = {
+      organs: { level: 'Organ level', order: ['uterus', 'cervix', 'vagina', 'tubes', 'ovaries', 'lig', 'endo', 'canal', 'bladder', 'rectum', 'pubis', 'uterineart', 'ovarianart', 'vaginalart', 'veins', 'roundlig', 'susplig'], parts: {
+        bladder: ['Bladder', 'A stretchy, muscular sac that stores urine, sitting just in front of the uterus and behind the pubic bone.', 'It holds urine until you choose to empty it. When it fills, it lifts and pushes the tipped-forward uterus back a little.', 'NCI SEER Training: Urinary bladder', 'https://training.seer.cancer.gov/anatomy/urinary/components/bladder.html'],
+        rectum: ['Rectum', 'The last part of the large intestine, lying behind the vagina and uterus and ending at the anal canal.', 'It stores stool until a bowel movement. The thin wall between the rectum and the vagina is why constipation can cause pelvic pressure.', 'NCI SEER Training: Colon and rectum', 'https://training.seer.cancer.gov/colorectal/anatomy/'],
+        pubis: ['Pubic bone', 'The front of the pelvis, where the two hip bones meet in the middle (the pubic symphysis), just under the mons.', 'It protects the bladder and anchors muscles and ligaments of the pelvic floor and abdomen.', 'NCI SEER Training: Appendicular skeleton', 'https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html'],
+        uterineart: ['Uterine artery', 'The main artery of the uterus. It reaches the side of the uterus at the level of the cervix, then winds upward along its side.', 'It brings oxygen-rich blood to the uterus, and its winding shape lets it stretch during pregnancy. It also sends branches to the cervix, vagina, tubes and ovary.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        ovarianart: ['Ovarian artery', 'An artery that comes straight from the aorta, high in the abdomen, and travels down to each ovary.', 'It supplies the ovary and joins the uterine artery near the tube, so the ovary gets blood from two directions.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        vaginalart: ['Vaginal artery', 'Arteries running down the sides of the vagina.', 'They supply the vaginal wall, which becomes engorged with blood during arousal.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        veins: ['Uterine and ovarian veins', 'Veins (blue) that run alongside the arteries.', 'They carry used blood away from the uterus and ovaries back toward the heart.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        roundlig: ['Round ligament', 'A cord running from each top corner of the uterus forward to the groin.', 'It helps hold the uterus tipped forward. In pregnancy it stretches, which can cause sharp “round ligament pain.”', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        susplig: ['Suspensory ligament of the ovary', 'A fold of tissue running from the ovary up to the side wall of the pelvis.', 'It carries the ovarian artery, vein and nerves to the ovary.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        uterus: ['Uterus', 'A pear-shaped, muscular organ behind the bladder and in front of the rectum, on average about 8 cm long, 5 cm wide and 4 cm thick. In about half of women it tips forward over the bladder (anteverted and anteflexed), as shown here.', 'Its lining builds up and sheds each month, and it is where a pregnancy grows. Its muscle layer contracts during childbirth.', 'StatPearls (NIH Bookshelf): Uterus', SB + 'NBK470297/'],
+        cervix: ['Cervix', 'The lower “neck” of the uterus, opening into the vagina at the external os.', 'It lets menstrual blood out and, during labor, opens to let a baby through. Screening tests check its cells.', 'StatPearls: Physiology, Uterus', 'https://www.statpearls.com/sp/al/13/36572/'],
+        vagina: ['Vagina', 'A muscular canal 7 to 10 cm long that angles up and back, linking the cervix to the outside.', 'It is the path for menstrual flow, sex and birth, and it keeps itself clean.', 'Medical Terminology (open textbook); Office on Women’s Health', PB],
+        tubes: ['Fallopian tubes', 'Two tubes, each about 10 cm long, running from the top corners of the uterus out to each ovary. Each has four parts: the part inside the uterine wall, the narrow isthmus, the wide ampulla, and the funnel-shaped infundibulum with finger-like fimbriae.', 'The fimbriae sweep the released egg into the tube. Fertilization usually happens in the ampulla, and the egg then travels to the uterine lining.', 'StatPearls: Female Internal Genitals; open A&P textbook (BYU-Idaho)', 'https://statpearls.com/point-of-care/32330'],
+        ovaries: ['Ovaries', 'Two oval glands, one on each side of the uterus. A typical adult ovary is about 3.5 cm long, 2 cm wide and 1 cm thick.', 'They hold your lifetime supply of eggs, release one each cycle (ovulation) and make the hormones estrogen and progesterone. Open “Zoom: inside an ovary” to see how.', 'StatPearls (NIH Bookshelf): Anatomy, Ovary', 'https://pubmed.ncbi.nlm.nih.gov/31424771/'],
+        lig: ['Ovarian ligament', 'A band joining each ovary to the uterus.', 'It helps hold the ovary in place. The uterus is held mainly by the pelvic floor, helped by ligaments.', 'StatPearls (NIH Bookshelf)', SB + 'NBK557575/'],
+        rete: ['Rete ovarii', 'A small network of tubules at the ovary’s hilum, the spot where blood vessels and nerves enter. It sits partly inside the ovary and partly just outside it. Early editions of Gray’s Anatomy drew it, but it later disappeared from most textbooks and was often dismissed as a leftover with no job.', 'Research in mice shows it has three parts that last into adult life, its cells are ciliated and secrete proteins that flow toward the ovary, and it is surrounded by blood vessels, immune cells and nerves, suggesting it helps the ovary develop and stay healthy. Humans have it too: it can rarely form cysts or tumors, and its role in people is still being studied.', 'Anbarci et al., eLife 2025 (doi:10.7554/eLife.96662) · Jha et al., Clin Case Rep 2022 (doi:10.1002/ccr3.6623)', 'https://pubmed.ncbi.nlm.nih.gov/40105200/'],
+        endo: ['Endometrium (lining)', 'The inner lining of the uterus: a thin base layer and a thicker functional layer.', 'Each cycle, estrogen and then progesterone thicken it so a fertilized egg can implant. If no pregnancy occurs, hormone levels fall and the thickened layer sheds as your menstrual period.', 'StatPearls (NIH Bookshelf)', SB + 'NBK562313/'],
+        canal: ['Cervical canal', 'The narrow passage through the cervix, from the internal os to the external os.', 'It connects the uterus to the vagina so menstrual blood can leave.', 'StatPearls: Physiology, Uterus', 'https://www.statpearls.com/sp/al/13/36572/']
+      } },
+      cells: { level: 'Cell level · cervix lining', order: ['layer0', 'layer1', 'layer2', 'layer3', 'membrane', 'stroma'], parts: {
+        layer0: ['Basal cells', 'The bottom layer of the lining, sitting on the basement membrane.', 'These cells divide to make all the new cells of the lining.', 'PMC: HPV life cycle figure', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6279876/figure/F3'],
+        layer1: ['Middle-layer cells', 'Daughter cells moving upward as they mature.', 'They build the thickness that protects the tissue underneath.', 'PMC: HPV life cycle figure', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6279876/figure/F3'],
+        layer2: ['Upper-layer cells', 'Flatter, more mature cells near the surface.', 'They form a tough barrier facing the vagina.', 'PMC: HPV life cycle figure', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6279876/figure/F3'],
+        layer3: ['Surface cells', 'The flattest cells, which naturally slough off.', 'Shedding keeps the lining renewed. A screening test collects cells like these.', 'PMC: HPV life cycle figure', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6279876/figure/F3'],
+        membrane: ['Basement membrane', 'A thin boundary under the lining.', 'It separates the lining from the tissue below. Precancer stays above it, and cancer is defined by crossing it.', 'IARC: Cervical intraepithelial neoplasia', 'https://screening.iarc.fr/atlasviadetail.php?Index=22'],
+        stroma: ['Supporting tissue (stroma)', 'The tissue under the basement membrane, with blood vessels.', 'It supports and nourishes the lining above.', 'IARC: Cervical intraepithelial neoplasia', 'https://screening.iarc.fr/atlasviadetail.php?Index=22']
+      } },
+      ovary: { level: 'Tissue level · inside an ovary (to scale, egg enlarged)', order: ['surface', 'primordial', 'growing', 'mature', 'egg', 'cl', 'medulla', 'vessels', 'lig'], parts: {
+        surface: ['Surface layer and capsule', 'A thin layer of surface cells over a tough collagen capsule called the tunica albuginea.', 'It protects the ovary. At ovulation, the mature follicle breaks through it to release the egg.', 'NCI SEER Training: Ovaries', 'https://training.seer.cancer.gov/anatomy/reproductive/female/ovaries.html'],
+        primordial: ['Primordial follicles (resting eggs)', 'Tiny follicles in the outer zone (cortex): each is an immature egg wrapped in one layer of flat support cells. A girl is born with 1 to 2 million; about 400,000 to 500,000 remain at puberty.', 'They are your lifetime egg supply. After puberty, some start growing each month, and a follicle takes about a year to mature.', 'StatPearls (NIH Bookshelf): Folliculogenesis', SB + 'NBK532300/'],
+        growing: ['Growing follicles', 'Follicles whose support (granulosa) cells are multiplying; later a fluid-filled space forms inside.', 'Follicle-stimulating hormone (FSH) drives their growth. Usually only one is selected to ovulate; the others break down.', 'StatPearls (NIH Bookshelf): Folliculogenesis', SB + 'NBK532300/'],
+        mature: ['Mature (dominant) follicle', 'The follicle selected this cycle, with a large fluid-filled cavity (antrum). Also called a Graafian follicle.', 'A surge of luteinizing hormone (LH) makes it rupture and release its egg. This is ovulation.', 'StatPearls (NIH Bookshelf): Physiology, Ovulation', SB + 'NBK441996/'],
+        egg: ['Egg (oocyte)', 'The female reproductive cell, held inside its follicle. It is drawn larger than life here so you can see it.', 'After ovulation it is carried into the fallopian tube, where it can be fertilized by sperm.', 'StatPearls (NIH Bookshelf): Physiology, Ovulation', SB + 'NBK441996/'],
+        cl: ['Corpus luteum', 'A temporary gland that forms from the emptied follicle after ovulation.', 'It mainly makes progesterone, plus some estrogen and inhibin A. If no pregnancy occurs, it breaks down.', 'StatPearls (NIH Bookshelf): Physiology, Corpus Luteum', SB + 'NBK539704/'],
+        medulla: ['Medulla (center)', 'The inner zone of loose connective tissue.', 'It carries the blood vessels, lymph vessels and nerves that supply the ovary.', 'NCI SEER Training: Ovaries', 'https://training.seer.cancer.gov/anatomy/reproductive/female/ovaries.html'],
+        vessels: ['Ovarian blood vessels', 'An artery (red) and vein (blue) entering through the medulla.', 'They supply oxygen and nutrients and carry the hormones the ovary makes into your bloodstream.', 'NCI SEER Training: Ovaries', 'https://training.seer.cancer.gov/anatomy/reproductive/female/ovaries.html'],
+        rete: ['Rete ovarii', 'A small network of tubules at the ovary’s hilum, the spot where blood vessels and nerves enter. It sits partly inside the ovary and partly just outside it. Early editions of Gray’s Anatomy drew it, but it later disappeared from most textbooks and was often dismissed as a leftover with no job.', 'Research in mice shows it has three parts that last into adult life, its cells are ciliated and secrete proteins that flow toward the ovary, and it is surrounded by blood vessels, immune cells and nerves, suggesting it helps the ovary develop and stay healthy. Humans have it too: it can rarely form cysts or tumors, and its role in people is still being studied.', 'Anbarci et al., eLife 2025 (doi:10.7554/eLife.96662) · Jha et al., Clin Case Rep 2022 (doi:10.1002/ccr3.6623)', 'https://pubmed.ncbi.nlm.nih.gov/40105200/'],
+        lig: ['Ovarian ligament', 'A band joining each ovary to the uterus.', 'It anchors the ovary next to the uterus.', 'StatPearls (NIH Bookshelf): Physiology, Ovulation', SB + 'NBK441996/']
+      } },
+      tube: { level: 'Cell level · fallopian tube', order: ['lining', 'wall', 'tissue'], parts: {
+        lining: ['Tube lining cells', 'The inside of the fallopian tube is lined by a single layer of column-shaped cells, many with tiny hair-like cilia.', 'The lining helps move the egg along the tube toward the uterus.', 'StatPearls (NIH Bookshelf): Female reproduction', SB + 'NBK537132/'],
+        wall: ['Tube wall', 'The wall of the tube around the lining.', 'It keeps the passage open between ovary and uterus.', 'StatPearls (NIH Bookshelf): Uterus anatomy', SB + 'NBK470297/'],
+        tissue: ['Surrounding tissue', 'Shown faintly for orientation.', 'It supports the tube.', 'StatPearls (NIH Bookshelf)', SB + 'NBK470297/']
+      } }
+    };
+    const d = D[tab]; const xray = !!s.xray;
+    const lay = s.layout || 'textbook'; const order = d.order.filter((id) => tab !== 'organs' || ((xray || (id !== 'endo' && id !== 'canal')) && (lay === 'body' || ['bladder', 'rectum', 'pubis'].indexOf(id) < 0)));
+    const sel = s.sel && d.parts[s.sel] ? s.sel : order[0]; const I = d.parts[sel];
+    const chips = order.map((id) => ({ name: d.parts[id][0], pick: () => set({ sel: id }), bg: id === sel ? '#3A0606' : '#FFFFFF', fg: id === sel ? '#FFFFFF' : '#3A0606' }));
+    return {
+      layout: s.layout || 'textbook', inBody: (s.layout || 'textbook') === 'body', toggleLayout: () => set({ layout: (s.layout || 'textbook') === 'body' ? 'textbook' : 'body' }), layoutLabel: (s.layout || 'textbook') === 'body' ? 'Back to the standing front view' : 'Optional: see how it often tips in the body', layoutNote: (s.layout || 'textbook') === 'body' ? 'How it really sits (side view, front of the body on the left): in about half of women the uterus tips forward over the bladder (anteverted and anteflexed); in others it is straight or tilts back, which is also normal. The pubic bone, bladder and rectum are shown for orientation; the near-side tube and ovary are see-through.' : 'Front view, standing up: every organ drawn to scale in centimetres and spread out so you can see and tap each one, the way anatomy books show the whole system. Real position varies from person to person.',
+      tabs, isOrgans: tab === 'organs', scene: tab === 'organs' ? 'organs' : (tab === 'cells' ? 'cells' : (tab === 'ovary' ? 'ovary' : 'duct')), tissue: tab === 'tube' ? 'tube' : '',
+      xray, xrayLabel: xray ? 'Turn off X-ray view' : 'X-ray view: see the lining and canal', toggleXray: () => set({ xray: !xray, sel: !xray ? 'endo' : 'uterus' }),
+      selId: sel, onPick: (id) => { if (d.parts[id]) set({ sel: id }); }, level: d.level, info: { name: I[0], what: I[1], why: I[2], src: I[3], url: I[4] }, chips, vh: 540
+    };
+  }
+}
+</script>
+</body>
+</html>

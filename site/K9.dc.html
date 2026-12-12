@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 9: Pregnancy, inside and out</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #7F95B8;outline-offset:2px}
+@keyframes k9pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}.pop{animation:k9pop .3s ease-out}
+@media (prefers-reduced-motion: reduce){.pop{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1"><div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center"><a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a><a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a></div></header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 09</p>
+<h1 style="margin:0 0 8px; font-size:44px">Pregnancy: inside and out</h1>
+<p style="margin:0 0 14px; font-size:17px; color:#3F3A3C; max-width:860px">How pregnancy begins, what happens to the baby and to your body week by week, the checkups that keep you both safe, the complications to know, the warning signs that mean “go now,” and where to find care, in cities and rural areas.</p>
+<div style="background:#4E0000; color:#FFFFFF; border-radius:18px; padding:14px 18px; margin-bottom:22px; font-size:15px"><strong>More than 80% of pregnancy-related deaths in the U.S. are preventable.</strong> Knowing the warning signs and getting care quickly saves lives, during pregnancy and for a full year after. <a href="https://www.cdc.gov/maternal-mortality/preventing-pregnancy-related-deaths" style="color:#DFE6F1">CDC</a></div>
+<div role="tablist" aria-label="Lessons" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height:46px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{t.bg}}; color:{{t.fg}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<section style="display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start">
+<div style="flex:1 1 460px; min-width:0; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:12px">
+<svg viewBox="0 0 300 260" style="width:100%; height:auto; display:block" role="img" aria-label="Step {{stN}}: {{stTitle}}">
+<path d="M160 60 Q212 44 264 60 Q278 118 238 168 L186 168 Q146 118 160 60 Z" fill="#E7B7BF"></path>
+<path d="M176 72 Q212 62 248 72 L222 152 L202 152 Z" fill="#F6E1E4" stroke="#E07C8E" stroke-width="{{lining}}" stroke-linejoin="round"></path>
+<path d="M160 66 C130 48 96 50 74 96" stroke="#E7A3B0" stroke-width="12" fill="none" stroke-linecap="round"></path>
+<ellipse cx="62" cy="122" rx="26" ry="16" fill="#F1C9A8"></ellipse>
+<rect x="196" y="166" width="32" height="24" rx="8" fill="#B4455A"></rect><path d="M198 190 L226 190 L232 250 L192 250 Z" fill="#F0B4BF"></path>
+<g opacity="{{sperm}}"><path d="M150 58 q-10 -4 -18 2" stroke="#3A0606" stroke-width="1.5" fill="none"></path><circle cx="150" cy="58" r="2.5" fill="#3A0606"></circle><path d="M140 50 q-10 -4 -18 2" stroke="#3A0606" stroke-width="1.5" fill="none"></path><circle cx="140" cy="50" r="2.5" fill="#3A0606"></circle></g>
+<ellipse cx="212" cy="108" rx="16" ry="9" fill="#9E973D" opacity="{{placOp}}"></ellipse>
+<g style="transform:translate({{eggX}}px,{{eggY}}px); transition:transform .8s ease-in-out"><circle cx="0" cy="0" r="{{eggR}}" fill="#FFF7EA" stroke="#9E973D" stroke-width="2.5"></circle><circle cx="1" cy="-1" r="2" fill="#E7C9A0"></circle></g>
+<text x="40" y="152" font-family="DM Sans" font-size="11" fill="#3A0606">ovary</text><text x="86" y="44" font-family="DM Sans" font-size="11" fill="#3A0606">fallopian tube</text><text x="236" y="52" font-family="DM Sans" font-size="11" fill="#3A0606">uterus</text>
+</svg>
+<p style="margin:4px 8px 6px; font-size:12px; color:#4F4A4C">Diagram not to scale: the egg is drawn huge. A real egg is about 0.1 mm wide.</p>
+</div>
+<div style="flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<div role="tablist" aria-label="Steps" style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{steps}}" as="x" hint-placeholder-count="5"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="min-height:40px; padding:0 12px; border-radius:999px; border:1.5px solid #3A0606; background:{{x.bg}}; color:{{x.fg}}; font-family:inherit; font-size:14px; cursor:pointer">{{x.n}}. {{x.label}}</button></sc-for></div>
+<h2 class="pop" style="margin:0; font-size:30px">{{stTitle}}</h2>
+<p class="pop" style="margin:0; font-size:17px">{{stText}}</p>
+<div style="display:flex; gap:10px"><button type="button" onClick="{{stPrev}}" style="min-height:48px; padding:0 18px; border-radius:999px; border:1.5px solid #3A0606; background:#FFFFFF; font-family:inherit; cursor:pointer">← Back</button><button type="button" onClick="{{stNext}}" style="min-height:48px; padding:0 22px; border-radius:999px; border:0; background:#77272B; color:#FFFFFF; font-family:inherit; font-weight:700; cursor:pointer">Next →</button></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Source: <a href="{{stUrl}}">{{stSrc}}</a></p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isWeeks}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center"><button type="button" onClick="{{wkMinus}}" aria-label="One week earlier" style="min-height:48px; min-width:52px; border-radius:14px; border:1.5px solid #3A0606; background:#FFFFFF; font-size:20px; cursor:pointer">−</button><label for="wk" style="font-family:'Fraunces',Georgia,serif; font-size:30px; min-width:130px">Week {{wk}}</label><input id="wk" type="range" min="1" max="40" value="{{wk}}" onInput="{{wkInput}}" style="flex:1 1 300px; accent-color:#77272B; height:32px"><button type="button" onClick="{{wkPlus}}" aria-label="One week later" style="min-height:48px; min-width:52px; border-radius:14px; border:1.5px solid #3A0606; background:#FFFFFF; font-size:20px; cursor:pointer">+</button></div>
+<div style="display:flex; gap:6px"><sc-for list="{{triBars}}" as="b" hint-placeholder-count="3"><div style="flex:1; text-align:center; border-radius:10px; padding:6px; font-size:13px; font-weight:700; background:{{b.bg}}; color:{{b.fg}}">{{b.label}} trimester</div></sc-for></div>
+<div style="display:flex; flex-wrap:wrap; gap:24px; align-items:stretch">
+<div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:8px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; overflow:hidden"><dc-import name="Viewer3D" scene="preg" week="{{wk}}" selected="{{pSel}}" on-pick="{{pPick}}" height="520" hint-size="100%,520px"></dc-import></div>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><div style="flex:1 1 200px; background:#DFE6F1; border-radius:14px; padding:10px 14px; font-size:14px"><strong>{{mLabel}}</strong><br>{{mValue}}</div><div style="flex:1 1 200px; background:#ECEBD3; border-radius:14px; padding:10px 14px; font-size:14px"><strong>{{pName}}</strong><br>{{pInfo}}</div></div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Side view at average proportions; drag to turn, tap a part. Sizes follow published growth data but every pregnancy differs. Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/27821614/">Papageorghiou et al., BMJ 2016 (doi:10.1136/bmj.i5662)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1182090/">Robinson &amp; Fleming, Br J Obstet Gynaecol 1975 (doi:10.1111/j.1471-0528.1975.tb00710.x)</a></p>
+</div>
+<div class="pop" style="flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<p style="margin:0; font-size:14px; font-weight:700; color:#77272B">{{wTri}}</p>
+<h2 style="margin:0; font-size:30px">{{wTitle}}</h2>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px 18px"><strong>👶 Baby</strong><p style="margin:4px 0 0; font-size:16px">{{wBaby}}</p></div>
+<div style="background:#DFE6F1; border-radius:20px; padding:14px 18px"><strong>🤰 You</strong><p style="margin:4px 0 0; font-size:16px">{{wMom}}</p></div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Weeks are counted from the first day of your last period, so you’re “2 weeks pregnant” before conception. A typical pregnancy is about 40 weeks.</p>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Sources: <a href="https://medlineplus.gov/ency/article/002398.htm">MedlinePlus (NIH): Fetal development</a> · <a href="https://www.womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy">Office on Women’s Health: Stages of pregnancy</a></p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCare}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:30px">Checkups and tests</h2>
+<p style="margin:0; font-size:16px; max-width:820px">Prenatal care catches problems early. If you can’t afford care or don’t have insurance, Medicaid covers pregnancy, and community health centers charge on a sliding fee (see Find care).</p>
+<div style="display:flex; flex-direction:column; gap:10px; border-left:4px solid #D3D7DD; padding-left:18px"><sc-for list="{{care}}" as="c" hint-placeholder-count="7"><div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px; padding:14px 18px"><strong style="font-size:17px">{{c.t}}</strong><p style="margin:4px 0; font-size:15px">{{c.d}}</p><span style="font-size:12px; color:#4F4A4C">Source: <a href="{{c.url}}">{{c.src}}</a></span></div></sc-for></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isComp}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:14px">
+<h2 style="margin:0; font-size:30px">Complications to know</h2>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{cxs}}" as="x" hint-placeholder-count="7"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid #3A0606; background:{{x.bg}}; color:{{x.fg}}; font-family:inherit; font-size:15px; cursor:pointer">{{x.label}}</button></sc-for></div>
+<div class="pop" style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<h3 style="margin:0; font-size:26px">{{cTitle}}</h3>
+<p style="margin:0; font-size:16px">{{cWhat}}</p>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<div style="flex:1 1 240px; background:#DFE6F1; border-radius:16px; padding:12px 14px"><strong>How common</strong><p style="margin:4px 0 0; font-size:15px">{{cHow}}</p></div>
+<div style="flex:1 1 240px; background:#F3E1E1; border-radius:16px; padding:12px 14px"><strong>Signs</strong><p style="margin:4px 0 0; font-size:15px">{{cSigns}}</p></div>
+<div style="flex:1 1 240px; background:#ECEBD3; border-radius:16px; padding:12px 14px"><strong>What to do</strong><p style="margin:4px 0 0; font-size:15px">{{cDo}}</p></div>
+</div>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Sources: <sc-for list="{{cSrc}}" as="r" hint-placeholder-count="2"><a href="{{r.u}}" style="margin-right:10px">{{r.t}}</a></sc-for></p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isSigns}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:14px">
+<h2 style="margin:0; font-size:30px">Urgent maternal warning signs</h2>
+<p style="margin:0; font-size:16px; max-width:820px">During pregnancy and for a year after birth. Tap any you’re having right now. Nothing is saved.</p>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{wsList}}" as="w" hint-placeholder-count="15"><button type="button" onClick="{{w.tog}}" aria-pressed="{{w.on}}" style="flex:1 1 260px; min-height:52px; text-align:left; padding:8px 14px; border-radius:14px; border:1.5px solid #77272B; background:{{w.bg}}; color:{{w.fg}}; font-family:inherit; font-size:15px; cursor:pointer">{{w.mark}} {{w.t}}</button></sc-for></div>
+<sc-if value="{{wsAlert}}" hint-placeholder-val="{{ false }}"><div class="pop" role="alert" style="background:#4E0000; color:#FFFFFF; border-radius:20px; padding:18px 20px; display:flex; flex-direction:column; gap:6px"><strong style="font-size:22px">Get medical care right now.</strong><span style="font-size:16px">Call 911 or go to the nearest emergency room. Tell them: <strong>“I am pregnant”</strong> or <strong>“I was pregnant within the last year.”</strong></span><button type="button" onClick="{{wsReset}}" style="align-self:flex-start; min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid #FFFFFF; background:transparent; color:#FFFFFF; font-family:inherit; cursor:pointer">Clear</button></div></sc-if>
+<sc-if value="{{wsNone}}" hint-placeholder-val="{{ true }}"><div style="background:#ECEBD3; border-radius:18px; padding:14px 18px; font-size:15px">If something doesn’t feel right, even if it’s not on this list, call your clinician. You know your body best.</div></sc-if>
+<p style="margin:0; font-size:12px; color:#4F4A4C">Source: <a href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html">CDC Hear Her: Urgent maternal warning signs</a> (list developed by the Alliance for Innovation on Maternal Health)</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isFind}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:16px">
+<h2 style="margin:0; font-size:30px">Find care, city or rural</h2>
+<div style="display:flex; flex-wrap:wrap; gap:12px"><sc-for list="{{find}}" as="f" hint-placeholder-count="4"><div style="flex:1 1 260px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:16px"><strong style="font-size:18px">{{f.t}}</strong><p style="margin:4px 0; font-size:14px; color:#4F4A4C">{{f.w}}</p><p style="margin:0; font-size:15px">{{f.d}}</p></div></sc-for></div>
+<div style="background:#3A0606; color:#F6F5F1; border-radius:22px; padding:20px; display:flex; flex-direction:column; gap:8px">
+<strong style="font-size:20px">If you live in a rural area</strong>
+<p style="margin:0; font-size:15px">About 1 in 3 U.S. counties (34.6%) are maternity care deserts, with no birthing hospital or obstetric clinician. About 2.4 million women of reproductive age live in them and travel about three times farther to give birth.</p>
+<p style="margin:0; font-size:15px">Make a plan early: find your nearest hospital with labor and delivery, know the drive time in bad weather, save the number for its triage line, and ask about telehealth visits.</p>
+<p style="margin:0; font-size:12px; color:#DFE6F1">Source: <a href="https://www.marchofdimes.org/about/news/march-dimes-report-reveals-persistent-gaps-maternity-care-access" style="color:#DFE6F1">March of Dimes, Nowhere to Go (2026)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33289170/" style="color:#DFE6F1">Sullivan et al., J Rural Health 2021 (doi:10.1111/jrh.12546)</a></p>
+</div>
+<h3 style="margin:6px 0 0; font-size:22px">Search for care near you</h3>
+<p style="margin:0; font-size:14px; color:#4F4A4C">These official locators search live, up-to-date listings for every U.S. state and territory, including rural clinics.</p>
+<div style="display:flex; flex-wrap:wrap; gap:12px"><sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.u}}" style="flex:1 1 280px; text-decoration:none; color:#3A0606; background:#FFFFFF; border:1.5px solid #77272B; border-radius:18px; padding:14px 16px"><strong>{{l.t}} →</strong><br><span style="font-size:14px">{{l.d}}</span></a></sc-for></div>
+</section>
+</sc-if>
+
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:16px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:4px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> For questions about your pregnancy, talk with your clinician. In an emergency, call 911.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by the CDC, NIH, HRSA, March of Dimes, KFF or any other source cited. <a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o); const tab = s.tab || 'start';
+    const TABS = [['start', 'How pregnancy starts'], ['weeks', 'Week by week'], ['care', 'Checkups and tests'], ['comp', 'Complications'], ['signs', 'Warning signs'], ['find', 'Find care']];
+    // ---- how it starts
+    const ST = [
+      ['Ovulation', 'An ovary releases an egg into the fallopian tube. The egg can be fertilized for about a day.', 'ovary', 'MedlinePlus: Fetal development', 'https://medlineplus.gov/ency/article/002398.htm'],
+      ['Fertilization', 'If sperm meets the egg in the fallopian tube, they join into one cell (a zygote). This is usually during week 3 counted from the last period.', 'tube', 'MedlinePlus: Fetal development', 'https://medlineplus.gov/ency/article/002398.htm'],
+      ['The trip to the uterus', 'The zygote divides again and again as the tube carries it toward the uterus, becoming a ball of cells called a blastocyst.', 'travel', 'MedlinePlus: Fetal development', 'https://medlineplus.gov/ency/article/002398.htm'],
+      ['Implantation', 'The blastocyst burrows into the uterus lining. In a study of daily urine samples, most successful pregnancies implanted 8 to 10 days after ovulation, and later implantation was linked to more early losses.', 'implant', 'Wilcox et al., N Engl J Med 1999 (doi:10.1056/NEJM199906103402304)', 'https://pubmed.ncbi.nlm.nih.gov/10362823/'],
+      ['hCG and the placenta', 'Cells that will become the placenta make hCG, the hormone a pregnancy test detects. The placenta grows to pass oxygen and food from the mother’s blood to the baby and carry waste away.', 'placenta', 'MedlinePlus: Fetal development', 'https://medlineplus.gov/ency/article/002398.htm']
+    ];
+    const si = Math.min(s.si || 0, ST.length - 1); const S0 = ST[si];
+    // egg position along the path for the diagram
+    const PATH = { ovary: [70, 120], tube: [120, 70], travel: [175, 78], implant: [212, 112], placenta: [212, 112] };
+    const pos = PATH[S0[2]];
+    // ---- weeks
+    const WK = [
+      [2, 'Weeks 1–2', 'Your period starts. You aren’t pregnant yet: pregnancy is dated from the first day of your last period, so an egg is released near the end of week 2.', 'Normal period, then ovulation.', 1],
+      [3, 'Week 3', 'Conception happens in the fallopian tube, forming a zygote that becomes a blastocyst.', 'No signs yet for most people.', 1],
+      [4, 'Week 4', 'The blastocyst implants in the uterine wall.', 'A missed period may be the first sign. A home test can turn positive.', 1],
+      [5, 'Week 5', 'The embryonic period begins. The brain, spinal cord, heart and gut start forming.', 'Tender breasts, tiredness, needing to pee more, nausea can start.', 1],
+      [7, 'Weeks 6–7', 'Arm and leg buds appear. Eyes and ears begin to form. The heartbeat is regular.', 'Nausea (“morning sickness”) can happen any time of day.', 1],
+      [8, 'Week 8', 'Limbs lengthen, hands and feet form, and the lungs begin to form.', 'Tiredness and mood changes are common as hormones rise.', 1],
+      [10, 'Weeks 9–10', 'Toes are visible and eyelids begin to close. At the end of week 10 the embryo is called a fetus.', 'Clothes may feel tighter around the waist.', 1],
+      [14, 'Weeks 11–14', 'Nails and genitals appear, the baby can make a fist, and tooth buds form. The head is about half the baby’s size.', 'Nausea often eases as the first trimester ends.', 1],
+      [18, 'Weeks 15–18', 'The skin is nearly see-through, fine hair (lanugo) grows, and the baby starts moving.', 'Energy often returns in the second trimester.', 2],
+      [21, 'Weeks 19–21', 'The baby can hear and swallow.', 'You may feel the first flutters of movement (“quickening”).', 2],
+      [22, 'Week 22', 'Lanugo covers the body, eyebrows and lashes appear, and the heartbeat can be heard with a stethoscope.', 'Your belly is clearly growing. Backaches and leg cramps can start.', 2],
+      [25, 'Weeks 23–25', 'Bone marrow starts making blood cells and the baby begins storing fat.', 'Glucose screening for gestational diabetes is usually at 24–28 weeks.', 2],
+      [26, 'Week 26', 'The eyes are fully developed, fingerprints form, and air sacs form in the lungs. The baby may startle at loud noises.', 'You may feel kicks and hiccups.', 2],
+      [30, 'Weeks 27–30', 'The brain grows quickly, the eyelids open and close, and the lungs make surfactant.', 'Third trimester: shortness of breath, heartburn and swelling of feet are common.', 3],
+      [34, 'Weeks 31–34', 'The baby gains weight quickly, practices breathing, and stores iron, calcium and phosphorus.', 'Practice contractions (“false labor”) may come and go.', 3],
+      [37, 'Weeks 35–37', 'The baby weighs about 5½ pounds (2.5 kg). The heart, blood vessels, muscles and bones are complete.', 'Visits are frequent now, and you’ll be tested for Group B strep before labor.', 3],
+      [40, 'Weeks 38–40', 'Lanugo is mostly gone and nails may reach past the fingertips. Birth can happen any day.', 'Watch for regular contractions, your water breaking, or bleeding.', 3]
+    ];
+    const wk = Math.max(1, Math.min(40, s.wk || 12)); const W0 = WK.find((w) => wk <= w[0]) || WK[WK.length - 1];
+    const tri = W0[4]; const grow = Math.min(1, Math.max(0, (wk - 10) / 30));
+    // ---- checkups
+    const CARE = [
+      ['First visit (around 8–12 weeks)', 'Health history, your due date, and blood tests, including screening for infections such as hepatitis B.', 'CDC: Prenatal screening for infections', 'https://www.cdc.gov/hepatitis-b/hcp/perinatal-provider-overview/screening-and-referral.html'],
+      ['Visits through pregnancy', 'Visits get more frequent as pregnancy goes on. They check your blood pressure and the baby’s growth, and they’re your time to ask anything.', 'ACOG: Prenatal care', 'https://www.acog.org/womens-health/faqs/having-a-baby'],
+      ['Mid-pregnancy ultrasound', 'A detailed scan of the baby’s body and organs, and where the placenta sits.', 'ACOG: Ultrasound exams', 'https://www.acog.org/womens-health/faqs/ultrasound-exams'],
+      ['Glucose test (24–28 weeks)', 'Screens for gestational diabetes, the most common medical complication of pregnancy. Diet, activity and sometimes insulin treat it, and treatment improves outcomes for mother and baby.', 'McIntyre et al., Nat Rev Dis Primers 2019 (doi:10.1038/s41572-019-0098-8)', 'https://pubmed.ncbi.nlm.nih.gov/31296866/'],
+      ['Group B strep test (late pregnancy)', 'All pregnant women should be screened for GBS bacteria. If the test is positive, antibiotics during labor protect the baby.', 'CDC: Group B strep', 'https://www.cdc.gov/group-b-strep/about/index.html'],
+      ['Vaccines', 'Recommended vaccines before or during pregnancy protect both you and your baby. Ask which ones are recommended for you now.', 'CDC: Vaccines during pregnancy', 'https://www.cdc.gov/vaccines-pregnancy/'],
+      ['After birth (postpartum care)', 'Check-ins in the weeks after birth cover healing, blood pressure, mood, feeding and birth control. Many problems can show up up to a year later.', 'CDC: Hear Her', 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html']
+    ];
+    // ---- complications
+    const CX = [
+      ['ectopic', 'Ectopic pregnancy', 'A fertilized egg implants outside the uterus, about 90% of the time in a fallopian tube. It can’t continue, and a rupture can cause dangerous internal bleeding.', 'About 1–2 in 100 pregnancies.', 'Pain on one side of the lower belly, vaginal bleeding or spotting, dizziness or fainting, shoulder-tip pain.', 'It’s an emergency if you have severe pain or fainting. Found early, it can be treated with medicine (methotrexate) or surgery.', [['Farquhar, Lancet 2005 (doi:10.1016/S0140-6736(05)67103-6)', 'https://pubmed.ncbi.nlm.nih.gov/16099295/'], ['MSD Manual: Ectopic pregnancy', 'https://www.msdmanuals.com/home/women-s-health-issues/complications-of-pregnancy/ectopic-pregnancy']]],
+      ['miscarriage', 'Miscarriage', 'The loss of a pregnancy before the baby could survive outside the uterus. Most early losses are not caused by anything the person did.', 'About 15 in 100 recognized pregnancies (pooled risk 15.3%).', 'Vaginal bleeding, cramping, passing tissue, pregnancy symptoms fading.', 'Call your clinician. Get care now for heavy bleeding (soaking 2 pads an hour for 2 hours), fever or severe pain. Grief is real: anxiety and depression can follow, and support helps.', [['Quenby et al., Lancet 2021 (doi:10.1016/S0140-6736(21)00682-6)', 'https://pubmed.ncbi.nlm.nih.gov/33915094/']]],
+      ['abruption', 'Placental abruption', 'The placenta pulls away from the uterus wall before birth, cutting off oxygen to the baby and causing bleeding.', 'About 1 in 100 pregnancies. Risks include high blood pressure, preeclampsia, smoking, cocaine use, trauma and a past abruption.', 'Vaginal bleeding in the second half of pregnancy, belly or back pain, a hard or tender uterus, contractions that don’t stop.', 'Emergency: go to labor and delivery or call 911.', [['Oyelese & Ananth, Obstet Gynecol 2006 (doi:10.1097/01.AOG.0000239439.04364.9a)', 'https://pubmed.ncbi.nlm.nih.gov/17012465/']]],
+      ['preeclampsia', 'Preeclampsia', 'A blood-pressure disorder that starts in the placenta and can injure the kidneys, liver, brain and the baby’s growth. It can also start after birth.', 'A major cause of maternal and baby illness and death worldwide.', 'Headache that won’t go away, vision changes, swelling of the face or hands, pain under the ribs, trouble breathing.', 'Low-dose aspirin can lower the risk of preterm preeclampsia for people at higher risk: ask your clinician. Warning signs need same-day care.', [['Chappell et al., Lancet 2021 (doi:10.1016/S0140-6736(20)32335-7)', 'https://pubmed.ncbi.nlm.nih.gov/34051884/']]],
+      ['gdm', 'Gestational diabetes', 'High blood sugar that develops in pregnancy and usually goes away after birth.', 'The most common medical complication of pregnancy.', 'Usually no symptoms, which is why everyone is screened at 24–28 weeks.', 'Diet, activity and sometimes insulin. It raises the long-term risk of type 2 diabetes, so keep up checkups after birth.', [['McIntyre et al., Nat Rev Dis Primers 2019 (doi:10.1038/s41572-019-0098-8)', 'https://pubmed.ncbi.nlm.nih.gov/31296866/']]],
+      ['ppd', 'Postpartum depression', 'Depression during pregnancy or after birth: more than the short-lived “baby blues.”', 'Common, and very treatable.', 'Sadness, emptiness or anxiety most days for 2 weeks or more, trouble bonding, thoughts of harming yourself or the baby.', 'Talk to your clinician. Call or text the National Maternal Mental Health Hotline at 1-833-TLC-MAMA (1-833-852-6262), any time. In crisis, call or text 988.', [['Stewart & Vigod, N Engl J Med 2016 (doi:10.1056/NEJMcp1607649)', 'https://pubmed.ncbi.nlm.nih.gov/27959754/'], ['HRSA: Maternal Mental Health Hotline', 'https://mchb.hrsa.gov/national-maternal-mental-health-hotline']]],
+      ['abortion', 'Abortion (including when medically necessary)', 'Ending a pregnancy with medication or a procedure. It is also part of treating some emergencies, such as an ectopic pregnancy, an incomplete miscarriage, or a serious threat to the mother’s life or health.', 'Medication abortion uses mifepristone and misoprostol, or misoprostol alone. In a review of over 15,000 patients using misoprostol alone in the first trimester, at most 0.2% were hospitalized or needed a transfusion.', 'After any pregnancy loss or abortion, get care for soaking 2 pads an hour for 2 hours, fever over 100.4 °F, or severe pain.', 'Laws differ by state and change often. As of August 2026, KFF reported abortion banned in 13 states, with others setting gestational limits. Check your state’s current law, and talk with a clinician about your options.', [['Raymond et al., Contraception 2023 (doi:10.1016/j.contraception.2023.110132)', 'https://pubmed.ncbi.nlm.nih.gov/37517447/'], ['KFF: Abortion in the U.S. dashboard', 'https://www.kff.org/womens-health-policy/issue-brief/abortion-in-the-u-s-dashboard/']]]
+    ];
+    const cx = s.cx || 'ectopic'; const C0 = CX.find((c) => c[0] === cx) || CX[0];
+    // ---- warning signs (CDC Hear Her / AIM)
+    const WS = ['Headache that won’t go away or gets worse', 'Dizziness or fainting', 'Thoughts of harming yourself or your baby', 'Changes in your vision', 'Fever of 100.4 °F or higher', 'Extreme swelling of hands or face', 'Trouble breathing', 'Chest pain or fast-beating heart', 'Severe belly pain that won’t go away', 'Severe nausea and throwing up', 'Baby’s movements stopping or slowing', 'Vaginal bleeding or fluid leaking during pregnancy', 'Heavy bleeding or bad-smelling discharge after pregnancy', 'Swelling, redness or pain in a leg', 'Overwhelming tiredness'];
+    const wsOn = s.ws || {}; const nWs = Object.keys(wsOn).filter((k) => wsOn[k]).length;
+    // ---- find care
+    const FIND = [
+      ['🚨 Right now', 'Any urgent warning sign, heavy bleeding, severe pain, or labor before 37 weeks', 'Call 911 or go to the nearest emergency room or hospital labor and delivery unit. Say “I’m pregnant” or “I was pregnant in the last year.”'],
+      ['📞 Today', 'New symptoms, bleeding, less movement from the baby, or you’re just not sure', 'Call your clinician’s office or after-hours line. Most labor and delivery units also take triage calls.'],
+      ['🗓️ Routine care', 'Prenatal visits, tests, vaccines, postpartum checkups', 'An OB-GYN, family doctor or certified nurse-midwife. Community health centers serve everyone on a sliding fee, including rural areas.'],
+      ['💬 Support', 'Feeling low, anxious or overwhelmed', 'National Maternal Mental Health Hotline: call or text 1-833-TLC-MAMA (1-833-852-6262), 24/7, English and Spanish. In crisis, 988.']
+    ];
+    const LINKS = [
+      ['Find a health center (HRSA)', 'Federally funded clinics in cities and rural areas; sliding-fee costs.', 'https://findahealthcenter.hrsa.gov/'],
+      ['Find an OB-GYN (ACOG)', 'Search for ob-gyns near you.', 'https://www.acog.org/womens-health/find-an-ob-gyn'],
+      ['Maternity care deserts map (March of Dimes)', 'See whether your county has a birthing hospital or obstetric clinician.', 'https://www.marchofdimes.org/mcdr'],
+      ['Medicaid and CHIP (HealthCare.gov)', 'Pregnancy coverage; many states cover a full year after birth.', 'https://www.healthcare.gov/medicaid-chip/'],
+      ['WIC (USDA)', 'Food, breastfeeding support and referrals during pregnancy and after.', 'https://www.fns.usda.gov/wic'],
+      ['Healthy Start (HRSA)', 'Support before, during and after pregnancy for families and babies up to 18 months, in communities with high infant death rates.', 'https://mchb.hrsa.gov/programs-impact/healthy-start']
+    ];
+    const PI9 = { skin: ['Your belly', 'The skin and belly muscles stretch as the uterus grows up and forward.'], uterus: ['Uterus', 'A muscle that grows from about the size of a pear to reach your ribs near the end of pregnancy.'], amnion: ['Amniotic sac', 'A fluid-filled bag that cushions the baby and lets it move and practice breathing and swallowing.'], placenta: ['Placenta', 'Grows on the uterus wall. It passes oxygen and food from your blood to the baby and carries waste away.'], cord: ['Umbilical cord', 'Connects the baby to the placenta. It has 2 arteries and 1 vein.'], fetus: ['Baby', 'Embryo until the end of week 10, then a fetus. Most turn head-down late in the third trimester.'], cervix: ['Cervix', 'Stays long and closed during pregnancy, then softens, thins and opens in labor.'], vagina: ['Vagina', 'The birth canal for a vaginal birth.'], bladder: ['Bladder', 'Gets squeezed by the growing uterus, which is why you pee more often.'], rectum: ['Rectum', 'Pressure and slower digestion can cause constipation in pregnancy.'], spine: ['Spine', 'The lower back curves more as the belly grows, which can cause back pain.'], pubis: ['Pubic bone', 'The front of the pelvis. Fundal height is measured from here.'] };
+    const pSel = s.pSel || 'uterus'; const PIx = PI9[pSel] || PI9.uterus;
+    const sfh9 = wk <= 12 ? null : Math.min(37, wk - 1);
+    const crl9 = wk >= 8 && wk <= 13 ? [1.6, 2.3, 3.1, 4.1, 5.4, 6.8][wk - 8] : null;
+    return {
+      tabs: TABS.map((t) => ({ label: t[1], on: tab === t[0], bg: tab === t[0] ? '#77272B' : '#FFFFFF', fg: tab === t[0] ? '#FFFFFF' : '#77272B', pick: () => set({ tab: t[0] }) })),
+      isStart: tab === 'start', isWeeks: tab === 'weeks', isCare: tab === 'care', isComp: tab === 'comp', isSigns: tab === 'signs', isFind: tab === 'find',
+      steps: ST.map((x, i) => ({ n: i + 1, label: x[0], on: i === si, bg: i === si ? '#3A0606' : '#FFFFFF', fg: i === si ? '#FFFFFF' : '#3A0606', pick: () => set({ si: i }) })),
+      stTitle: S0[0], stText: S0[1], stSrc: S0[3], stUrl: S0[4], stN: si + 1, stT: ST.length,
+      eggX: pos[0], eggY: pos[1], eggR: si >= 2 ? 6 + si : 5, lining: si >= 3 ? 9 : 5, placOp: si === 4 ? 1 : 0, sperm: si === 1 ? 1 : 0,
+      stPrev: () => set({ si: Math.max(0, si - 1) }), stNext: () => set({ si: Math.min(ST.length - 1, si + 1) }),
+      wk, wkInput: (e) => set({ wk: +(e && e.target ? e.target.value : 12) }), wkMinus: () => set({ wk: Math.max(1, wk - 1) }), wkPlus: () => set({ wk: Math.min(40, wk + 1) }),
+      pSel, pPick: (id) => { if (id) set({ pSel: id }); }, pName: PIx[0], pInfo: PIx[1],
+      mLabel: crl9 ? 'Crown-to-rump length' : sfh9 ? 'Top of the uterus (fundal height)' : 'Uterus size', mValue: crl9 ? 'about ' + crl9 + ' cm (' + (crl9 / 2.54).toFixed(1) + ' in)' : sfh9 ? 'about ' + sfh9 + ' cm above the pubic bone' + (wk >= 20 && wk <= 21 ? ', near the belly button' : '') : 'still inside the pelvis, about pear-sized',
+      wTitle: W0[1], wBaby: W0[2], wMom: W0[3], wTri: ['', 'First trimester (weeks 1–13)', 'Second trimester (weeks 14–27)', 'Third trimester (weeks 28–40)'][tri],
+      bellyRx: (34 + grow * 46).toFixed(1), bellyCx: (150 + grow * 22).toFixed(1), uterusR: (8 + grow * 44).toFixed(1), uterusCy: (230 - grow * 40).toFixed(1), fetusS: (0.15 + grow * 0.85).toFixed(3), fetusOp: wk >= 8 ? 1 : 0, dotOp: wk < 8 && wk >= 3 ? 1 : 0,
+      triBars: [1, 2, 3].map((t) => ({ label: ['1st', '2nd', '3rd'][t - 1], bg: t === tri ? '#77272B' : '#DFE6F1', fg: t === tri ? '#FFFFFF' : '#3A0606' })),
+      care: CARE.map((c) => ({ t: c[0], d: c[1], src: c[2], url: c[3] })),
+      cxs: CX.map((c) => ({ label: c[1], on: c[0] === cx, bg: c[0] === cx ? '#3A0606' : '#FFFFFF', fg: c[0] === cx ? '#FFFFFF' : '#3A0606', pick: () => set({ cx: c[0] }) })),
+      cTitle: C0[1], cWhat: C0[2], cHow: C0[3], cSigns: C0[4], cDo: C0[5], cSrc: C0[6].map((x) => ({ t: x[0], u: x[1] })),
+      wsList: WS.map((w, i) => ({ t: w, on: !!wsOn[i], bg: wsOn[i] ? '#77272B' : '#FFFFFF', fg: wsOn[i] ? '#FFFFFF' : '#3A0606', mark: wsOn[i] ? '✓' : '', tog: () => set({ ws: Object.assign({}, wsOn, { [i]: !wsOn[i] }) }) })),
+      wsAlert: nWs > 0, wsNone: nWs === 0, wsReset: () => set({ ws: {} }),
+      find: FIND.map((f) => ({ t: f[0], w: f[1], d: f[2] })), links: LINKS.map((l) => ({ t: l[0], d: l[1], u: l[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

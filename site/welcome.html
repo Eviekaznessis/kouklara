@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to KOUKLARA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F6F5F1;color:#3A0606;font:17px/1.6 'DM Sans',system-ui,sans-serif}
+header{background:#3A0606;padding:20px 28px}header a{color:#F6F5F1;text-decoration:none;font:600 24px 'Fraunces',Georgia,serif;letter-spacing:.14em}
+main{max-width:640px;margin:0 auto;padding:64px 24px}h1{font:600 44px/1.1 'Fraunces',Georgia,serif;margin:0 0 16px}
+.btn{display:inline-block;background:#77272B;color:#fff;text-decoration:none;padding:16px 30px;border-radius:999px;font-weight:500}
+.card{background:#fff;border:1px solid #D3D7DD;border-radius:24px;padding:24px;margin:24px 0}a{color:#77272B}small{color:#4F4A4C}
+ul{padding-left:20px}</style><script>
+var ok=/^cs_/.test(new URLSearchParams(location.search).get('session_id')||'');
+try{if(ok)localStorage.setItem('kouklara_member','1')}catch(e){}
+</script></head><body><header><a href="index.html">KOUKLARA</a></header><main>
+<div id="yes"><h1>Welcome, kouklara.</h1>
+<p>Thank you for becoming a founding member. Your modules are unlocked on this device.</p>
+<p><a class="btn" href="Course.dc.html">Open my modules</a></p>
+<div class="card"><b>Save this page.</b> Bookmark it or email the link to yourself: it is your access link. Open it on any phone or computer to unlock your modules there too.</div></div>
+<div id="no" hidden><h1>We couldn't confirm a purchase</h1><p>This link is missing its purchase details. <a href="join.html">Get access here</a>, or open the link you saved after paying.</p></div>
+<script>if(!ok){document.getElementById('yes').hidden=true;document.getElementById('no').hidden=false}</script></main></body></html>

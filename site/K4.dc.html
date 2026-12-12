@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 4: Care and hygiene</title>
+<script>try{if(localStorage.getItem('kouklara_member')!=='1'){location.replace('join.html')}}catch(e){location.replace('join.html')}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#77272B}a:hover{color:#4E0000}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:'DM Sans',system-ui,sans-serif; color:#3A0606; background:#F6F5F1; line-height:1.55; min-height:900px">
+<header style="background:#3A0606; color:#F6F5F1">
+<div style="max-width:1240px; margin:0 auto; padding:16px 32px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center">
+<a href="Course.dc.html" style="color:#F6F5F1; text-decoration:none; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:600; letter-spacing:0.14em">KOUKLARA</a>
+<a href="Course.dc.html" style="color:#DFE6F1; text-decoration:none; font-size:15px">← All modules</a>
+</div>
+</header>
+<main style="max-width:1240px; margin:0 auto; padding:32px 32px 80px">
+<p style="margin:0 0 6px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#77272B; font-weight:700">Module 04 · Interactive 3D</p>
+<h1 style="margin:0 0 8px; font-size:44px">Care and hygiene</h1>
+<p style="margin:0 0 24px; font-size:17px; color:#3F3A3C; max-width:780px">Good care is simpler than ads make it seem. Your vagina has its own protective system, and your job is mostly to not get in its way.</p>
+<div role="tablist" aria-label="Lessons" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" onClick="{{t.pick}}" style="min-height:46px; padding:10px 20px; border-radius:999px; border:1.5px solid #77272B; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{t.bg}}; color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isMicro}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<dc-import name="Viewer3D" scene="microbiome" stage="{{mstage}}" selected="{{mSel}}" on-pick="{{mPick}}" height="{{vh}}" hint-size="100%,560px"></dc-import>
+<div role="group" aria-label="Balance" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap">
+<button type="button" onClick="{{goHealthy}}" style="min-height:48px; padding:0 20px; border-radius:999px; border:1.5px solid #5A5922; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{hBg}}; color:{{hFg}}">Healthy balance</button>
+<button type="button" onClick="{{goImb}}" style="min-height:48px; padding:0 20px; border-radius:999px; border:1.5px solid #9A4720; font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; background:{{iBg}}; color:{{iFg}}">After douching or imbalance</button>
+</div>
+</div>
+<div style="flex:1 1 400px; min-width:0; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:26px; display:flex; flex-direction:column; gap:12px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">Cell level · your vaginal microbiome</p>
+<h2 style="margin:0; font-size:30px">{{mic.title}}</h2>
+<p style="margin:0; font-size:17px">{{mic.body}}</p>
+<div style="background:#DFE6F1; border-radius:14px; padding:12px 14px; font-size:15px">{{mic.fact}}</div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Sources: <a href="https://ncbi.nlm.nih.gov/books/NBK459216">StatPearls: Bacterial Vaginosis</a> · <a href="https://statpearls.com/point-of-care/30950">StatPearls: Vaginitis</a> · <a href="https://womenshealth.gov/a-z-topics/douching">Office on Women’s Health</a></p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isRoutine}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0 0 6px; font-size:28px">Do it, or skip it? Tap each card to sort it.</h2>
+<p style="margin:0 0 18px; font-size:16px; color:#3F3A3C">Tap once for your guess, and the card flips to show the answer and the source.</p>
+<div style="display:flex; flex-wrap:wrap; gap:14px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.flip}}" style="flex:1 1 260px; min-height:150px; text-align:left; border-radius:22px; border:1px solid #D3D7DD; padding:20px; cursor:pointer; font-family:inherit; background:{{c.bg}}; color:{{c.fg}}; display:flex; flex-direction:column; gap:8px">
+<span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase">{{c.tag}}</span>
+<span style="font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:600">{{c.title}}</span>
+<span style="font-size:14px">{{c.text}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin:16px 0 0; font-size:13px; color:#4F4A4C">Sources: <a href="https://womenshealth.gov/a-z-topics/douching">Office on Women’s Health: Douching</a> · <a href="https://nm.org/conditions-and-care-areas/urology/urinary-tract-infections/prevention">Northwestern Medicine: UTI prevention</a> · <a href="https://msdmanuals.com/home/multimedia/table/preventing-bladder-infections-in-women">MSD Manual</a></p>
+</sc-if>
+
+<sc-if value="{{isProducts}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:18px">
+<div><h2 style="margin:0 0 6px; font-size:30px">How to use pads, liners, tampons and menstrual cups</h2>
+<p style="margin:0; font-size:17px; color:#3F3A3C; max-width:820px">There is no “right” product. Many people mix them, for example a tampon or cup by day and a pad at night. Always read the instructions in the package, because designs differ.</p></div>
+<div role="tablist" aria-label="Choose a product" style="display:flex; flex-wrap:wrap; gap:10px">
+<sc-for list="{{prods}}" as="q" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{q.on}}" onClick="{{q.pick}}" style="min-height:48px; padding:10px 22px; border-radius:999px; border:1.5px solid #3A0606; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; background:{{q.bg}}; color:{{q.fg}}">{{q.label}}</button></sc-for>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start">
+<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-direction:column; gap:6px"><dc-import name="Viewer3D" scene="product" item="{{prodItem}}" height="{{ph}}" hint-size="100%,380px"></dc-import><p style="margin:0; font-size:13px; color:#4F4A4C; text-align:center">Life-size 3D model: spin it, tap a part to name it, and use the ruler to see its real size.</p></div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:14px; display:flex; flex-direction:column; gap:8px">
+<strong style="font-size:17px">Which opening does your period come from?</strong>
+<p style="margin:0; font-size:15px">You have three openings. Your period comes out of the <strong>vaginal opening</strong>, the middle one. The <strong>urethra</strong> in front is only for urine, and the <strong>anus</strong> behind is for stool. Pads and liners sit on your underwear under this area; tampons and cups go only into the vaginal opening.</p>
+<dc-import name="Viewer3D" scene="vulva3d" view="front" selected="vagina" height="{{ph}}" hint-size="100%,380px"></dc-import>
+<strong style="font-size:16px; margin-top:6px">Which way to aim? (side view, skin see-through)</strong>
+<p style="margin:0; font-size:15px">The vagina (highlighted) angles up and back toward your lower back, not straight up. That is why you aim a tampon or cup toward your lower back.</p>
+<dc-import name="Viewer3D" scene="vulva3d" view="side" see="{{yes}}" layers="skin,erectile" selected="vagina" height="{{ph}}" hint-size="100%,380px"></dc-import>
+</div>
+</div>
+<div style="flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#77272B; font-weight:700">{{pr.kind}}</p>
+<h3 style="margin:0; font-size:26px">{{pr.name}}</h3>
+<p style="margin:0; font-size:16px">{{pr.what}}</p>
+<ol style="margin:4px 0 0; padding-left:22px; display:flex; flex-direction:column; gap:8px">
+<sc-for list="{{pr.steps}}" as="st" hint-placeholder-count="6"><li style="font-size:16px"><strong>{{st.t}}</strong> {{st.d}}</li></sc-for>
+</ol>
+<div style="background:#ECEBD3; border-radius:14px; padding:12px 14px; font-size:15px"><strong>How long:</strong> {{pr.time}}</div>
+<sc-for list="{{pr.tips}}" as="tp" hint-placeholder-count="2"><p style="margin:0; font-size:15px">• {{tp}}</p></sc-for>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Sources: <sc-for list="{{pr.srcs}}" as="r" hint-placeholder-count="2"><a href="{{r.url}}" style="margin-right:10px">{{r.t}}</a></sc-for></p>
+</div>
+<sc-if value="{{pr.internal}}" hint-placeholder-val="{{ false }}">
+<div role="note" style="background:#3A0606; color:#F6F5F1; border-radius:20px; padding:18px 20px; display:flex; flex-direction:column; gap:6px">
+<strong style="font-size:17px">Know the signs of toxic shock syndrome (TSS)</strong>
+<span style="font-size:15px">TSS is rare but serious. If you have a sudden high fever, vomiting, diarrhea, a sunburn-like rash, or feel dizzy or faint while using a tampon or cup, remove it and get medical care right away.</span>
+<span style="font-size:12px; color:#E6E9EE">Source: <a href="https://www.fda.gov/medical-devices/menstrual-product-options-facts-and-safe-use/tampons" style="color:#DFE6F1">FDA: Tampons</a></span>
+</div>
+</sc-if>
+<p style="margin:0; font-size:14px; color:#4F4A4C">Other options include period underwear, reusable cloth pads and menstrual discs. Using a tampon or cup does not change your virginity. If something hurts, or you cannot remove a product, contact a clinician; they help with this often.</p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPeriod}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-wrap:wrap; gap:16px">
+<div style="flex:1 1 240px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:22px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:40px; color:#77272B">24–38</p><p style="margin:0; font-size:15px">days between the start of one period and the next is considered normal</p></div>
+<div style="flex:1 1 240px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:22px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:40px; color:#77272B">≤ 8 days</p><p style="margin:0; font-size:15px">of bleeding is considered a normal period length</p></div>
+<div style="flex:1 1 240px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:22px"><p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:40px; color:#77272B">&gt; 80 mL</p><p style="margin:0; font-size:15px">of blood per cycle is how researchers define heavy bleeding</p></div>
+</div>
+<div style="margin-top:18px; background:#3A0606; color:#F6F5F1; border-radius:22px; padding:24px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:24px">Tell your doctor about</h3>
+<p style="margin:0; font-size:16px">Periods that are heavier or longer than usual for you, or bleeding between periods. After menopause, any vaginal bleeding should be reported.</p>
+<p style="margin:0; font-size:13px; color:#E6E9EE">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29763196/" style="color:#DFE6F1">StatPearls: Menstrual Cycle</a> · <a href="https://www.cdc.gov/gynecologic-cancer/symptoms/index.html" style="color:#DFE6F1">CDC</a></p>
+</div>
+<p style="margin:18px 0 0; font-size:15px; color:#3F3A3C">Want to see what happens inside during your period? Open <a href="K3.dc.html">Module 3: Your cycle in 3D</a>.</p>
+</sc-if>
+
+<sc-if value="{{isHealth}}" hint-placeholder-val="{{ false }}">
+<section style="display:flex; flex-direction:column; gap:20px">
+<div><h2 style="margin:0 0 6px; font-size:28px">Cramp relief that’s backed by research</h2>
+<div style="display:flex; flex-wrap:wrap; gap:12px"><sc-for list="{{hzCare}}" as="c" hint-placeholder-count="3"><div style="flex:1 1 280px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:20px; padding:16px"><div style="font-size:30px">{{c.icon}}</div><strong style="font-size:17px">{{c.t}}</strong><p style="margin:4px 0; font-size:15px">{{c.d}}</p><span style="font-size:12px; color:#4F4A4C">Source: <a href="{{c.url}}">{{c.src}}</a></span></div></sc-for></div></div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:28px">Period blood colors</h2>
+<p style="margin:0; font-size:15px; color:#3F3A3C">Pink, red and brown are all normal. Tap a color.</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px"><sc-for list="{{hzDec}}" as="d" hint-placeholder-count="9"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="width:104px; min-height:104px; border-radius:18px; border:2.5px solid {{d.ring}}; background:#FFFFFF; font-family:inherit; font-size:12px; color:#3A0606; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; padding:8px 6px"><span style="width:44px; height:44px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:{{d.sw}}; box-shadow:inset -4px -4px 8px rgba(0,0,0,0.18)"></span>{{d.label}}</button></sc-for></div>
+<div role="status" class="pop" style="background:{{hzDecBg}}; border-radius:18px; padding:14px 18px; display:flex; gap:14px; align-items:flex-start"><span style="flex:0 0 40px; height:40px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:{{hzDecSw}}"></span><span><strong>{{hzDecTag}}</strong><br><strong>{{hzDecT}}:</strong> {{hzDecD}}<br><span style="font-size:12px; color:#4F4A4C">Source: <a href="{{hzDecUrl}}">{{hzDecSrc}}</a></span></span></div>
+</div>
+<div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<h2 style="margin:0; font-size:28px">Discharge: what’s normal and what’s not</h2>
+<p style="margin:0; font-size:15px; color:#3F3A3C">Discharge keeps the vagina clean and healthy, and it changes through your cycle. Changes in color, smell, texture or amount that aren’t normal for you are worth checking. Tap what you’re noticing.</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px"><sc-for list="{{hzDis}}" as="d" hint-placeholder-count="8"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="flex:1 1 200px; min-height:64px; border-radius:16px; border:2.5px solid {{d.ring}}; background:#FFFFFF; font-family:inherit; font-size:14px; color:#3A0606; cursor:pointer; display:flex; align-items:center; gap:10px; padding:8px 12px; text-align:left"><span style="flex:0 0 34px; height:34px; border-radius:40% 60% 55% 45%; background:{{d.sw}}; border:1px solid #D3D7DD"></span>{{d.label}}</button></sc-for></div>
+<div role="status" class="pop" style="background:{{dBg}}; border-radius:18px; padding:14px 18px"><strong>{{dTag}}</strong><br><strong>{{dT}}:</strong> {{dD}}<br><span style="font-size:12px; color:#4F4A4C">Source: <a href="{{dUrl}}">{{dSrc}}</a></span></div>
+<p style="margin:0; font-size:13px; color:#4F4A4C">Symptoms of infections overlap, so a test is the only way to know for sure. Never douche: the vagina cleans itself.</p>
+</div>
+<div><h2 style="margin:0 0 10px; font-size:28px">Conditions worth knowing</h2>
+<div style="display:flex; flex-direction:column; gap:8px"><sc-for list="{{hzConds}}" as="k" hint-placeholder-count="4"><div style="background:#FFFFFF; border:1px solid #D3D7DD; border-radius:18px"><button type="button" onClick="{{k.tog}}" aria-expanded="{{k.open}}" style="width:100%; min-height:56px; display:flex; justify-content:space-between; align-items:center; padding:0 18px; border:0; background:transparent; font-family:inherit; font-size:17px; font-weight:700; color:#3A0606; cursor:pointer; text-align:left">{{k.t}}<span style="font-size:22px">{{k.mark}}</span></button><sc-if value="{{k.open}}" hint-placeholder-val="{{ false }}"><div style="padding:0 18px 16px"><p style="margin:0 0 6px; font-size:15px">{{k.d}}</p><span style="font-size:12px; color:#4F4A4C">Source: <a href="{{k.url}}">{{k.src}}</a></span></div></sc-if></div></sc-for></div></div>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<div style="flex:1 1 280px; background:#4E0000; color:#FFFFFF; border-radius:20px; padding:18px"><strong style="font-size:18px">🚨 Get care now (911 or ER)</strong><p style="margin:6px 0 0; font-size:15px">Soaking a pad or tampon every hour for 2+ hours with dizziness or fainting · sudden, severe pelvic pain, especially if you could be pregnant · high fever, rash and dizziness while using a tampon or cup (possible toxic shock).</p></div>
+<div style="flex:1 1 280px; background:#FFFFFF; border:1.5px solid #77272B; border-radius:20px; padding:18px"><strong style="font-size:18px">🗓️ Book a visit</strong><p style="margin:6px 0 0; font-size:15px">Periods more than 7 days, closer than 21 or farther than 35 days apart, pain that stops your day, large clots, bleeding between periods, or no first period by 15.</p></div>
+<div style="flex:1 1 280px; background:#DFE6F1; border-radius:20px; padding:18px"><strong style="font-size:18px">📍 Where to go</strong><p style="margin:6px 0 0; font-size:15px">Your OB-GYN or primary care clinician, a school or campus nurse, or a community health center (sliding-fee costs): <a href="https://findahealthcenter.hrsa.gov/">find one near you</a>. Track your cycles in <a href="Tracker.dc.html">KOUKLARA Cycle</a> to bring real dates to your visit.</p></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isSee}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0 0 6px; font-size:28px">When to check in with someone</h2>
+<p style="margin:0 0 18px; font-size:16px; color:#3F3A3C">Most of these are common and treatable. Tap a sign to learn more.</p>
+<div style="display:flex; flex-wrap:wrap; gap:14px">
+<sc-for list="{{signs}}" as="g" hint-placeholder-count="5">
+<button type="button" onClick="{{g.pick}}" style="flex:1 1 200px; min-height:80px; border-radius:18px; border:1px solid #D3D7DD; cursor:pointer; font-family:inherit; font-size:16px; font-weight:700; background:{{g.bg}}; color:{{g.fg}}">{{g.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top:18px; background:#FFFFFF; border:1px solid #D3D7DD; border-radius:22px; padding:24px; display:flex; flex-direction:column; gap:8px">
+<strong style="font-size:19px">{{sign.label}}</strong>
+<span style="font-size:16px">{{sign.text}}</span>
+<span style="font-size:13px; color:#4F4A4C">Source: <a href="{{sign.url}}">{{sign.src}}</a></span>
+</div>
+</sc-if>
+<footer role="contentinfo" style="margin-top:40px; border-top:1px solid #D3D7DD; padding-top:20px; font-size:13px; color:#4F4A4C; display:flex; flex-direction:column; gap:6px">
+<p style="margin:0"><strong>Education only, not medical advice.</strong> Always ask a qualified clinician about your own health. In an emergency, call 911. In emotional crisis, call or text 988.</p>
+<p style="margin:0">KOUKLARA is not affiliated with or endorsed by NIH, NCI, CDC, FDA or any other source cited. 3D models are teaching models drawn to published average measurements; every body is different.</p>
+<p style="margin:0"><a href="Legal.dc.html">Disclaimers, privacy and accessibility</a></p>
+</footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}; const set = (o) => this.setState(o);
+    const tab = s.tab || 'micro';
+    const tabs = [['micro', 'Your microbiome (3D)'], ['routine', 'Do it or skip it'], ['period', 'Period basics'], ['products', 'How to use period products'], ['health', 'Period health and getting care'], ['see', 'When to check in']].map(([id, label]) => ({ label, pick: () => set({ tab: id }), bg: tab === id ? '#77272B' : '#FFFFFF', fg: tab === id ? '#FFFFFF' : '#77272B' }));
+    const imb = s.m === 'imbalanced';
+    const mic = imb
+      ? { title: 'When the balance tips', body: 'With fewer lactobacilli (green rods), other bacteria (orange dots) can overgrow. This is called bacterial vaginosis. It often causes more discharge with a fishy odor, and the pH rises above 4.5.', fact: 'Douching removes some of the normal bacteria that protect you from infection. Bacterial vaginosis is not a sexually transmitted infection.' }
+      : { title: 'Your protective bacteria', body: 'Lactobacilli (the green rods) dominate a healthy vaginal microbiome. They turn sugar stored in your lining cells into lactic acid, keeping the vagina acidic, at a pH of about 3.8 to 4.2. That acidity protects you.', fact: 'Before puberty and after menopause, lower estrogen means fewer lactobacilli and a higher pH of about 6 to 7.5. That is normal for those life stages.' };
+    const flip = s.flip || {};
+    const RC = [
+      ['Rinse the vulva with warm water', 'Do it', 'Washing the outside with warm water when you bathe is all most people need.'],
+      ['Use soap inside the vagina', 'Skip it', 'The vagina cleans itself with natural mucus. Nothing needs to go inside.'],
+      ['Douche', 'Skip it', 'Douching removes protective bacteria and can raise the risk of infections, including STIs.'],
+      ['Scented pads, tampons, powders or sprays', 'Skip it', 'These may increase your chances of getting a vaginal infection.'],
+      ['A mild, unscented soap on the outside', 'Your choice', 'Some women use mild soap on the vulva, but with sensitive skin or an infection, even mild soap can cause dryness and irritation.'],
+      ['Wipe from front to back', 'Do it', 'It keeps bacteria from the anal area away from the vagina and urethra.'],
+      ['Pee after sex', 'Do it', 'Urinating before and after sex can help prevent urinary tract infections.'],
+      ['Feminine hygiene sprays or spermicides', 'Skip it', 'Avoiding them is one of the ways to lower the chance of a UTI.']
+    ];
+    const cards = RC.map((c, i) => ({ title: c[0], tag: flip[i] ? c[1] : 'Do it or skip it?', text: flip[i] ? c[2] : 'Tap to reveal', flip: () => set({ flip: Object.assign({}, flip, { [i]: !flip[i] }) }), bg: flip[i] ? (c[1] === 'Do it' ? '#5A5922' : (c[1] === 'Skip it' ? '#8A3A1E' : '#4F4A4C')) : '#FFFFFF', fg: flip[i] ? '#FFFFFF' : '#3A0606' }));
+    const SG = [
+      ['Strong odor or irritation', 'Even healthy vaginas can have a mild odor. A strong odor or irritation usually means something is wrong, so talk to your doctor or nurse rather than douching.', 'Office on Women’s Health', 'https://webarchive.library.unt.edu/web/20120916235916/http://womenshealth.gov/publications/our-publications/fact-sheet/douching.cfm'],
+      ['Fishy-smelling discharge', 'More discharge with a fishy odor is the most common sign of bacterial vaginosis, an imbalance that is treatable.', 'StatPearls: Bacterial Vaginosis', 'https://ncbi.nlm.nih.gov/books/NBK459216'],
+      ['Burning when you pee', 'This can be a urinary tract infection. UTIs are common: more than half of women have at least one in their lifetime.', 'Office on Women’s Health: UTIs', 'https://womenshealth.gov/sites/default/files/documents/fact-sheet-urinary-tract-infections.pdf'],
+      ['Vulvar itching or skin changes that last', 'Itching, burning, pain, rashes, sores or color changes on the vulva that last two weeks or more are worth checking.', 'CDC: Gynecologic cancer symptoms', 'https://www.cdc.gov/gynecologic-cancer/symptoms/index.html'],
+      ['Bleeding that is not normal for you', 'Bleeding between periods, heavier or longer periods, or any bleeding after menopause: talk to a doctor right away.', 'CDC: Gynecologic cancer symptoms', 'https://www.cdc.gov/gynecologic-cancer/symptoms/index.html']
+    ];
+    const gi = s.gi || 0;
+    const signs = SG.map((g, i) => ({ label: g[0], pick: () => set({ gi: i }), bg: i === gi ? '#3A0606' : '#FFFFFF', fg: i === gi ? '#FFFFFF' : '#3A0606' }));
+    const FDA_P = { t: 'FDA: Pads and liners', url: 'https://www.fda.gov/medical-devices/menstrual-product-options-facts-and-safe-use/menstrual-pads-and-liners' };
+    const CC_P = { t: 'Cleveland Clinic: Pads', url: 'https://health.clevelandclinic.org/sanitary-pads' };
+    const FDA_T = { t: 'FDA: Tampons', url: 'https://www.fda.gov/medical-devices/menstrual-product-options-facts-and-safe-use/tampons' };
+    const FDA_TS = { t: 'FDA: Using tampons safely', url: 'https://www.fda.gov/forconsumers/consumerupdates/ucm612029.htm' };
+    const JAMA_C = { t: 'JAMA Patient Page: Menstrual cups', url: 'https://jamanetwork.com/journals/jama/fullarticle/2821547' };
+    const CC_C = { t: 'Cleveland Clinic: Menstrual cups', url: 'https://health.clevelandclinic.org/menstrual-cup' };
+    const KP_C = { t: 'Kaiser Permanente: Menstrual cups', url: 'https://healthy.kaiserpermanente.org/health-wellness/healtharticle.menstrual-cups' };
+    const NJ = { t: 'NJ Dept. of Health: Period products', url: 'https://www.nj.gov/health/womenshealth/reproductive-health/periods-menstruation/period-products/tampons.shtml' };
+    const S = (t, d) => ({ t, d });
+    const U = '<path d="M40 60 Q220 40 400 60 L370 120 Q300 150 270 230 L170 230 Q140 150 70 120 Z" fill="#DFE6F1" stroke="#3A0606" stroke-width="3"/>';
+    const SVG = {
+      pad: '<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg">' + U + '<rect x="185" y="70" width="70" height="170" rx="35" fill="#FFFFFF" stroke="#77272B" stroke-width="3"/><path d="M185 130 L140 120 L140 175 L185 165 Z M255 130 L300 120 L300 175 L255 165 Z" fill="#FFFFFF" stroke="#77272B" stroke-width="3"/><text x="88" y="150" font-size="14" fill="#3A0606" font-family="sans-serif">wing</text><text x="312" y="150" font-size="14" fill="#3A0606" font-family="sans-serif">wing</text><text x="160" y="255" font-size="14" fill="#3A0606" font-family="sans-serif">sticky side down</text></svg>',
+      liner: '<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg">' + U + '<rect x="192" y="80" width="56" height="150" rx="28" fill="#FFFFFF" stroke="#77272B" stroke-width="2"/><text x="150" y="255" font-size="14" fill="#3A0606" font-family="sans-serif">thin, no wings needed</text></svg>',
+      tampon: '<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="105" width="170" height="44" rx="22" fill="#FFFFFF" stroke="#3A0606" stroke-width="3"/><rect x="230" y="112" width="90" height="30" rx="8" fill="#DFE6F1" stroke="#3A0606" stroke-width="3"/><path d="M320 127 C360 127 370 170 410 175" fill="none" stroke="#77272B" stroke-width="3"/><text x="70" y="95" font-size="14" fill="#3A0606" font-family="sans-serif">outer tube (goes in first)</text><text x="236" y="170" font-size="14" fill="#3A0606" font-family="sans-serif">plunger</text><text x="350" y="200" font-size="14" fill="#3A0606" font-family="sans-serif">string</text><path d="M60 210 L150 210" stroke="#77272B" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#77272B"/></marker></defs><text x="160" y="215" font-size="14" fill="#3A0606" font-family="sans-serif">aim toward your lower back</text></svg>',
+      cup: '<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg"><path d="M40 60 L140 60 Q140 170 95 190 Q50 170 40 60 Z" fill="#DFE6F1" stroke="#3A0606" stroke-width="3"/><path d="M95 190 L95 225" stroke="#3A0606" stroke-width="4"/><text x="40" y="250" font-size="14" fill="#3A0606" font-family="sans-serif">open cup</text><path d="M200 70 Q240 60 250 110 Q240 160 200 150" fill="none" stroke="#3A0606" stroke-width="3"/><path d="M200 70 Q215 110 200 150" fill="#DFE6F1" stroke="#3A0606" stroke-width="3"/><path d="M205 150 Q215 185 225 195 L225 225" stroke="#3A0606" stroke-width="3" fill="none"/><text x="180" y="250" font-size="14" fill="#3A0606" font-family="sans-serif">“C” fold</text><path d="M330 80 L330 180" stroke="#3A0606" stroke-width="3"/><circle cx="330" cy="190" r="12" fill="#77272B"/><text x="300" y="70" font-size="14" fill="#3A0606" font-family="sans-serif">pinch base</text><text x="290" y="230" font-size="14" fill="#3A0606" font-family="sans-serif">to break the seal</text></svg>'
+    };
+    const PR = {
+      pad: { label: 'Pad', kind: 'Worn outside the body', name: 'Pad', internal: false, alt: 'Diagram of a pad stuck to the inside of underwear with wings folded around the sides.',
+        what: 'An absorbent strip that sticks to the inside of your underwear and catches flow outside your body. Pads come in different lengths, thicknesses and absorbencies, with or without wings.',
+        steps: [S('Wash your hands.', ''), S('Unwrap the pad', 'and peel off the paper covering the sticky strip.'), S('Press it, sticky side down,', 'onto the inside of your underwear, centered where your vulva rests.'), S('If it has wings,', 'peel their paper, fold them around the sides of the crotch and press them onto the outside of your underwear. Spin the 3D pad to see them wrap underneath.'), S('To change it,', 'peel it off, roll it up in its wrapper or toilet paper and put it in the trash. Never flush pads.')],
+        time: 'Change it when it feels damp, or at least every 4 to 6 hours during the day, even if your flow is light. Change it more often when your flow is heavy.',
+        tips: ['Try longer, thicker overnight pads for sleep.', 'Unscented pads are best if your skin gets irritated; some people react to scents or added materials.'], srcs: [CC_P, FDA_P] },
+      liner: { label: 'Liner', kind: 'Worn outside the body', name: 'Panty liner', internal: false, alt: 'Diagram of a thin liner stuck to the inside of underwear.',
+        what: 'A thinner pad for very light days, spotting, everyday discharge, or as a backup with a tampon or cup.',
+        steps: [S('Wash your hands.', ''), S('Unwrap the liner', 'and remove the paper from the back.'), S('Press it, sticky side down,', 'onto the center of your underwear.'), S('To change it,', 'fold it up, wrap it and put it in the trash. Never flush liners.')],
+        time: 'Change it every few hours, or sooner if it feels damp.', tips: ['A liner is not enough for a regular or heavy flow day; use a pad, tampon or cup.'], srcs: [FDA_P] },
+      tampon: { label: 'Tampon', kind: 'Worn inside the vagina', name: 'Tampon', internal: true, alt: 'Diagram of a tampon applicator with outer tube, plunger and string, and an arrow showing the angle toward the lower back.',
+        what: 'A small plug of cotton, rayon or a blend that absorbs flow inside the vagina. Some have a plastic or cardboard applicator; others you insert with a clean finger. Tampons are single-use.',
+        steps: [S('Wash your hands', 'and choose the lowest absorbency you need for your flow.'), S('Get comfortable:', 'sit on the toilet with knees apart, squat, or stand with one foot on the toilet seat. Relax your pelvic floor and breathe out.'), S('Hold the applicator', 'where the outer tube meets the plunger, string pointing down and away from you.'), S('Insert the outer tube', 'gently into your vaginal opening, aiming toward your lower back (not straight up), until your fingers touch your body.'), S('Push the plunger', 'all the way in with your index finger, then pull out the applicator. The string stays outside.'), S('Check comfort:', 'if you can feel it, it is not in far enough. Remove it and try again with a new one.'), S('To remove,', 'relax and pull the string gently down and out at the same angle. Wrap it and put it in the trash.')],
+        time: 'Change every 4 to 8 hours. Never wear one tampon for more than 8 hours. Use tampons only during your period, never reuse one, and remember to remove the last one.',
+        tips: ['If it is hard to pull out, it may be too dry: try a lower absorbency.', 'Many people sleep in a pad so they do not go past 8 hours.'], srcs: [FDA_T, FDA_TS, NJ] },
+      cup: { label: 'Menstrual cup', kind: 'Worn inside the vagina', name: 'Menstrual cup', internal: true, alt: 'Diagram of an open menstrual cup, a cup folded into a C shape, and pinching the base to break the seal.',
+        what: 'A soft, flexible cup, usually silicone, that collects flow instead of absorbing it. Most are reusable for years; sizes depend on the brand and your body.',
+        steps: [S('Wash your hands', 'and wet the cup with water or a little water-based lubricant.'), S('Fold it small', 'with the rim facing up, for example into a “C” (flatten it, then fold in half).'), S('Sit, squat or stand', 'with one foot raised, and relax.'), S('Insert the folded rim', 'into your vagina, aiming toward your lower back at about a 45-degree angle, until the whole cup is inside.'), S('Let it open:', 'release the fold so it opens and seals. Rotating the base gently helps it open.'), S('To remove,', 'pull the stem gently until you can reach the base, then pinch the base to break the seal. Keep it upright as you slide it out.'), S('Empty and rinse', 'the cup into the toilet and rinse with water, then reinsert. Clean it between periods as the brand directs.')],
+        time: 'Empty it at least every 12 hours, and sooner on heavy days. Start by checking every few hours until you know your flow.',
+        tips: ['Never pull only by the stem without breaking the seal first; it can hurt.', 'If you have an IUD, ask your clinician before using a cup.', 'Practice on a light day, with a liner as backup.'], srcs: [JAMA_C, CC_C, KP_C] }
+    };
+    const pk = s.prod || 'pad'; const pr0 = PR[pk];
+    const prods = Object.keys(PR).map((k) => ({ label: PR[k].label, on: k === pk, pick: () => set({ prod: k }), bg: k === pk ? '#3A0606' : '#FFFFFF', fg: k === pk ? '#FFFFFF' : '#3A0606' }));
+    const pr = Object.assign({}, pr0, { svg: SVG[pk] });
+    // ---- Period health and getting care
+    const HZC = [
+      ['💊', 'Anti-inflammatory pain relievers (NSAIDs)', 'Medicines like ibuprofen and naproxen block prostaglandins, the chemicals that make the uterus cramp. A Cochrane review of randomized trials found them very effective for period pain. Take them as the label says, with food. Check with a clinician first if you have stomach ulcers, kidney problems, a bleeding disorder or aspirin-sensitive asthma.', 'Marjoribanks et al., Cochrane Database Syst Rev 2015 (doi:10.1002/14651858.CD001751.pub3)', 'https://pubmed.ncbi.nlm.nih.gov/26224322/'],
+      ['🔥', 'Heat', 'A heating pad or heat patch on the lower belly. A review of randomized trials found heat eased period pain, in small studies even about as well as pain medicine.', 'Jo & Lee, Sci Rep 2018 (doi:10.1038/s41598-018-34303-z)', 'https://pubmed.ncbi.nlm.nih.gov/30389956/'],
+      ['🩺', 'If pain stops your everyday life', 'Pain that keeps you home from school or work, or doesn’t improve with these steps, deserves a visit. Conditions like endometriosis can cause it.', 'Zondervan et al., N Engl J Med 2020 (doi:10.1056/NEJMra1810764)', 'https://pubmed.ncbi.nlm.nih.gov/32212520/']
+    ];
+    const CC = 'https://health.clevelandclinic.org/what-does-the-color-of-your-period-mean';
+    const HZD = [
+      ['bright', 'Bright red', '#C21F2E', 'Fresh blood flowing quickly, often on heavier days.', 'ok', 'Cleveland Clinic', CC],
+      ['dark', 'Dark red', '#7A1420', 'Blood that stayed a little longer in the uterus or vagina. The longer it sits, the darker it gets.', 'ok', 'Cleveland Clinic', CC],
+      ['brown', 'Brown', '#6B3A22', 'Older blood, common at the start or end of a period, sometimes mixed with discharge.', 'ok', 'Cleveland Clinic', CC],
+      ['black', 'Very dark brown to black', '#2A1414', 'Usually very old blood. If it comes with a bad smell, fever or something stuck in the vagina (like a forgotten tampon), get checked.', 'see', 'Cleveland Clinic', CC],
+      ['pink', 'Pink', '#E592A0', 'Blood mixed with discharge, often on light days. Pink spotting between periods, after sex or in pregnancy is worth checking.', 'ok', 'Cleveland Clinic', CC],
+      ['orange', 'Orange', '#D9772E', 'Can be blood mixed with discharge. If it comes with itching or a bad smell, it could be an infection.', 'see', 'Cleveland Clinic', CC],
+      ['gray', 'Gray', '#8C8C86', 'Not a typical period color. Gray discharge with a fishy smell can be bacterial vaginosis. If you could be pregnant, gray tissue can be a sign of miscarriage: get care.', 'see', 'CDC: Bacterial vaginosis', 'https://www.cdc.gov/bacterial-vaginosis/about/index.html'],
+      ['clots', 'Clots bigger than a quarter', '#5E0E16', 'Large clots are a sign of heavy menstrual bleeding. Book a visit.', 'see', 'CDC: Heavy menstrual bleeding', 'https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html'],
+      ['soak', 'Soaking a pad or tampon every hour', '#9E0F1F', 'Changing in under 2 hours, or soaking one or more every hour for several hours, is heavy bleeding. With dizziness or fainting, get care now.', 'now', 'CDC: Heavy menstrual bleeding', 'https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html']
+    ];
+    const hzd = s.hzd || 'bright'; const HD = HZD.find((d) => d[0] === hzd) || HZD[0];
+    const DCC = 'https://my.clevelandclinic.org/health/symptoms/4719-vaginal-discharge';
+    const DIS = [
+      ['clear', 'Clear and watery', '#EEF3F7', 'Normal. Common around ovulation, with exercise and when you’re aroused.', 'ok', 'Cleveland Clinic', DCC],
+      ['egg', 'Clear and stretchy, like raw egg white', '#F4F1E4', 'Normal. Usually just before ovulation: it helps sperm travel.', 'ok', 'Cleveland Clinic', 'https://health.clevelandclinic.org/vaginal-discharge-mean/'],
+      ['cream', 'White or creamy, no itch or bad smell', '#F7F3EA', 'Normal. Often thicker in the second half of the cycle.', 'ok', 'Cleveland Clinic', 'https://health.clevelandclinic.org/thick-white-discharge'],
+      ['yeast', 'Thick, white and clumpy, like cottage cheese, with itching', '#FFFFFF', 'Often a yeast infection: itching, burning and a thick white discharge without a bad smell. Easy to treat, but see a clinician if it’s your first time or it keeps coming back.', 'see', 'Office on Women’s Health', 'https://www.womenshealth.gov/a-z-topics/vaginal-yeast-infections'],
+      ['bv', 'Thin, white or gray, with a fishy smell', '#C9C9C2', 'Can be bacterial vaginosis (BV). The smell is often stronger after sex. It’s treatable: book a visit.', 'see', 'CDC: Bacterial vaginosis', 'https://www.cdc.gov/bacterial-vaginosis/about/index.html'],
+      ['trich', 'Yellow-green, thin or frothy, with a fishy smell', '#C8C26A', 'Can be trichomoniasis, a common sexually transmitted infection. Many people have no symptoms. It’s treated with medicine, and partners need treatment too.', 'see', 'CDC: Trichomoniasis', 'https://www.cdc.gov/trichomoniasis/about/index.html'],
+      ['yellow', 'Dark yellow or green, with pelvic pain or fever', '#9E973D', 'Dark yellow, green or gray discharge can mean an infection. With pelvic pain, fever or pain during sex, get seen today.', 'now', 'Cleveland Clinic', DCC],
+      ['spot', 'Pink or brown spotting between periods', '#D9A3A0', 'Can happen around ovulation or with birth control. Bleeding between periods, after sex, or any bleeding after menopause should be checked.', 'see', 'Office on Women’s Health', 'https://www.womenshealth.gov/a-z-topics/menstruation-and-menstrual-cycle']
+    ];
+    const dsel = s.dsel || 'clear'; const DD = DIS.find((d) => d[0] === dsel) || DIS[0];
+    const tagOf = (t) => t === 'ok' ? '✓ Usually normal' : t === 'see' ? '🗓️ Book a visit' : '🚨 Get care today or now';
+    const bgOf = (t) => t === 'ok' ? '#ECEBD3' : t === 'see' ? '#DFE6F1' : '#F3E1E1';
+    const HZK = [
+      ['Endometriosis', 'Tissue like the uterus lining grows outside the uterus, causing painful periods, pelvic pain, pain with sex and sometimes trouble getting pregnant. It affects about 1 in 10 women of reproductive age, and diagnosis often takes years, so keep asking if your pain is dismissed.', 'Zondervan et al., N Engl J Med 2020', 'https://pubmed.ncbi.nlm.nih.gov/32212520/'],
+      ['PCOS (polycystic ovary syndrome)', 'A common hormone condition that can cause irregular or missing periods, extra facial or body hair, acne and trouble getting pregnant. An international guideline sets out how it’s diagnosed and managed.', 'Teede et al., J Clin Endocrinol Metab 2023 (doi:10.1210/clinem/dgad463)', 'https://pubmed.ncbi.nlm.nih.gov/37580314/'],
+      ['Heavy menstrual bleeding', 'Bleeding that lasts more than 7 days, needs a new pad or tampon in under 2 hours, or includes large clots. It affects about 1 in 5 women and can cause anemia (low iron). Treatments help.', 'CDC: Heavy menstrual bleeding', 'https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html'],
+      ['Irregular or missing periods', 'See a clinician if your periods come more often than every 21 days or less often than every 35 days, if you bleed more than 7 days, if periods become very irregular after being regular, or if you haven’t had a first period by 15.', 'Office on Women’s Health (HHS)', 'https://www.womenshealth.gov/a-z-topics/menstruation-and-menstrual-cycle']
+    ];
+    const hzk = s.hzk === undefined ? -1 : s.hzk;
+    return {
+      prods, pr, ph: 380, prodItem: pk, yes: true, is_pad: pk === 'pad', is_liner: pk === 'liner', is_tampon: pk === 'tampon', is_cup: pk === 'cup', isProducts: tab === 'products',
+      isHealth: tab === 'health', hzCare: HZC.map((c) => ({ icon: c[0], t: c[1], d: c[2], src: c[3], url: c[4] })),
+      hzDec: HZD.map((d) => ({ label: d[1], sw: d[2], on: d[0] === hzd, ring: d[0] === hzd ? '#3A0606' : '#D3D7DD', pick: () => set({ hzd: d[0] }) })), hzDecT: HD[1], hzDecD: HD[3], hzDecBg: bgOf(HD[4]), hzDecTag: tagOf(HD[4]), hzDecSw: HD[2], hzDecSrc: HD[5], hzDecUrl: HD[6],
+      hzDis: DIS.map((d) => ({ label: d[1], sw: d[2], on: d[0] === dsel, ring: d[0] === dsel ? '#3A0606' : '#D3D7DD', pick: () => set({ dsel: d[0] }) })), dT: DD[1], dD: DD[3], dBg: bgOf(DD[4]), dTag: tagOf(DD[4]), dSw: DD[2], dSrc: DD[5], dUrl: DD[6],
+      hzConds: HZK.map((k, i) => ({ t: k[0], d: k[1], src: k[2], url: k[3], open: hzk === i, mark: hzk === i ? '−' : '+', tog: () => set({ hzk: hzk === i ? -1 : i }) })),
+      tabs, isMicro: tab === 'micro', isRoutine: tab === 'routine', isPeriod: tab === 'period', isSee: tab === 'see',
+      mstage: imb ? 'imbalanced' : 'healthy', mic, mSel: s.msel || '', mPick: (id) => set({ msel: id }), vh: 520,
+      goHealthy: () => set({ m: 'healthy' }), goImb: () => set({ m: 'imbalanced' }),
+      hBg: imb ? '#FFFFFF' : '#5A5922', hFg: imb ? '#5A5922' : '#FFFFFF', iBg: imb ? '#9A4720' : '#FFFFFF', iFg: imb ? '#FFFFFF' : '#9A4720',
+      cards, signs, sign: { label: SG[gi][0], text: SG[gi][1], src: SG[gi][2], url: SG[gi][3] }
+    };
+  }
+}
+</script>
+</body>
+</html>
