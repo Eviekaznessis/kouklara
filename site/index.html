@@ -200,8 +200,8 @@ class Component extends DCLogic {
     const qi = s.qi || 0; const q = Q[qi]; const ans = s.ans; const answered = ans !== undefined && ans !== null;
     const opts = q.opts.map((label, i) => ({ label, pick: () => { if (!answered) set({ ans: i }); }, bg: answered && i === q.a ? '#6B6A2A' : (answered && i === ans ? '#77272B' : '#FFFFFF'), fg: answered && (i === q.a || i === ans) ? '#FFFFFF' : '#3A0606' }));
     const BUY_URL = 'https://buy.stripe.com/test_3cI4gt5LU145ae11kh2ZO00';
-    const CIRCLE_FORM = '';
-    const CIRCLE_FIELD = '';
+    const CIRCLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfLQpaxnsZPMgO8d0qjq8nACYEqywYhgX2VMEjkWvuZnu_zjg/formResponse';
+    const CIRCLE_FIELD = 'entry.75031317';
     const joinedNow = !!s.joined;
     const join = () => {
       const el = document.getElementById('circle-email'); const em = ((el && el.value) || '').trim();
