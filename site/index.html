@@ -143,22 +143,39 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 <h3 style="margin:0; font-size:24px">Know Your Body</h3>
 <p style="margin:0; font-size:36px; font-family:'Fraunces',Georgia,serif">$50 <span style="font-size:16px; font-family:'DM Sans',sans-serif">founding member</span></p>
 <p style="margin:0; color:#E6E9EE">All nine interactive 3D modules, the Curious Club and KOUKLARA Cycle, plus every new module we add. Pay once, keep lifetime access.</p>
-<a href="https://buy.stripe.com/test_3cI4gt5LU145ae11kh2ZO00" style="margin-top:auto; text-align:center; background:#DFE6F1; color:#3A0606; text-decoration:none; padding:14px; border-radius:999px; font-weight:700">Become a founding member</a>
+<a href="{{buyUrl}}" style="margin-top:auto; text-align:center; background:#DFE6F1; color:#3A0606; text-decoration:none; padding:14px; border-radius:999px; font-weight:700">Get lifetime access</a>
 </div>
 <div style="flex:1 1 320px; border:1.5px solid #D3D7DD; border-radius:28px; padding:32px; display:flex; flex-direction:column; gap:12px">
 <h3 style="margin:0; font-size:24px">KOUKLARA Circle</h3>
 <p style="margin:0; font-size:36px; font-family:'Fraunces',Georgia,serif">$30/mo</p>
-<p style="margin:0">The course plus monthly live Q&amp;A and a private, shame-free community.</p>
-<a href="#join" style="margin-top:auto; text-align:center; border:1.5px solid #3A0606; color:#3A0606; text-decoration:none; padding:14px; border-radius:999px; font-weight:500">Coming in 2027</a>
+<p style="margin:0">Coming in 2027: the course plus monthly live Q&amp;A and a private, shame-free community. Join the waitlist for free; no payment now.</p>
+<a href="#circle" style="margin-top:auto; text-align:center; border:1.5px solid #3A0606; color:#3A0606; text-decoration:none; padding:14px; border-radius:999px; font-weight:500">Join the Circle waitlist</a>
 </div>
 </div>
 </section>
 
-<section id="join" style="max-width:760px; margin:0 auto; padding:96px 32px; text-align:center">
+<section id="join" style="max-width:760px; margin:0 auto; padding:96px 32px 48px; text-align:center">
 <h2 style="margin:0 0 12px; font-size:44px">Become a founding member</h2>
-<p style="margin:0 0 32px; font-size:18px; color:#3F3A3C">$50 once, lifetime access to every module, the Curious Club and KOUKLARA Cycle, plus every new module we add.</p>
-<a href="https://buy.stripe.com/test_3cI4gt5LU145ae11kh2ZO00" style="display:inline-block; background:#77272B; color:#FFFFFF; text-decoration:none; padding:16px 32px; border-radius:999px; font-weight:500; font-size:17px">Get lifetime access · $50</a>
+<p style="margin:0 0 32px; font-size:18px; color:#3F3A3C">$50 once, lifetime access to all nine modules, the Curious Club and KOUKLARA Cycle, plus every new module we add.</p>
+<a href="{{buyUrl}}" style="display:inline-block; background:#77272B; color:#FFFFFF; text-decoration:none; padding:16px 32px; border-radius:999px; font-weight:500; font-size:17px">Get lifetime access · $50</a>
 <p style="margin:16px 0 0; font-size:14px; color:#4F4A4C">Secure checkout by Stripe. Already a member? <a href="Course.dc.html">Open your modules</a>.</p>
+</section>
+
+<section id="circle" style="max-width:760px; margin:0 auto 48px; padding:48px 32px; text-align:center; background:#ECEBD3; border-radius:32px">
+<p style="margin:0 0 8px; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#6B6A2A; font-weight:700">Coming in 2027</p>
+<h2 style="margin:0 0 12px; font-size:38px">Join the KOUKLARA Circle waitlist</h2>
+<p style="margin:0 0 28px; font-size:17px; color:#3F3A3C">Monthly live Q&amp;A and a private, shame-free community. Add your email and we will tell you first when it opens. No payment now.</p>
+<sc-if value="{{notJoined}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center">
+<label for="circle-email" style="position:absolute; left:-9999px">Email address</label>
+<input id="circle-email" type="email" autocomplete="email" placeholder="your@email.com" style="flex:1 1 260px; min-height:52px; padding:0 20px; border-radius:999px; border:1.5px solid #AEB3BB; font-family:inherit; font-size:16px; background:#FFFFFF">
+<button type="button" onClick="{{join}}" style="min-height:52px; padding:0 28px; border-radius:999px; border:0; background:#6B6A2A; color:#FFFFFF; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer">Join the waitlist</button>
+</div>
+<p style="margin:10px 0 0; font-size:14px; color:#77272B">{{wlErr}}</p>
+</sc-if>
+<sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0; font-size:20px; font-family:'Fraunces',Georgia,serif">You’re on the Circle waitlist. We’ll email you first when it opens.</p>
+</sc-if>
 </section>
 
 <footer style="border-top:1px solid #D3D7DD; padding:40px 32px">
@@ -181,12 +198,25 @@ class Component extends DCLogic {
     ];
     const qi = s.qi || 0; const q = Q[qi]; const ans = s.ans; const answered = ans !== undefined && ans !== null;
     const opts = q.opts.map((label, i) => ({ label, pick: () => { if (!answered) set({ ans: i }); }, bg: answered && i === q.a ? '#6B6A2A' : (answered && i === ans ? '#77272B' : '#FFFFFF'), fg: answered && (i === q.a || i === ans) ? '#FFFFFF' : '#3A0606' }));
+    const BUY_URL = 'https://buy.stripe.com/test_3cI4gt5LU145ae11kh2ZO00';
+    const CIRCLE_FORM = '';
+    const CIRCLE_FIELD = '';
     const joinedNow = !!s.joined;
+    const join = () => {
+      const el = document.getElementById('circle-email'); const em = ((el && el.value) || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set({ wlErr: 'Please enter a valid email address.' }); return; }
+      if (CIRCLE_FORM && CIRCLE_FIELD) {
+        try { const fd = new FormData(); fd.append(CIRCLE_FIELD, em); fetch(CIRCLE_FORM, { method: 'POST', mode: 'no-cors', body: fd }); } catch (e) {}
+      } else {
+        try { window.location.href = 'mailto:kouklara.help@gmail.com?subject=' + encodeURIComponent('KOUKLARA Circle waitlist') + '&body=' + encodeURIComponent('Please add me to the KOUKLARA Circle waitlist: ' + em); } catch (e) {}
+      }
+      set({ joined: true, wlErr: '' });
+    };
     return {
       q, qn: qi + 1, opts, answered,
       verdict: answered ? (ans === q.a ? 'Yes! That’s right.' : 'Good guess, but here’s the answer.') : '',
       nextQ: () => set({ qi: (qi + 1) % Q.length, ans: null }), nextLabel: qi < Q.length - 1 ? 'Next question' : 'Start again',
-      joined: joinedNow, notJoined: !joinedNow, join: () => set({ joined: true })
+      joined: joinedNow, notJoined: !joinedNow, join, wlErr: s.wlErr || '', buyUrl: BUY_URL
     };
   }
 }
