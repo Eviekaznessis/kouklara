@@ -25,9 +25,7 @@ function copy(el){try{navigator.clipboard.writeText(u).then(function(){el.textCo
 function sel(){if(!box)return;var r=document.createRange();r.selectNodeContents(box);var w=getSelection();w.removeAllRanges();w.addRange(r)}
 var m=document.getElementById('mailme');if(m)m.onclick=function(e){e.preventDefault();
  if(navigator.share){navigator.share({title:'My KOUKLARA access link',text:txt,url:u}).catch(function(){});}
- else{location.href='mailto:?subject='+encodeURIComponent('My KOUKLARA access link')+'&body='+encodeURIComponent(txt+'
-
-'+u);setTimeout(function(){copy(m);m.textContent='Link copied ✓ paste it into an email or note'},800)}};
+ else{location.href='mailto:?subject='+encodeURIComponent('My KOUKLARA access link')+'&body='+encodeURIComponent(txt+' '+u);setTimeout(function(){copy(m);m.textContent='Link copied ✓ paste it into an email or note'},800)}};
 var c=document.getElementById('copyme');if(c)c.onclick=function(e){e.preventDefault();copy(c)}})();</script>
 <div id="no" hidden><h1>We couldn't confirm a purchase</h1><p>This link is missing its purchase details. <a href="join.html">Get access here</a>, or open the link you saved after paying.</p></div>
 <script>if(ms){document.getElementById('mscard').hidden=false;document.getElementById('linkcard').hidden=true}if(!ok){document.getElementById('yes').hidden=true;document.getElementById('no').hidden=false}</script></main></body></html>
