@@ -15,13 +15,19 @@ try{if(ok&&!ms)localStorage.setItem('kouklara_member','1')}catch(e){}
 <p><a class="btn" href="Course.dc.html">Open my modules</a></p>
 <div class="card" id="mscard" hidden><b>Your login is your key.</b> On any phone or computer, tap <b>Member login</b> on the KOUKLARA home page and sign in with the email and password you just created.</div>
 <div class="card" id="linkcard"><b>Save your access link now.</b> This page is your key. Open it on any phone or computer to unlock your modules there too.
-<p style="margin:14px 0 0"><a class="btn" id="mailme" href="#">Email this link to myself</a></p>
-<p style="margin:10px 0 0"><a href="#" id="copyme">Copy link</a> · bookmark this page · on a phone, tap Share → Add to Home Screen</p>
+<p style="margin:14px 0 0"><a class="btn" id="mailme" href="#">Send my link to myself</a></p>
+<p style="margin:12px 0 0;font-size:14px;word-break:break-all;background:#F6F5F1;border:1px solid #DDD;border-radius:12px;padding:10px 12px" id="mylink"></p>
+<p style="margin:8px 0 0"><a href="#" id="copyme">Copy link</a> · bookmark this page · on a phone: Share → Add to Home Screen</p>
 <p style="margin:10px 0 0;font-size:14px">Lost it later? Email <a href="mailto:kouklara.help@gmail.com?subject=Lost%20access%20link">kouklara.help@gmail.com</a> from the email you paid with and we'll send it again.</p></div></div>
-<script>(function(){var u=location.href;var m=document.getElementById('mailme');if(m)m.href='mailto:?subject='+encodeURIComponent('My KOUKLARA access link')+'&body='+encodeURIComponent('My KOUKLARA access link (open it on any device to unlock all 9 modules):
+<script>(function(){var u=location.href;var box=document.getElementById('mylink');if(box)box.textContent=u;
+var txt='My KOUKLARA access link. Open it on any device to unlock all 9 modules:';
+function copy(el){try{navigator.clipboard.writeText(u).then(function(){el.textContent='Copied ✓'},function(){sel()})}catch(x){sel()}}
+function sel(){if(!box)return;var r=document.createRange();r.selectNodeContents(box);var w=getSelection();w.removeAllRanges();w.addRange(r)}
+var m=document.getElementById('mailme');if(m)m.onclick=function(e){e.preventDefault();
+ if(navigator.share){navigator.share({title:'My KOUKLARA access link',text:txt,url:u}).catch(function(){});}
+ else{location.href='mailto:?subject='+encodeURIComponent('My KOUKLARA access link')+'&body='+encodeURIComponent(txt+'
 
-'+u+'
-
-Questions: kouklara.help@gmail.com');var c=document.getElementById('copyme');if(c)c.onclick=function(e){e.preventDefault();try{navigator.clipboard.writeText(u);c.textContent='Copied ✓'}catch(x){prompt('Copy your link:',u)}}})();</script>
+'+u);setTimeout(function(){copy(m);m.textContent='Link copied ✓ paste it into an email or note'},800)}};
+var c=document.getElementById('copyme');if(c)c.onclick=function(e){e.preventDefault();copy(c)}})();</script>
 <div id="no" hidden><h1>We couldn't confirm a purchase</h1><p>This link is missing its purchase details. <a href="join.html">Get access here</a>, or open the link you saved after paying.</p></div>
 <script>if(ms){document.getElementById('mscard').hidden=false;document.getElementById('linkcard').hidden=true}if(!ok){document.getElementById('yes').hidden=true;document.getElementById('no').hidden=false}</script></main></body></html>
