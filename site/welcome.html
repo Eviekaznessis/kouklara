@@ -8,12 +8,13 @@ main{max-width:640px;margin:0 auto;padding:64px 24px}h1{font:600 44px/1.1 'Fraun
 .card{background:#fff;border:1px solid #D3D7DD;border-radius:24px;padding:24px;margin:24px 0}a{color:#77272B}small{color:#4F4A4C}
 ul{padding-left:20px}</style><script data-memberstack-app="app_cmxxncrs9001e0stv4r5jhswf" src="https://static.memberstack.com/scripts/v2/memberstack.js" type="text/javascript"></script>
 <script>
-var ok=/^cs_/.test(new URLSearchParams(location.search).get('session_id')||'');
-try{if(ok)localStorage.setItem('kouklara_member','1')}catch(e){}
+var q=new URLSearchParams(location.search),ms=q.get('ms')==='1',ok=ms||/^cs_/.test(q.get('session_id')||'');
+try{if(ok&&!ms)localStorage.setItem('kouklara_member','1')}catch(e){}
 </script></head><body><header><a href="index.html">KOUKLARA</a></header><main>
 <div id="yes"><h1>Welcome, kouklara.</h1>
 <p>Thank you for becoming a founding member. Your modules are unlocked on this device.</p>
 <p><a class="btn" href="Course.dc.html">Open my modules</a></p>
-<div class="card"><b>Save this page.</b> Bookmark it or email the link to yourself: it is your access link. Open it on any phone or computer to unlock your modules there too.</div></div>
+<div class="card" id="mscard" hidden><b>Your login is your key.</b> On any phone or computer, tap <b>Member login</b> on the KOUKLARA home page and sign in with the email and password you just created.</div>
+<div class="card" id="linkcard"><b>Save this page.</b> Bookmark it or email the link to yourself: it is your access link. Open it on any phone or computer to unlock your modules there too.</div></div>
 <div id="no" hidden><h1>We couldn't confirm a purchase</h1><p>This link is missing its purchase details. <a href="join.html">Get access here</a>, or open the link you saved after paying.</p></div>
-<script>if(!ok){document.getElementById('yes').hidden=true;document.getElementById('no').hidden=false}</script></main></body></html>
+<script>if(ms){document.getElementById('mscard').hidden=false;document.getElementById('linkcard').hidden=true}if(!ok){document.getElementById('yes').hidden=true;document.getElementById('no').hidden=false}</script></main></body></html>
